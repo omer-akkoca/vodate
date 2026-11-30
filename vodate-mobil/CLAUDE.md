@@ -10,7 +10,7 @@ Kütüphanelerin tamamı `package.json`'da. Burada sadece koddan çıkarılamaya
 - React Native + Expo (New Architecture), TypeScript strict, Expo Router. Rota koruması `Stack.Protected` ile.
 - Development Build kullanılır; Expo Go kullanılmaz.
 - Sunucu verisi TanStack Query + supabase-js ile. RTK Query kullanılmaz.
-- Uygulama geneli istemci state'i Redux Toolkit ile. Kalıcılık `@/store/persistence` üzerinden MMKV'ye; `redux-persist` kullanılmaz.
+- Uygulama geneli istemci state'i Redux Toolkit ile. Kalıcılık `@src/store/persistence` üzerinden MMKV'ye; `redux-persist` kullanılmaz.
 - Stil NativeWind + tailwind-variants; className birleştirme `cn` ile. Listeler FlashList, görseller expo-image.
 - Auth: Apple ve Google native idToken → Supabase; X için Supabase Twitter OAuth.
 - Varsayılan dil TR.
@@ -38,7 +38,7 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 
 ## Import
 
-- Her zaman `@/` alias'ı: `@/core/...`, `@/shared/...`, `@/features/...`, `@/store/...`.
+- Her zaman `@src/` alias'ı: `@src/core/...`, `@src/shared/...`, `@src/features/...`, `@src/store/...`. Görseller/fontlar için `@assets/...`. Alias'lar `tsconfig.json` `paths` ile tanımlıdır; ikisi birlikte güncellenir.
 - Göreli import (`../`) sadece aynı feature içinde.
 
 ## Kod stili
@@ -51,7 +51,7 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 
 ## Genel kurallar
 
-- Hassas veri (token, idToken, e-posta, telefon, OTP) loglanmaz. Log için sadece `@/core/monitoring` logger'ı kullanılır.
+- Hassas veri (token, idToken, e-posta, telefon, OTP) loglanmaz. Log için sadece `@src/core/monitoring` logger'ı kullanılır.
 - Sormadan yeni bağımlılık ekleme.
 - `src/core/supabase/database.types.ts` elle düzenlenmez; migration sonrası yeniden üretilir.
 

@@ -97,6 +97,14 @@ features/auth/
 └── index.ts
 ```
 
+## i18n
+
+- `src/core/i18n/locales/{tr,en}.json` tek namespace'tir; her feature'ın kendi üst düzey object'i vardır (`auth`, `profile`, ...). Birden fazla feature'ın kullandığı metinler `common` altındadır.
+- Anahtar yapısı: `<feature>.<ekran|bileşen>.<anahtar>` (ör. `auth.signIn.apple`).
+- Yeni feature eklenince object iki dosyaya birden açılır.
+- Anahtarlar `tr.json`'dan tiplenir (`i18next.d.ts`); olmayan bir anahtar `tsc` hatası verir.
+- Bileşenlerde `useTranslation` doğrudan `react-i18next`'ten kullanılır. Dil değişimi `@src/core/i18n`'deki `changeLanguage` ile yapılır.
+
 ## Veri akışı
 
 ```

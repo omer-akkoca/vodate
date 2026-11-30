@@ -1,0 +1,19 @@
+{
+  "common": {
+    "actions": {
+      "ok": "OK",
+      "cancel": "Cancel",
+      "retry": "Try again"
+    },
+    "errors": {
+      "generic": "Something went wrong."
+    }
+  },
+  "auth": {
+    "signIn": {
+      "apple": "Continue with Apple",
+      "google": "Continue with Google",
+      "twitter": "Continue with X"
+    }
+  }
+}

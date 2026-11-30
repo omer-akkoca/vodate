@@ -1,0 +1,19 @@
+{
+  "common": {
+    "actions": {
+      "ok": "Tamam",
+      "cancel": "İptal",
+      "retry": "Tekrar dene"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti."
+    }
+  },
+  "auth": {
+    "signIn": {
+      "apple": "Apple ile devam et",
+      "google": "Google ile devam et",
+      "twitter": "X ile devam et"
+    }
+  }
+}

@@ -96,9 +96,7 @@ features/auth/
 │   ├── AuthButton.tsx / OrDivider.tsx
 │   ├── EmailPasswordForm.tsx       # useLoginForm
 │   ├── SocialSignInButtons.tsx     # useSocialSignIn; Apple sadece iOS'ta
-│   ├── AppleSignInButton.tsx
-│   ├── GoogleSignInButton.tsx
-│   └── TwitterSignInButton.tsx
+│   └── AppleSignInButton.tsx
 ├── hooks/
 │   ├── queryKeys.ts                # authKeys
 │   ├── useSignIn.ts / useSignOut.ts  # useMutation'lar

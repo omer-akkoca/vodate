@@ -1,0 +1,54 @@
+{
+  "common": {
+    "actions": {
+      "ok": "OK",
+      "cancel": "Cancel",
+      "retry": "Try again"
+    },
+    "errors": {
+      "generic": "Something went wrong."
+    },
+    "tabs": {
+      "home": "Home",
+      "profile": "Profile"
+    }
+  },
+  "auth": {
+    "signIn": {
+      "apple": "Continue with Apple",
+      "google": "Continue with Google",
+      "twitter": "Continue with X"
+    },
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Pick a side in debates and find people who agree with you.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Sign in",
+      "divider": "or"
+    },
+    "validation": {
+      "emailInvalid": "Enter a valid email address.",
+      "passwordMin": "Password must be at least 6 characters."
+    },
+    "errors": {
+      "invalidCredentials": "Incorrect email or password.",
+      "emailNotConfirmed": "Please confirm your email address before signing in."
+    },
+    "signOut": {
+      "label": "Sign out"
+    }
+  },
+  "home": {
+    "title": "Home"
+  },
+  "profile": {
+    "fields": {
+      "name": "Name",
+      "username": "Username",
+      "email": "Email"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/** MMKV instance ids. */
+export const storageIds = {
+  app: "vodate.app",
+  auth: "vodate.auth",
+} as const;
+
+/** Keys written to MMKV. */
+export const storageKeys = {
+  supabaseSession: "supabase.session",
+} as const;

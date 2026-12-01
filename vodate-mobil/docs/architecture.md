@@ -1,0 +1,167 @@
+# Mimari: dosya düzeyinde yapı
+
+Katman kuralları ve gerekçeleri `CLAUDE.md`'de. Bu belge her katmanın içinde hangi dosyanın nerede durduğunu anlatır.
+
+## Katmanlar ve import yönü
+
+```
+app  →  store  →  features  →  shared / core
+```
+
+| Katman      | Import edebilir                      | Import edemez                          |
+| ----------- | ------------------------------------ | -------------------------------------- |
+| `app/`      | `store`, `features` (`index.ts`), `shared`, `core` | feature iç dosyaları        |
+| `store/`    | `features` (`index.ts`), `core`      | feature iç dosyaları, `app`            |
+| `features/` | `shared`, `core`, izinli feature'ın `index.ts`'i | `store`, `app`, başka feature'ın iç dosyası |
+| `shared/`   | `core`                               | `features`, `store`, `app`             |
+| `core/`     | (sadece dış kütüphaneler)            | `features`, `store`, `shared`, `app`   |
+
+Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir; `profile` → `auth` izinlidir.
+
+## Ağaç
+
+```
+app/                          # Expo Router rotaları; sadece feature ekranını render eder
+├── _layout.tsx               # Kök layout: AppProviders + Stack.Protected ile rota koruması
+├── (tabs)/                   # Giriş sonrası native bottom tabs (expo-router NativeTabs)
+│   ├── _layout.tsx           # Sekmeler; ikonlar SF Symbols (iOS) / Material (Android), profilde avatar
+│   ├── index.tsx             # home → HomeScreen
+│   └── profile.tsx           # profile → ProfileScreen
+└── auth/                     # login, callback
+
+src/
+├── core/                     # Altyapı; iş mantığı yok
+│   ├── config/env.ts         # Ortam değişkenleri (zod ile doğrulanır)
+│   ├── i18n/
+│   │   ├── index.ts          # i18next kurulumu, varsayılan dil TR
+│   │   └── locales/{tr,en}.json
+│   ├── monitoring/
+│   │   ├── logger.ts         # Tek log noktası; hassas veri loglanmaz
+│   │   └── sentry.ts
+│   ├── providers/AppProviders.tsx  # Query, Redux, tema, auth vb. provider'ların sarmalayıcısı
+│   ├── query/
+│   │   ├── queryClient.ts    # TanStack Query istemcisi
+│   │   └── reactNative.ts    # Focus/online yöneticilerinin RN'e bağlanması
+│   ├── storage/
+│   │   ├── mmkv.ts           # MMKV örneği
+│   │   └── keys.ts           # Depolama anahtarları
+│   ├── supabase/
+│   │   ├── client.ts         # supabase-js istemcisi
+│   │   └── database.types.ts # Üretilir; elle düzenlenmez
+│   └── theme/
+│       ├── tokens.ts         # Light/dark renk paleti (tek kaynak)
+│       ├── cssVars.ts        # Palet → NativeWind CSS değişkenleri
+│       ├── ThemeProvider.tsx # Aktif paleti ağaca uygular
+│       ├── useColorScheme.ts # { scheme, colors }; className alamayan prop'lar için
+│       └── global.css        # Tailwind girişi (metro.config.js)
+│
+├── shared/                   # Domain bilmeyen, en az iki feature'ın kullandığı parçalar
+│   ├── constants/            # index.ts + links.ts vb.
+│   ├── lib/format.ts         # Tarih/sayı/yüzde formatlama (aktif dile göre)
+│   ├── lib/cn.ts             # className birleştirme (clsx + tailwind-merge)
+│   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır
+│
+├── features/<ad>/            # Domain kodu; dışarıya sadece index.ts
+│   └── (yapı aşağıda)
+│
+└── store/                    # Redux kurulumu
+    ├── index.ts              # Public API: store, StoreProvider, tipler
+    ├── store.ts              # configureStore
+    ├── StoreProvider.tsx     # react-redux Provider
+    ├── rootReducer.ts        # Feature reducer'larını feature index.ts'lerinden toplar
+    ├── hooks.ts              # useAppDispatch / useAppSelector
+    └── persistence.ts        # Seçili slice'ların MMKV'ye yazılması
+```
+
+## Feature içi yapı
+
+```
+features/<ad>/
+├── api/          # <ad>.api.ts — Supabase çağrıları; saf async fonksiyonlar
+├── hooks/        # TanStack Query hook'ları + queryKeys.ts, feature hook'ları
+├── store/        # <ad>.slice.ts (gerekirse)
+├── components/   # PascalCase.tsx
+├── providers/    # Feature'a ait context provider'ları (gerekirse)
+├── screens/      # app/ rotalarının render ettiği ekranlar
+├── schemas/      # <ad>.schema.ts — zod şemaları
+├── lib/          # Saf fonksiyonlar; testleri lib/__tests__/ altında
+├── types.ts
+└── index.ts      # Public API
+```
+
+Klasörler ihtiyaç oldukça açılır; boş klasör oluşturulmaz.
+
+### Örnek: `features/auth`
+
+```
+features/auth/
+├── api/auth.api.ts                 # E-posta/şifre, Apple/Google idToken → Supabase, X OAuth (PKCE)
+├── components/
+│   ├── AuthButton.tsx / OrDivider.tsx
+│   ├── EmailPasswordForm.tsx       # useLoginForm
+│   ├── SocialSignInButtons.tsx     # useSocialSignIn; Apple sadece iOS'ta
+│   └── AppleSignInButton.tsx
+├── hooks/
+│   ├── queryKeys.ts                # authKeys
+│   ├── useSignIn.ts / useSignOut.ts  # useMutation'lar
+│   ├── useLoginForm.ts / useSocialSignIn.ts
+│   ├── useSession.ts               # Redux'tan session
+│   └── useAuthStore.ts             # auth slice'ına tipli useSelector/useDispatch
+├── lib/                            # mapAuthError, parseOAuthCallback, toStoredSession, errors
+├── providers/AuthProvider.tsx      # onAuthStateChange → auth slice; splash'i kapatır
+├── schemas/auth.schema.ts
+├── screens/LoginScreen.tsx         # app/auth/login.tsx
+├── store/auth.slice.ts             # session + status
+├── types.ts
+└── index.ts
+```
+
+### Örnek: `features/profile`
+
+```
+features/profile/
+├── api/profile.api.ts              # getProfile(userId) → public.profiles
+├── hooks/
+│   ├── queryKeys.ts                # profileKeys
+│   ├── useProfile.ts               # useQuery; oturumdaki kullanıcının id'si
+│   ├── useProfileDetails.ts        # profil + gösterilecek alanlar
+│   └── useProfileAvatarUrl.ts      # tab ikonu için avatar
+├── lib/getProfileDetails.ts        # avatar + en fazla 3 alan (ad, kullanıcı adı, e-posta)
+├── screens/ProfileScreen.tsx       # app/(tabs)/profile.tsx
+├── types.ts
+└── index.ts
+```
+
+`features/home` şimdilik sadece `screens/HomeScreen.tsx` içerir (`app/(tabs)/index.tsx`).
+
+Oturum akışı: Supabase session'ı MMKV'de tutar ve yeniler → `AuthProvider` `onAuthStateChange` ile `auth` slice'ına yazar → `app/_layout.tsx` `useSession()` ile `Stack.Protected` guard'larını belirler. Giriş mutation'ları Redux'a doğrudan yazmaz.
+
+Provider sırası (`app/_layout.tsx`): `StoreProvider` (`@src/store`) → `AppProviders` (core: SafeArea, Query, Theme) → `AuthProvider` → navigator. Core store'u import edemediği için Redux, `AppProviders`'ın dışında sarılır.
+
+## i18n
+
+- `src/core/i18n/locales/{tr,en}.json` tek namespace'tir; her feature'ın kendi üst düzey object'i vardır (`auth`, `profile`, ...). Birden fazla feature'ın kullandığı metinler `common` altındadır.
+- Anahtar yapısı: `<feature>.<ekran|bileşen>.<anahtar>` (ör. `auth.signIn.apple`).
+- Yeni feature eklenince object iki dosyaya birden açılır.
+- Anahtarlar `tr.json`'dan tiplenir (`i18next.d.ts`); olmayan bir anahtar `tsc` hatası verir.
+- Bileşenlerde `useTranslation` doğrudan `react-i18next`'ten kullanılır. Dil değişimi `@src/core/i18n`'deki `changeLanguage` ile yapılır.
+
+## Veri akışı
+
+```
+Ekran / bileşen
+   └─ hook (hooks/)            ← TanStack Query: useQuery / useMutation
+        └─ api fonksiyonu (api/)
+             └─ @src/core/supabase/client
+```
+
+- Supabase istemcisini sadece `api/` klasörleri çağırır.
+- Sunucu verisi Query cache'inde kalır, Redux'a girmez.
+- Uygulama geneli istemci state'i feature `store/` slice'larında; `src/store/rootReducer.ts` bunları feature `index.ts`'inden alır.
+
+## Yeni bir feature eklerken
+
+1. `src/features/<ad>/index.ts` oluştur; dışarıya açılacak her şeyi buradan export et.
+2. Slice varsa `store/<ad>.slice.ts` yaz, `index.ts`'ten export et, `src/store/rootReducer.ts`'e ekle.
+3. Ekranı `screens/` altında yaz; `app/` altındaki rota dosyası sadece onu render etsin.
+4. Başka bir feature'a bağımlılık gerekiyorsa önce bu belgedeki bağımlılık kuralına uyup uymadığını kontrol et.

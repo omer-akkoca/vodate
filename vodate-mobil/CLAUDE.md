@@ -10,9 +10,10 @@ Kütüphanelerin tamamı `package.json`'da. Burada sadece koddan çıkarılamaya
 - React Native + Expo (New Architecture), TypeScript strict, Expo Router. Rota koruması `Stack.Protected` ile.
 - Development Build kullanılır; Expo Go kullanılmaz.
 - Sunucu verisi TanStack Query + supabase-js ile. RTK Query kullanılmaz.
-- Uygulama geneli istemci state'i Redux Toolkit ile. Kalıcılık `@/store/persistence` üzerinden MMKV'ye; `redux-persist` kullanılmaz.
-- Stil NativeWind + tailwind-variants; className birleştirme `cn` ile. Listeler FlashList, görseller expo-image.
-- Auth: Apple ve Google native idToken → Supabase; X için Supabase Twitter OAuth.
+- Uygulama geneli istemci state'i Redux Toolkit ile. Kalıcılık `@src/store/persistence` üzerinden MMKV'ye; `redux-persist` kullanılmaz.
+- Stil NativeWind + tailwind-variants; className birleştirme `cn` ile. Tüm metinler `@src/shared/ui`'deki `Text` ile yazılır (`variant` + `tone`); react-native `Text` import'u lint'te yasaktır. Form input'ları `@src/shared/ui`'deki `TextField` ile yazılır (`control` + `name` alır, `Controller` içindedir). Listeler FlashList, görseller expo-image.
+- Auth: e-posta/şifre; Apple ve Google native idToken → Supabase; X için Supabase Twitter OAuth (PKCE, `vodatemobil://auth/callback`).
+- Tema: renkler `@src/core/theme/tokens.ts`'te; `ThemeProvider` bunları CSS değişkeni olarak verir, className'de `bg-background`, `text-foreground` vb. kullanılır. Sistem light/dark'ını takip eder.
 - Varsayılan dil TR.
 
 ## Mimari
@@ -34,11 +35,11 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 - Form → react-hook-form + zod.
 - Tek bileşene ait arayüz state'i → `useState`.
 - Uygulama geneli istemci state'i (tema, dil, akış filtresi, onboarding bayrakları) → ilgili feature'ın `store/` klasöründeki slice.
-- Oturum → Supabase Auth + `features/auth` içindeki `AuthProvider` / `useSession`.
+- Oturum → Redux `auth` slice'ı (`features/auth/store/auth.slice.ts`). "Sunucu verisi Redux'a girmez" kuralının bilinçli tek istisnasıdır. Kalıcılığı ve token yenilemeyi Supabase Auth yapar (MMKV); slice'a sadece `AuthProvider` `onAuthStateChange` ile yazar. Okumak için `useSession` ya da auth selector'ları kullanılır.
 
 ## Import
 
-- Her zaman `@/` alias'ı: `@/core/...`, `@/shared/...`, `@/features/...`, `@/store/...`.
+- Her zaman `@src/` alias'ı: `@src/core/...`, `@src/shared/...`, `@src/features/...`, `@src/store/...`. Görseller/fontlar için `@assets/...`. Alias'lar `tsconfig.json` `paths` ile tanımlıdır; ikisi birlikte güncellenir.
 - Göreli import (`../`) sadece aynı feature içinde.
 
 ## Kod stili
@@ -51,7 +52,7 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 
 ## Genel kurallar
 
-- Hassas veri (token, idToken, e-posta, telefon, OTP) loglanmaz. Log için sadece `@/core/monitoring` logger'ı kullanılır.
+- Hassas veri (token, idToken, e-posta, telefon, OTP) loglanmaz. Log için sadece `@src/core/monitoring` logger'ı kullanılır.
 - Sormadan yeni bağımlılık ekleme.
 - `src/core/supabase/database.types.ts` elle düzenlenmez; migration sonrası yeniden üretilir.
 

@@ -1,0 +1,54 @@
+{
+  "common": {
+    "actions": {
+      "ok": "Tamam",
+      "cancel": "İptal",
+      "retry": "Tekrar dene"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti."
+    },
+    "tabs": {
+      "home": "Anasayfa",
+      "profile": "Profil"
+    }
+  },
+  "auth": {
+    "signIn": {
+      "apple": "Apple ile devam et",
+      "google": "Google ile devam et",
+      "twitter": "X ile devam et"
+    },
+    "login": {
+      "title": "Giriş yap",
+      "subtitle": "Tartışmalarda tarafını seç, seninle uyuşanları bul.",
+      "emailLabel": "E-posta",
+      "emailPlaceholder": "ornek@eposta.com",
+      "passwordLabel": "Şifre",
+      "passwordPlaceholder": "Şifreni gir",
+      "submit": "Giriş yap",
+      "divider": "veya"
+    },
+    "validation": {
+      "emailInvalid": "Geçerli bir e-posta adresi gir.",
+      "passwordMin": "Şifre en az 6 karakter olmalı."
+    },
+    "errors": {
+      "invalidCredentials": "E-posta veya şifre hatalı.",
+      "emailNotConfirmed": "Giriş yapmadan önce e-posta adresini doğrulaman gerekiyor."
+    },
+    "signOut": {
+      "label": "Çıkış yap"
+    }
+  },
+  "home": {
+    "title": "Anasayfa"
+  },
+  "profile": {
+    "fields": {
+      "name": "Ad",
+      "username": "Kullanıcı adı",
+      "email": "E-posta"
+    }
+  }
+}

@@ -2,12 +2,16 @@ import { NativeTabs } from "expo-router/native-tabs";
 import { useTranslation } from "react-i18next";
 
 import { useColorScheme } from "@src/core/theme";
-import { useProfileAvatarUrl } from "@src/features/profile";
+import { useAvatarTabIcon } from "@src/features/profile";
+
+// Native tab bars render images at their intrinsic size; the avatar is
+// rendered as a circle of this size (pt) so it fits like a regular icon.
+const TAB_ICON_SIZE = 28;
 
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { colors } = useColorScheme();
-  const avatarUrl = useProfileAvatarUrl();
+  const avatarIcon = useAvatarTabIcon(TAB_ICON_SIZE);
 
   return (
     <NativeTabs
@@ -28,11 +32,8 @@ export default function TabsLayout() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="profile">
-        {avatarUrl ? (
-          <NativeTabs.Trigger.Icon
-            src={{ uri: avatarUrl }}
-            renderingMode="original"
-          />
+        {avatarIcon ? (
+          <NativeTabs.Trigger.Icon src={avatarIcon} renderingMode="original" />
         ) : (
           <NativeTabs.Trigger.Icon
             sf={{

@@ -5,6 +5,7 @@ const envSchema = z.object({
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
   EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: z.string().min(1),
   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID: z.string().min(1),
+  EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID: z.string().min(1),
 });
 
 const result = envSchema.safeParse({
@@ -15,6 +16,8 @@ const result = envSchema.safeParse({
     process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID:
     process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+  EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID:
+    process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID,
 });
 
 if (!result.success) {

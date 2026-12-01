@@ -45,19 +45,25 @@ src/
 │   │   ├── client.ts         # supabase-js istemcisi
 │   │   └── database.types.ts # Üretilir; elle düzenlenmez
 │   └── theme/
-│       ├── tokens.ts
-│       └── useColorScheme.ts
+│       ├── tokens.ts         # Light/dark renk paleti (tek kaynak)
+│       ├── cssVars.ts        # Palet → NativeWind CSS değişkenleri
+│       ├── ThemeProvider.tsx # Aktif paleti ağaca uygular
+│       ├── useColorScheme.ts # { scheme, colors }; className alamayan prop'lar için
+│       └── global.css        # Tailwind girişi (metro.config.js)
 │
 ├── shared/                   # Domain bilmeyen, en az iki feature'ın kullandığı parçalar
 │   ├── constants/            # index.ts + links.ts vb.
 │   ├── lib/format.ts         # Tarih/sayı/yüzde formatlama (aktif dile göre)
+│   ├── lib/cn.ts             # className birleştirme (clsx + tailwind-merge)
 │   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır
 │
 ├── features/<ad>/            # Domain kodu; dışarıya sadece index.ts
 │   └── (yapı aşağıda)
 │
 └── store/                    # Redux kurulumu
-    ├── index.ts              # configureStore
+    ├── index.ts              # Public API: store, StoreProvider, tipler
+    ├── store.ts              # configureStore
+    ├── StoreProvider.tsx     # react-redux Provider
     ├── rootReducer.ts        # Feature reducer'larını feature index.ts'lerinden toplar
     ├── hooks.ts              # useAppDispatch / useAppSelector
     └── persistence.ts        # Seçili slice'ların MMKV'ye yazılması
@@ -85,17 +91,32 @@ Klasörler ihtiyaç oldukça açılır; boş klasör oluşturulmaz.
 
 ```
 features/auth/
-├── api/auth.api.ts                 # Apple/Google idToken → Supabase, X OAuth
+├── api/auth.api.ts                 # E-posta/şifre, Apple/Google idToken → Supabase, X OAuth (PKCE)
 ├── components/
+│   ├── AuthButton.tsx / OrDivider.tsx
+│   ├── EmailPasswordForm.tsx       # useLoginForm
+│   ├── SocialSignInButtons.tsx     # useSocialSignIn; Apple sadece iOS'ta
 │   ├── AppleSignInButton.tsx
 │   ├── GoogleSignInButton.tsx
 │   └── TwitterSignInButton.tsx
-├── hooks/queryKeys.ts
-├── providers/AuthProvider.tsx      # Oturum state'i; useSession buradan
+├── hooks/
+│   ├── queryKeys.ts                # authKeys
+│   ├── useSignIn.ts / useSignOut.ts  # useMutation'lar
+│   ├── useLoginForm.ts / useSocialSignIn.ts
+│   ├── useSession.ts               # Redux'tan session
+│   └── useAuthStore.ts             # auth slice'ına tipli useSelector/useDispatch
+├── lib/                            # mapAuthError, parseOAuthCallback, toStoredSession, errors
+├── providers/AuthProvider.tsx      # onAuthStateChange → auth slice; splash'i kapatır
 ├── schemas/auth.schema.ts
+├── screens/LoginScreen.tsx         # app/auth/login.tsx
+├── store/auth.slice.ts             # session + status
 ├── types.ts
 └── index.ts
 ```
+
+Oturum akışı: Supabase session'ı MMKV'de tutar ve yeniler → `AuthProvider` `onAuthStateChange` ile `auth` slice'ına yazar → `app/_layout.tsx` `useSession()` ile `Stack.Protected` guard'larını belirler. Giriş mutation'ları Redux'a doğrudan yazmaz.
+
+Provider sırası (`app/_layout.tsx`): `StoreProvider` (`@src/store`) → `AppProviders` (core: SafeArea, Query, Theme) → `AuthProvider` → navigator. Core store'u import edemediği için Redux, `AppProviders`'ın dışında sarılır.
 
 ## i18n
 

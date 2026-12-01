@@ -23,7 +23,11 @@ Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir
 ```
 app/                          # Expo Router rotaları; sadece feature ekranını render eder
 ├── _layout.tsx               # Kök layout: AppProviders + Stack.Protected ile rota koruması
-└── index.tsx
+├── (tabs)/                   # Giriş sonrası native bottom tabs (expo-router NativeTabs)
+│   ├── _layout.tsx           # Sekmeler; ikonlar SF Symbols (iOS) / Material (Android), profilde avatar
+│   ├── index.tsx             # home → HomeScreen
+│   └── profile.tsx           # profile → ProfileScreen
+└── auth/                     # login, callback
 
 src/
 ├── core/                     # Altyapı; iş mantığı yok
@@ -111,6 +115,24 @@ features/auth/
 ├── types.ts
 └── index.ts
 ```
+
+### Örnek: `features/profile`
+
+```
+features/profile/
+├── api/profile.api.ts              # getProfile(userId) → public.profiles
+├── hooks/
+│   ├── queryKeys.ts                # profileKeys
+│   ├── useProfile.ts               # useQuery; oturumdaki kullanıcının id'si
+│   ├── useProfileDetails.ts        # profil + gösterilecek alanlar
+│   └── useProfileAvatarUrl.ts      # tab ikonu için avatar
+├── lib/getProfileDetails.ts        # avatar + en fazla 3 alan (ad, kullanıcı adı, e-posta)
+├── screens/ProfileScreen.tsx       # app/(tabs)/profile.tsx
+├── types.ts
+└── index.ts
+```
+
+`features/home` şimdilik sadece `screens/HomeScreen.tsx` içerir (`app/(tabs)/index.tsx`).
 
 Oturum akışı: Supabase session'ı MMKV'de tutar ve yeniler → `AuthProvider` `onAuthStateChange` ile `auth` slice'ına yazar → `app/_layout.tsx` `useSession()` ile `Stack.Protected` guard'larını belirler. Giriş mutation'ları Redux'a doğrudan yazmaz.
 

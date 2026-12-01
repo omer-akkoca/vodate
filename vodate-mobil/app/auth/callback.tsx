@@ -6,5 +6,5 @@ import { Redirect } from "expo-router";
  * and let the auth guards pick the screen.
  */
 export default function AuthCallback() {
-  return <Redirect href="/" />;
+  return <Redirect href="/(tabs)/index" />;
 }

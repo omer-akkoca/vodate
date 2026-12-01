@@ -5,6 +5,8 @@ import { env } from "@src/core/config/env";
 import { storageKeys } from "@src/core/storage/keys";
 import { authStorage } from "@src/core/storage/mmkv";
 
+import type { Database } from "./database.types";
+
 const mmkvAuthStorage: SupportedStorage = {
   getItem: (key) => authStorage.getString(key) ?? null,
   setItem: (key, value) => {
@@ -15,9 +17,7 @@ const mmkvAuthStorage: SupportedStorage = {
   },
 };
 
-// TODO: pass `Database` from ./database.types once types are generated
-// (`npx supabase gen types ...`); the file is currently empty.
-export const supabase = createClient(
+export const supabase = createClient<Database>(
   env.EXPO_PUBLIC_SUPABASE_URL,
   env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   {

@@ -12,6 +12,7 @@ const button = tv({
       primary: "bg-primary",
       x: "bg-foreground",
       google: "border border-border bg-surface",
+      destructive: "border border-border bg-surface",
     },
     disabled: {
       true: "opacity-50",
@@ -27,6 +28,7 @@ const content: Record<ButtonVariant, { tone: TextTone; spinner: ColorToken }> = 
   primary: { tone: "onPrimary", spinner: "primary-foreground" },
   x: { tone: "inverse", spinner: "background" },
   google: { tone: "default", spinner: "foreground" },
+  destructive: { tone: "danger", spinner: "danger" },
 };
 
 interface AuthButtonProps {

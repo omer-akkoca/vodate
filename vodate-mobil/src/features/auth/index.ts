@@ -1,4 +1,5 @@
 export { LoginScreen } from "./screens/LoginScreen";
+export { SignOutButton } from "./components/SignOutButton";
 export { AuthProvider } from "./providers/AuthProvider";
 export { useSession } from "./hooks/useSession";
 export { useSignOut } from "./hooks/useSignOut";

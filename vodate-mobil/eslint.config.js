@@ -7,4 +7,20 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*'],
   },
+  {
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'react-native',
+              importNames: ['Text'],
+              message: 'Use Text from @src/shared/ui so typography is managed in one place.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);

@@ -1,3 +1,5 @@
+const { platformSelect } = require("nativewind/theme");
+
 /**
  * Colors resolve to CSS variables. Their values come from
  * src/core/theme/tokens.ts and are applied per color scheme by ThemeProvider.
@@ -20,6 +22,15 @@ module.exports = {
         primary: color("primary"),
         "primary-foreground": color("primary-foreground"),
         danger: color("danger"),
+      },
+      fontFamily: {
+        // Platform-native system fonts: SF Pro on iOS, Roboto on Android.
+        // Weights come from font-* weight classes; no custom fonts are loaded.
+        sans: platformSelect({
+          ios: "System",
+          android: "sans-serif",
+          default: "System",
+        }),
       },
     },
   },

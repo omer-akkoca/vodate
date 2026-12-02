@@ -1,11 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { Text, TextField } from "@src/shared/ui";
+import { Button, Text, TextField } from "@src/shared/ui";
 
 import { useLoginForm } from "../hooks/useLoginForm";
 import { isSignInValidationKey } from "../schemas/auth.schema";
-import { AuthButton } from "./AuthButton";
 
 export const EmailPasswordForm = () => {
   const { t } = useTranslation();
@@ -49,11 +48,12 @@ export const EmailPasswordForm = () => {
           {t(errorKey)}
         </Text>
       ) : null}
-      <AuthButton
+      <Button
         label={t("auth.login.submit")}
         onPress={onSubmit}
         loading={isSubmitting}
         className="mt-2"
+        variant="fill"
       />
     </View>
   );

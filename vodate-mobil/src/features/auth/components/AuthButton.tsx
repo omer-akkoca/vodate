@@ -9,7 +9,6 @@ const button = tv({
   base: "h-12 w-full flex-row items-center justify-center gap-2 rounded-xl px-4 active:opacity-80",
   variants: {
     variant: {
-      primary: "bg-primary",
       x: "bg-foreground",
       google: "border border-border bg-surface",
       destructive: "border border-border bg-surface",
@@ -18,14 +17,12 @@ const button = tv({
       true: "opacity-50",
     },
   },
-  defaultVariants: { variant: "primary" },
 });
 
 type ButtonVariant = NonNullable<VariantProps<typeof button>["variant"]>;
 
 /** Label tone and spinner color that sit on each button background. */
 const content: Record<ButtonVariant, { tone: TextTone; spinner: ColorToken }> = {
-  primary: { tone: "onPrimary", spinner: "primary-foreground" },
   x: { tone: "inverse", spinner: "background" },
   google: { tone: "default", spinner: "foreground" },
   destructive: { tone: "danger", spinner: "danger" },
@@ -34,7 +31,7 @@ const content: Record<ButtonVariant, { tone: TextTone; spinner: ColorToken }> = 
 interface AuthButtonProps {
   label: string;
   onPress: () => void;
-  variant?: ButtonVariant;
+  variant: ButtonVariant;
   loading?: boolean;
   disabled?: boolean;
   className?: string;
@@ -43,7 +40,7 @@ interface AuthButtonProps {
 export const AuthButton = ({
   label,
   onPress,
-  variant = "primary",
+  variant,
   loading = false,
   disabled = false,
   className,

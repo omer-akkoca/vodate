@@ -20,13 +20,15 @@
       "twitter": "Continue with X"
     },
     "login": {
-      "title": "Sign in",
+      "title": "Sign In",
       "subtitle": "Pick a side in debates and find people who agree with you.",
       "emailLabel": "Email",
       "emailPlaceholder": "you@example.com",
       "passwordLabel": "Password",
       "passwordPlaceholder": "Enter your password",
-      "submit": "Sign in",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Sign In",
       "divider": "or"
     },
     "validation": {

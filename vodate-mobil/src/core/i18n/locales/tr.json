@@ -26,6 +26,8 @@
       "emailPlaceholder": "ornek@eposta.com",
       "passwordLabel": "Şifre",
       "passwordPlaceholder": "Şifreni gir",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
       "submit": "Giriş yap",
       "divider": "veya"
     },

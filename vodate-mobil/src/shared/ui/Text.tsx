@@ -10,6 +10,7 @@ import { cn } from "@src/shared/lib/cn";
  * Knows nothing about i18n: pass already translated text as children.
  */
 const text = tv({
+  base: "font-sans",
   variants: {
     variant: {
       title: "text-3xl font-bold",

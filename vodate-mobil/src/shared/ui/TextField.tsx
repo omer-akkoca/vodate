@@ -1,47 +1,61 @@
-import { TextInput, View, type TextInputProps } from "react-native";
+import { useRef, type ComponentRef, type ReactNode } from "react";
 import {
   Controller,
   type Control,
   type FieldPathByValue,
   type FieldValues,
 } from "react-hook-form";
+import { Pressable, TextInput, View, type TextInputProps } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
 
 import { Text } from "./Text";
 
-export interface TextFieldProps<TValues extends FieldValues>
-  extends Omit<
-    TextInputProps,
-    "value" | "defaultValue" | "onChangeText" | "onBlur" | "className"
-  > {
-  /** react-hook-form control of the owning form. */
+type SuffixProps =
+  | {
+      suffix?: ReactNode;
+      onSuffixPress?: undefined;
+      suffixAccessibilityLabel?: undefined;
+    }
+  | {
+      suffix: ReactNode;
+      onSuffixPress: () => void;
+      suffixAccessibilityLabel: string;
+    };
+
+interface BaseTextFieldProps<TValues extends FieldValues> extends Omit<
+  TextInputProps,
+  "value" | "defaultValue" | "onChangeText" | "onBlur" | "className"
+> {
   control: Control<TValues>;
-  /** A string field of the form. */
   name: FieldPathByValue<TValues, string>;
-  /** Already translated label. */
-  label: string;
-  /**
-   * Turns the field's error message into display text. Schemas use i18n keys
-   * as messages and this component knows nothing about i18n, so callers pass
-   * a translator here. Without it the raw message is shown.
-   */
+  label?: string;
   formatError?: (message: string) => string | undefined;
+  prefix?: ReactNode;
   className?: string;
+  inputClassName?: string;
 }
 
-/** Text input bound to a react-hook-form field. Every app input goes through this. */
+export type TextFieldProps<TValues extends FieldValues> =
+  BaseTextFieldProps<TValues> & SuffixProps;
+
 export function TextField<TValues extends FieldValues>({
   control,
   name,
   label,
   formatError,
+  prefix,
+  suffix,
+  onSuffixPress,
+  suffixAccessibilityLabel,
   className,
+  inputClassName,
   editable,
   ...inputProps
 }: TextFieldProps<TValues>) {
   const { colors } = useColorScheme();
+  const inputRef = useRef<ComponentRef<typeof TextInput> | null>(null);
 
   return (
     <Controller
@@ -54,25 +68,57 @@ export function TextField<TValues extends FieldValues>({
             ? formatError(message)
             : message
           : undefined;
+        const isEditable = editable ?? !formState.isSubmitting;
 
         return (
           <View className="gap-1.5">
-            <Text variant="label">{label}</Text>
-            <TextInput
-              ref={field.ref}
-              value={typeof field.value === "string" ? field.value : ""}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              editable={editable ?? !formState.isSubmitting}
-              accessibilityLabel={label}
-              placeholderTextColor={colors.muted}
+            {label ? <Text variant="label">{label}</Text> : null}
+            <Pressable
+              accessible={false}
+              disabled={!isEditable}
+              onPress={() => inputRef.current?.focus()}
               className={cn(
-                "h-12 rounded-xl border border-border bg-surface px-4 text-base text-foreground",
+                "h-12 flex-row items-center gap-2 rounded-xl border border-border bg-background px-4",
                 error && "border-danger",
+                !isEditable && "opacity-50",
                 className,
               )}
-              {...inputProps}
-            />
+            >
+              {prefix ? <View>{prefix}</View> : null}
+              <TextInput
+                ref={(node) => {
+                  inputRef.current = node;
+                  field.ref(node);
+                }}
+                value={typeof field.value === "string" ? field.value : ""}
+                onChangeText={field.onChange}
+                onBlur={field.onBlur}
+                editable={isEditable}
+                accessibilityLabel={label}
+                placeholderTextColor={colors.muted}
+                className={cn(
+                  "h-full flex-1 font-sans text-base text-foreground",
+                  inputClassName,
+                )}
+                {...inputProps}
+              />
+              {suffix ? (
+                onSuffixPress ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={suffixAccessibilityLabel}
+                    disabled={!isEditable}
+                    hitSlop={8}
+                    onPress={onSuffixPress}
+                    className="active:opacity-60"
+                  >
+                    {suffix}
+                  </Pressable>
+                ) : (
+                  <View>{suffix}</View>
+                )
+              ) : null}
+            </Pressable>
             {error ? (
               <Text variant="caption" tone="danger">
                 {error}

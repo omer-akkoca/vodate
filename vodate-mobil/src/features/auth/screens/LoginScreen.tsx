@@ -25,9 +25,11 @@ export const LoginScreen = () => {
           contentContainerClassName="flex-grow justify-center px-6 py-8"
           keyboardShouldPersistTaps="handled"
         >
-          <View className="mb-8 gap-2">
-            <Text variant="title">{t("auth.login.title")}</Text>
-            <Text tone="muted">
+          <View className="mb-10 gap-2">
+            <Text variant="title" className="text-center">
+              {t("auth.login.title")}
+            </Text>
+            <Text tone="secondary" className="text-center">
               {t("auth.login.subtitle")}
             </Text>
           </View>

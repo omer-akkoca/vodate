@@ -1,4 +1,6 @@
 const color = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+// Fixed-alpha tokens; must match the alpha in src/core/theme/tokens.ts.
+const colorWithAlpha = (name, alpha) => `rgb(var(--color-${name}) / ${alpha})`;
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -11,11 +13,18 @@ module.exports = {
         background: color("background"),
         surface: color("surface"),
         foreground: color("foreground"),
-        muted: color("muted"),
+        "foreground-secondary": colorWithAlpha("foreground-secondary", 0.6),
+        "foreground-tertiary": colorWithAlpha("foreground-tertiary", 0.3),
+        "foreground-quaternary": colorWithAlpha("foreground-quaternary", 0.18),
         border: color("border"),
         primary: color("primary"),
         "primary-foreground": color("primary-foreground"),
         danger: color("danger"),
+        social: color("social"),
+        "social-foreground": color("social-foreground"),
+        input: color("input"),
+        "input-border": color("input-border"),
+        "input-placeholder": color("input-placeholder"),
       },
       fontFamily: {
         sans: ["Inter"],

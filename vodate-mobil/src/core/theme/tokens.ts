@@ -6,57 +6,111 @@ export type ColorToken =
   | "background"
   | "surface"
   | "foreground"
-  | "muted"
+  // Text hierarchy (iOS label levels): 60% / 30% / 18% opacity.
+  | "foreground-secondary"
+  | "foreground-tertiary"
+  | "foreground-quaternary"
   | "border"
   | "primary"
   | "primary-foreground"
-  | "danger";
+  | "danger"
+  // Social sign-in buttons (Apple / Google / X), scheme-independent:
+  // light-theme background with black label.
+  | "social"
+  | "social-foreground"
+  // Text input fields (TextField), platform-independent.
+  | "input"
+  | "input-border"
+  | "input-placeholder";
 
 export type ColorPalette = Record<ColorToken, string>;
 
+type SocialToken = "social" | "social-foreground";
+type InputToken = Extract<ColorToken, `input${string}`>;
+type TextToken = Extract<ColorToken, `foreground${string}`>;
+
+// 8-digit hex (#RRGGBBAA): alpha is used as-is in raw RN styles; className
+// alpha comes from tailwind.config.js.
+const textLight: Record<TextToken, string> = {
+  foreground: "#000000",
+  "foreground-secondary": "#3C3C4399",
+  "foreground-tertiary": "#3C3C434D",
+  "foreground-quaternary": "#3C3C432E",
+};
+
+const textDark: Record<TextToken, string> = {
+  foreground: "#FFFFFF",
+  "foreground-secondary": "#EBEBF599",
+  "foreground-tertiary": "#EBEBF54D",
+  "foreground-quaternary": "#EBEBF52E",
+};
+
+const LIGHT_BACKGROUND = "#F6F6F6";
+
+const social: Record<SocialToken, string> = {
+  social: LIGHT_BACKGROUND,
+  "social-foreground": "#000000",
+};
+
+const inputLight: Record<InputToken, string> = {
+  input: "#FFFFFF",
+  "input-border": "#E5E5E5",
+  "input-placeholder": "#999999",
+};
+
+const inputDark: Record<InputToken, string> = {
+  input: "#000000",
+  "input-border": "#333333",
+  "input-placeholder": "#757575",
+};
+
 const iosColors: Record<ColorScheme, ColorPalette> = {
   light: {
-    background: "#FFFFFF",
-    surface: "#F2F2F7",
-    foreground: "#000000",
-    muted: "#8A8A8E",
-    border: "#C6C6C8",
+    background: LIGHT_BACKGROUND,
+    surface: "#FFFFFF",
+    border: "#797979",
     primary: "#FF8142",
     "primary-foreground": "#FFFFFF",
     danger: "#FF3B30",
+    ...textLight,
+    ...inputLight,
+    ...social,
   },
   dark: {
-    background: "#000000",
+    background: "#1C1C1E",
     surface: "#1C1C1E",
-    foreground: "#FFFFFF",
-    muted: "#8D8D93",
-    border: "#38383A",
+    border: "#8D8D93",
     primary: "#FF8142",
     "primary-foreground": "#FFFFFF",
     danger: "#FF453A",
+    ...textDark,
+    ...inputDark,
+    ...social,
   },
 };
 
 const androidColors: Record<ColorScheme, ColorPalette> = {
   light: {
-    background: "#FFFBFE",
-    surface: "#F3EDF7",
-    foreground: "#1C1B1F",
-    muted: "#49454F",
-    border: "#CAC4D0",
+    background: LIGHT_BACKGROUND,
+    surface: "#FFFFFF",
+    border: "#797979",
     primary: "#FF8142",
     "primary-foreground": "#FFFFFF",
     danger: "#B3261E",
+    ...textLight,
+    ...inputLight,
+    ...social,
   },
   dark: {
-    background: "#1C1B1F",
+    background: "#1C1C1E",
     surface: "#211F26",
-    foreground: "#E6E1E5",
-    muted: "#CAC4D0",
-    border: "#49454F",
+    border: "#CAC4D0",
     primary: "#FF8142",
     "primary-foreground": "#FFFFFF",
     danger: "#F2B8B5",
+    ...textDark,
+    ...inputDark,
+    ...social,
   },
 };
 

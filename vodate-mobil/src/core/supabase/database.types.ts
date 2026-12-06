@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      districts: {
+        Row: {
+          id: number
+          name: string
+          province_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          name: string
+          province_id: number
+        }
+        Update: {
+          id?: number
+          name?: string
+          province_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "districts_province_id_fkey"
+            columns: ["province_id"]
+            isOneToOne: false
+            referencedRelation: "provinces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           created_at: string
@@ -26,6 +53,7 @@ export type Database = {
           voting_closed_at: string | null
           voting_open: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -50,27 +78,106 @@ export type Database = {
         }
         Relationships: []
       }
+      profile_private: {
+        Row: {
+          birth_date: string | null
+          created_at: string
+          district_id: number | null
+          id: string
+          phone: string | null
+          province_id: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          birth_date?: string | null
+          created_at?: string
+          district_id?: number | null
+          id: string
+          phone?: string | null
+          province_id?: number | null
+          updated_at?: string
+        }
+        Update: {
+          birth_date?: string | null
+          created_at?: string
+          district_id?: number | null
+          id?: string
+          phone?: string | null
+          province_id?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_private_district_in_province"
+            columns: ["district_id", "province_id"]
+            isOneToOne: false
+            referencedRelation: "districts"
+            referencedColumns: ["id", "province_id"]
+          },
+          {
+            foreignKeyName: "profile_private_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profile_private_province_id_fkey"
+            columns: ["province_id"]
+            isOneToOne: false
+            referencedRelation: "provinces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
           created_at: string
+          display_name: string | null
+          gender: Database["public"]["Enums"]["gender"] | null
           id: string
+          onboarding_completed_at: string | null
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
+          display_name?: string | null
+          gender?: Database["public"]["Enums"]["gender"] | null
           id: string
+          onboarding_completed_at?: string | null
           updated_at?: string
           username?: string | null
         }
         Update: {
           avatar_url?: string | null
           created_at?: string
+          display_name?: string | null
+          gender?: Database["public"]["Enums"]["gender"] | null
           id?: string
+          onboarding_completed_at?: string | null
           updated_at?: string
           username?: string | null
+        }
+        Relationships: []
+      }
+      provinces: {
+        Row: {
+          id: number
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: number
+          name: string
+        }
+        Update: {
+          id?: number
+          name?: string
         }
         Relationships: []
       }
@@ -84,6 +191,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -126,6 +234,7 @@ export type Database = {
           type: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           height?: number | null
@@ -171,13 +280,14 @@ export type Database = {
           event_id: string
           fetched_at: string
           id: string
-          raw_json: Json
+          raw_json: NonNullable<Json>
           text: string
           tweet_id: string
           tweeted_at: string
           type: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           author_avatar?: string | null
           author_id: string
@@ -186,7 +296,7 @@ export type Database = {
           event_id: string
           fetched_at?: string
           id?: string
-          raw_json: Json
+          raw_json: NonNullable<Json>
           text?: string
           tweet_id: string
           tweeted_at: string
@@ -201,7 +311,7 @@ export type Database = {
           event_id?: string
           fetched_at?: string
           id?: string
-          raw_json?: Json
+          raw_json?: NonNullable<Json>
           text?: string
           tweet_id?: string
           tweeted_at?: string
@@ -223,7 +333,35 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_admin: { Args: never; Returns: boolean }
+      check_username: { Args: { p_username: string }; Returns: string }
+      complete_onboarding: {
+        Args: {
+          p_avatar_url: string
+          p_birth_date: string
+          p_display_name: string
+          p_district_id?: number
+          p_gender: Database["public"]["Enums"]["gender"]
+          p_province_id?: number
+          p_username: string
+        }
+        Returns: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          gender: Database["public"]["Enums"]["gender"] | null
+          id: string
+          onboarding_completed_at: string | null
+          updated_at: string
+          username: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       save_event_draft: {
         Args: {
           p_event_id: string
@@ -235,7 +373,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      gender: "female" | "male" | "other"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -362,6 +500,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      gender: ["female", "male", "other"],
+    },
   },
 } as const

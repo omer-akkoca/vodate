@@ -20,15 +20,15 @@
       "twitter": "X ile devam et"
     },
     "login": {
-      "title": "Giriş yap",
-      "subtitle": "Tartışmalarda tarafını seç, seninle uyuşanları bul.",
+      "title": "Giriş Yap",
+      "subtitle": "Merhaba! Tekrar hoş geldin, seni özledik",
       "emailLabel": "E-posta",
       "emailPlaceholder": "ornek@eposta.com",
       "passwordLabel": "Şifre",
       "passwordPlaceholder": "Şifreni gir",
       "showPassword": "Şifreyi göster",
       "hidePassword": "Şifreyi gizle",
-      "submit": "Giriş yap",
+      "submit": "Giriş Yap",
       "divider": "veya"
     },
     "validation": {
@@ -52,5 +52,50 @@
       "username": "Kullanıcı adı",
       "email": "E-posta"
     }
+  },
+  "onboarding": {
+    "gender": {
+      "title": "Cinsiyetin",
+      "male": "Erkek",
+      "female": "Kadın"
+    },
+    "birthDate": {
+      "title": "Doğum tarihin"
+    },
+    "profileInfo": {
+      "title": "Profilin",
+      "avatarAdd": "Fotoğraf ekle",
+      "avatarChange": "Fotoğrafı değiştir",
+      "displayNameLabel": "Ad",
+      "displayNamePlaceholder": "Adın ve soyadın",
+      "usernameLabel": "Kullanıcı adı",
+      "usernamePlaceholder": "kullaniciadi",
+      "errors": {
+        "avatarRequired": "Bir profil fotoğrafı seç.",
+        "displayNameLength": "Ad 2–50 karakter olmalı.",
+        "usernameInvalid": "3–20 karakter; sadece küçük harf, rakam, _ ve . kullanılabilir.",
+        "usernameTaken": "Bu kullanıcı adı alınmış.",
+        "checkFailed": "Kullanıcı adı kontrol edilemedi. Bağlantını kontrol edip tekrar dene."
+      }
+    },
+    "location": {
+      "title": "Konumun nerede?",
+      "description": "Nerenin kazananı olduğunu görmek için konumunu paylaşabilirsin.",
+      "allow": "Konum erişimine izin ver",
+      "later": "Sonra",
+      "finish": "Bitir",
+      "provinceLabel": "İl",
+      "districtLabel": "İlçe",
+      "selectPlaceholder": "Seç",
+      "errors": {
+        "permissionDenied": "Konum izni verilmedi. İlini ve ilçeni listeden seçebilirsin.",
+        "notFound": "Konumundan il/ilçe bulunamadı. Listeden seçebilirsin.",
+        "unavailable": "Konumun alınamadı. İlini ve ilçeni listeden seçebilirsin.",
+        "usernameTaken": "Bu kullanıcı adı az önce alındı. Geri dönüp başka bir ad seç.",
+        "underage": "Vodate'i kullanmak için 18 yaşından büyük olmalısın.",
+        "completeFailed": "Profilin kaydedilemedi. Bağlantını kontrol edip tekrar dene."
+      }
+    },
+    "next": "İleri"
   }
 }

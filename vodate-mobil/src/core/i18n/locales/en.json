@@ -21,7 +21,7 @@
     },
     "login": {
       "title": "Sign In",
-      "subtitle": "Pick a side in debates and find people who agree with you.",
+      "subtitle": "Hi! Welcome back, you've been missed",
       "emailLabel": "Email",
       "emailPlaceholder": "you@example.com",
       "passwordLabel": "Password",
@@ -52,5 +52,50 @@
       "username": "Username",
       "email": "Email"
     }
+  },
+  "onboarding": {
+    "gender": {
+      "title": "Your gender",
+      "male": "Male",
+      "female": "Female"
+    },
+    "birthDate": {
+      "title": "Your birth date"
+    },
+    "profileInfo": {
+      "title": "Your profile",
+      "avatarAdd": "Add photo",
+      "avatarChange": "Change photo",
+      "displayNameLabel": "Name",
+      "displayNamePlaceholder": "Your full name",
+      "usernameLabel": "Username",
+      "usernamePlaceholder": "username",
+      "errors": {
+        "avatarRequired": "Choose a profile photo.",
+        "displayNameLength": "Name must be 2–50 characters.",
+        "usernameInvalid": "3–20 characters; only lowercase letters, digits, _ and . are allowed.",
+        "usernameTaken": "This username is taken.",
+        "checkFailed": "Couldn't check the username. Check your connection and try again."
+      }
+    },
+    "location": {
+      "title": "What is your location?",
+      "description": "Share your location to see which place is winning.",
+      "allow": "Allow location access",
+      "later": "Later",
+      "finish": "Finish",
+      "provinceLabel": "Province",
+      "districtLabel": "District",
+      "selectPlaceholder": "Select",
+      "errors": {
+        "permissionDenied": "Location permission was not granted. You can pick your province and district from the list.",
+        "notFound": "Couldn't find a province/district for your location. You can pick it from the list.",
+        "unavailable": "Couldn't get your location. You can pick your province and district from the list.",
+        "usernameTaken": "This username was just taken. Go back and choose another one.",
+        "underage": "You must be over 18 to use Vodate.",
+        "completeFailed": "Couldn't save your profile. Check your connection and try again."
+      }
+    },
+    "next": "Next"
   }
 }

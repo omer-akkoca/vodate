@@ -49,7 +49,7 @@ export const EmailPasswordForm = () => {
                 : { ios: "eye", android: "visibility" }
             }
             size={20}
-            tintColor={colors.muted}
+            tintColor={colors["foreground-secondary"]}
           />
         }
         onSuffixPress={() => setIsPasswordVisible((visible) => !visible)}

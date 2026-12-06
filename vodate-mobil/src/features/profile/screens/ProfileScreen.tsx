@@ -4,8 +4,8 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
-import { SignOutButton } from "@src/features/auth";
-import { Text } from "@src/shared/ui";
+import { useSignOut } from "@src/features/auth";
+import { Button, Text } from "@src/shared/ui";
 
 import { useProfileDetails } from "../hooks/useProfileDetails";
 
@@ -16,6 +16,7 @@ export const ProfileScreen = () => {
   const insets = useSafeAreaInsets();
   const { colors } = useColorScheme();
   const { details, isPending, isError, refetch } = useProfileDetails();
+  const signOut = useSignOut();
 
   if (isPending) {
     return (
@@ -28,7 +29,7 @@ export const ProfileScreen = () => {
   if (isError) {
     return (
       <View className="flex-1 items-center justify-center gap-4 bg-background px-6">
-        <Text tone="muted" align="center">
+        <Text tone="secondary" align="center">
           {t("common.errors.generic")}
         </Text>
         <Pressable accessibilityRole="button" onPress={() => void refetch()}>
@@ -65,7 +66,7 @@ export const ProfileScreen = () => {
             key={item.field}
             className="gap-1 rounded-xl border border-border bg-surface px-4 py-3"
           >
-            <Text variant="caption" tone="muted">
+            <Text variant="caption" tone="secondary">
               {t(`profile.fields.${item.field}`)}
             </Text>
             <Text>{item.value}</Text>
@@ -73,7 +74,13 @@ export const ProfileScreen = () => {
         ))}
       </View>
 
-      <SignOutButton className="mt-auto w-full" />
+      <Button
+        label={t("auth.signOut.label")}
+        variant="outlined"
+        loading={signOut.isPending}
+        onPress={() => signOut.mutate()}
+        testID="profile-sign-out"
+      />
     </ScrollView>
   );
 };

@@ -3,9 +3,9 @@ import { View } from "react-native";
 
 import { Text } from "@src/shared/ui";
 
+import { AppleIcon, GoogleIcon, XIcon } from "@assets/vector/socialIcons";
 import { useSocialSignIn } from "../hooks/useSocialSignIn";
-import { AppleSignInButton } from "./AppleSignInButton";
-import { AuthButton } from "./AuthButton";
+import { SocialPillButton } from "./SocialPillButton";
 
 export const SocialSignInButtons = () => {
   const { t } = useTranslation();
@@ -21,25 +21,27 @@ export const SocialSignInButtons = () => {
 
   return (
     <View className="gap-3">
-      <AuthButton
-        variant="x"
-        label={t("auth.signIn.twitter")}
-        onPress={signInWithX}
-        loading={pendingProvider === "x"}
-        disabled={isBusy}
-      />
       {isAppleAvailable ? (
-        <AppleSignInButton
+        <SocialPillButton
+          provider={AppleIcon}
+          label={t("auth.signIn.apple")}
           onPress={signInWithApple}
           loading={pendingProvider === "apple"}
           disabled={isBusy}
         />
       ) : null}
-      <AuthButton
-        variant="google"
+      <SocialPillButton
+        provider={GoogleIcon}
         label={t("auth.signIn.google")}
         onPress={signInWithGoogle}
         loading={pendingProvider === "google"}
+        disabled={isBusy}
+      />
+      <SocialPillButton
+        provider={XIcon}
+        label={t("auth.signIn.twitter")}
+        onPress={signInWithX}
+        loading={pendingProvider === "x"}
         disabled={isBusy}
       />
       {errorKey ? (

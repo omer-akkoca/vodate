@@ -17,9 +17,9 @@ export default function TabsLayout() {
     <NativeTabs
       tintColor={colors.primary}
       backgroundColor={colors.background}
-      iconColor={{ default: colors.muted, selected: colors.primary }}
+      iconColor={{ default: colors["foreground-secondary"], selected: colors.primary }}
       labelStyle={{
-        default: { color: colors.muted },
+        default: { color: colors["foreground-secondary"] },
         selected: { color: colors.primary },
       }}
     >

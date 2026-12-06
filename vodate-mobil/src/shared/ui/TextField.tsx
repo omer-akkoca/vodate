@@ -78,7 +78,7 @@ export function TextField<TValues extends FieldValues>({
               disabled={!isEditable}
               onPress={() => inputRef.current?.focus()}
               className={cn(
-                "h-12 flex-row items-center gap-2 rounded-xl border border-border bg-background px-4",
+                "h-12 flex-row items-center gap-2 rounded-xl border border-input-border bg-input px-4",
                 error && "border-danger",
                 !isEditable && "opacity-50",
                 className,
@@ -95,12 +95,19 @@ export function TextField<TValues extends FieldValues>({
                 onBlur={field.onBlur}
                 editable={isEditable}
                 accessibilityLabel={label}
-                placeholderTextColor={colors.muted}
+                placeholderTextColor={colors["input-placeholder"]}
+                cursorColor={colors.primary}
+                selectionColor={colors.primary}
+                selectionHandleColor={colors.primary}
                 className={cn(
-                  "h-full flex-1 font-sans text-base text-foreground",
+                  "m-0 h-full flex-1 p-0 font-sans text-[16px] text-foreground",
                   inputClassName,
                 )}
                 {...inputProps}
+                style={[
+                  { includeFontPadding: false, textAlignVertical: "center" },
+                  inputProps.style,
+                ]}
               />
               {suffix ? (
                 onSuffixPress ? (

@@ -10,7 +10,7 @@ const button = tv({
   base: "h-12 flex-row items-center justify-center rounded-full px-6 active:opacity-80",
   variants: {
     variant: {
-      fill: "bg-primary",
+      fill: "bg-primary shadow-sm",
       outlined: "border-[1.5px] border-primary",
       text: "",
     },
@@ -29,7 +29,7 @@ export type ButtonVariant = NonNullable<VariantProps<typeof button>["variant"]>;
 
 const content: Record<ButtonVariant, { tone: TextTone; spinner: ColorToken }> =
   {
-    fill: { tone: "inverse", spinner: "background" },
+    fill: { tone: "onPrimary", spinner: "primary-foreground" },
     outlined: { tone: "primary", spinner: "primary" },
     text: { tone: "primary", spinner: "primary" },
   };

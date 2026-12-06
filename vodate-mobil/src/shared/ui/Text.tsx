@@ -8,7 +8,7 @@ const text = tv({
   base: "font-sans",
   variants: {
     variant: {
-      title: "text-3xl font-bold",
+      title: "text-3xl font-medium",
       heading: "text-xl font-semibold",
       body: "text-base",
       button: "text-base font-medium",
@@ -17,11 +17,12 @@ const text = tv({
     },
     tone: {
       default: "text-foreground",
-      muted: "text-muted",
+      secondary: "text-foreground-secondary",
+      tertiary: "text-foreground-tertiary",
+      quaternary: "text-foreground-quaternary",
       danger: "text-danger",
       primary: "text-primary",
       onPrimary: "text-primary-foreground",
-      inverse: "text-background",
     },
     align: {
       left: "text-left",
@@ -39,11 +40,12 @@ type TextVariants = VariantProps<typeof text>;
 
 export type TextVariant = NonNullable<TextVariants["variant"]>;
 export type TextTone = NonNullable<TextVariants["tone"]>;
+export type TextAlign = NonNullable<TextVariants["align"]>;
 
 export interface TextProps extends Omit<RNTextProps, "className"> {
   variant?: TextVariant;
   tone?: TextTone;
-  align?: NonNullable<TextVariants["align"]>;
+  align?: TextAlign;
   className?: string;
 }
 

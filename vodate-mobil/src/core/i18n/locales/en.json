@@ -21,7 +21,7 @@
     },
     "login": {
       "title": "Sign In",
-      "subtitle": "Pick a side in debates and find people who agree with you.",
+      "subtitle": "Hi! Welcome back, you've been missed",
       "emailLabel": "Email",
       "emailPlaceholder": "you@example.com",
       "passwordLabel": "Password",

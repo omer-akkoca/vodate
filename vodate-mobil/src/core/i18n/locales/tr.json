@@ -20,15 +20,15 @@
       "twitter": "X ile devam et"
     },
     "login": {
-      "title": "Giriş yap",
-      "subtitle": "Tartışmalarda tarafını seç, seninle uyuşanları bul.",
+      "title": "Giriş Yap",
+      "subtitle": "Merhaba! Tekrar hoş geldin, seni özledik",
       "emailLabel": "E-posta",
       "emailPlaceholder": "ornek@eposta.com",
       "passwordLabel": "Şifre",
       "passwordPlaceholder": "Şifreni gir",
       "showPassword": "Şifreyi göster",
       "hidePassword": "Şifreyi gizle",
-      "submit": "Giriş yap",
+      "submit": "Giriş Yap",
       "divider": "veya"
     },
     "validation": {

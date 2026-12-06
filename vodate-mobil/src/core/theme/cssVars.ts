@@ -1,8 +1,8 @@
 import type { ColorPalette } from "./tokens";
 
-/** `#RRGGBB` → `"R G B"`, the channel format Tailwind's `<alpha-value>` expects. */
+/** `#RRGGBB` or `#RRGGBBAA` → `"R G B"` (alpha dropped), the channel format Tailwind's `<alpha-value>` expects. */
 export const hexToRgbChannels = (hex: string): string => {
-  const match = /^#?([0-9a-f]{6})$/i.exec(hex);
+  const match = /^#?([0-9a-f]{6})(?:[0-9a-f]{2})?$/i.exec(hex);
   if (!match) {
     throw new Error(`Invalid hex color: ${hex}`);
   }

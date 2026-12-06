@@ -16,7 +16,7 @@ app  →  store  →  features  →  shared / core
 | `shared/`   | `core`                               | `features`, `store`, `app`             |
 | `core/`     | (sadece dış kütüphaneler)            | `features`, `store`, `shared`, `app`   |
 
-Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir; `profile` → `auth` izinlidir.
+Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir; `profile` → `auth`, `onboarding` → `auth` ve `onboarding` → `profile` izinlidir.
 
 ## Ağaç
 
@@ -27,6 +27,7 @@ app/                          # Expo Router rotaları; sadece feature ekranını
 │   ├── _layout.tsx           # Sekmeler; ikonlar SF Symbols (iOS) / Material (Android), profilde avatar
 │   ├── index.tsx             # home → HomeScreen
 │   └── profile.tsx           # profile → ProfileScreen
+├── onboarding/               # Giriş sonrası profil tamamlama: gender → birth-date → profile → location
 └── auth/                     # login, callback
 
 src/
@@ -108,7 +109,7 @@ features/auth/
 │   ├── useSession.ts               # Redux'tan session
 │   └── useAuthStore.ts             # auth slice'ına tipli useSelector/useDispatch
 ├── lib/                            # mapAuthError, parseOAuthCallback, toStoredSession, errors
-├── providers/AuthProvider.tsx      # onAuthStateChange → auth slice; splash'i kapatır
+├── providers/AuthProvider.tsx      # onAuthStateChange → auth slice
 ├── schemas/auth.schema.ts
 ├── screens/LoginScreen.tsx         # app/auth/login.tsx
 ├── store/auth.slice.ts             # session + status
@@ -125,8 +126,10 @@ features/profile/
 │   ├── queryKeys.ts                # profileKeys
 │   ├── useProfile.ts               # useQuery; oturumdaki kullanıcının id'si
 │   ├── useProfileDetails.ts        # profil + gösterilecek alanlar
-│   └── useProfileAvatarUrl.ts      # tab ikonu için avatar
+│   ├── useProfileAvatarUrl.ts      # tab ikonu için avatar
+│   └── useOnboardingStatus.ts      # kök navigator için onboarding durumu
 ├── lib/getProfileDetails.ts        # avatar + en fazla 3 alan (ad, kullanıcı adı, e-posta)
+├── lib/needsOnboarding.ts          # onboarding_completed_at boş mu
 ├── screens/ProfileScreen.tsx       # app/(tabs)/profile.tsx
 ├── types.ts
 └── index.ts
@@ -134,7 +137,9 @@ features/profile/
 
 `features/home` şimdilik sadece `screens/HomeScreen.tsx` içerir (`app/(tabs)/index.tsx`).
 
-Oturum akışı: Supabase session'ı MMKV'de tutar ve yeniler → `AuthProvider` `onAuthStateChange` ile `auth` slice'ına yazar → `app/_layout.tsx` `useSession()` ile `Stack.Protected` guard'larını belirler. Giriş mutation'ları Redux'a doğrudan yazmaz.
+`features/onboarding` şimdilik iskelet: 4 adımın ekranı (`GenderScreen`, `BirthDateScreen`, `ProfileInfoScreen`, `LocationScreen`) ve ortak `components/OnboardingStep.tsx`. Adımların cevapları `store/onboarding.slice.ts`'te toplanır: her ekran "İleri"de (`OnboardingStep` `onNext`) kendi action'ını dispatch eder (`genderSaved`, `birthDateSaved`, `profileInfoSaved`, `locationSaved`); son adım hepsini tek istekte gönderir. Slice kalıcı değildir; `auth/signedOut` ve oturum bitince sıfırlanır. 3. adımda (`ProfileInfoScreen`) "İleri" önce form doğrulamasını (`schemas/profileInfo.schema.ts`), sonra `api/onboarding.api.ts` `checkUsername` → `check_username` RPC'sini çalıştırır; `ok` dönerse adım kaydedilir ve konuma geçilir, `invalid`/`taken` kullanıcı adı alanında hata olarak gösterilir. Avatar `expo-image-picker` ile seçilir, yerel URI olarak tutulur ve son adımda yüklenir. 4. adım (`LocationScreen`, opsiyonel): "Konum erişimine izin ver" `expo-location` ile konumu alır, cihazda adrese çevirir ve `lib/matchLocation.ts` ile `provinces`/`districts` satırlarına eşler (koordinat sunucuya gitmez); il/ilçe alanları (iOS SwiftUI `Picker`, Android Material `ExposedDropdownMenu`) düzenlenebilir. "Bitir" ya da "Sonra" `useCompleteOnboarding`'i çalıştırır: avatar `avatars/{userId}/` altına yüklenir, `complete_onboarding` tek istekte çağrılır (konum "Sonra"da boş), profil sorgusu yenilenir ve kök navigator `(tabs)`'a geçer. Adımlar `app/onboarding/` altında; `complete_onboarding` RPC'si henüz bağlı değil.
+
+Oturum akışı: Supabase session'ı MMKV'de tutar ve yeniler → `AuthProvider` `onAuthStateChange` ile `auth` slice'ına yazar → `app/_layout.tsx` `useSession()` ve `useOnboardingStatus()` ile `Stack.Protected` guard'larını belirler: oturum yoksa login, `profiles.onboarding_completed_at` boşsa `onboarding`, değilse `(tabs)`. Profil yüklenene kadar login ekranı kalır; splash'i ilk açılışta oturum ve profil belli olunca kök navigator kapatır. Profil okunamazsa uygulama kilitlenmez, `(tabs)` açılır. Giriş mutation'ları Redux'a doğrudan yazmaz.
 
 Provider sırası (`app/_layout.tsx`): `StoreProvider` (`@src/store`) → `AppProviders` (core: SafeArea, Query, Theme) → `AuthProvider` → navigator. Core store'u import edemediği için Redux, `AppProviders`'ın dışında sarılır.
 

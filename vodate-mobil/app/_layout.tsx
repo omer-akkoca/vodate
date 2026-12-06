@@ -1,20 +1,39 @@
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
 
 import { AppProviders } from "@src/core/providers/AppProviders";
 import { useColorScheme } from "@src/core/theme";
 import { AuthProvider, useSession } from "@src/features/auth";
+import { useOnboardingStatus } from "@src/features/profile";
 import { StoreProvider } from "@src/store";
 
-// Hidden by AuthProvider once the initial session is known.
+// Hidden by RootNavigator once the session and onboarding state are known.
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
-  const { isLoading, isAuthenticated } = useSession();
+  const { isLoading: isSessionLoading, isAuthenticated } = useSession();
+  const { isLoading: isOnboardingLoading, needsOnboarding } =
+    useOnboardingStatus();
   const { colors } = useColorScheme();
 
-  if (isLoading) return null;
+  const isLoading = isSessionLoading || isOnboardingLoading;
+  // Signed in and the profile is known; until then the login screen stays.
+  const isReady = isAuthenticated && !isOnboardingLoading;
+
+  // Keep the splash only for the first load; after that the navigator stays
+  // mounted so a sign-in doesn't tear it down while the profile loads.
+  const [hasBooted, setHasBooted] = useState(false);
+  if (!hasBooted && !isLoading) setHasBooted(true);
+
+  useEffect(() => {
+    if (hasBooted) {
+      void SplashScreen.hideAsync();
+    }
+  }, [hasBooted]);
+
+  if (!hasBooted) return null;
 
   return (
     <>
@@ -25,10 +44,13 @@ function RootNavigator() {
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        <Stack.Protected guard={isAuthenticated}>
+        <Stack.Protected guard={isReady && !needsOnboarding}>
           <Stack.Screen name="(tabs)" />
         </Stack.Protected>
-        <Stack.Protected guard={!isAuthenticated}>
+        <Stack.Protected guard={isReady && needsOnboarding}>
+          <Stack.Screen name="onboarding" />
+        </Stack.Protected>
+        <Stack.Protected guard={!isReady}>
           <Stack.Screen name="auth/login" />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" />

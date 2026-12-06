@@ -25,7 +25,7 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 - `src/core/`: altyapı (config, i18n, monitoring, providers, query, storage, supabase, theme). İş mantığı içermez; feature ve store import etmez.
 - `src/shared/`: domain bilmeyen ortak parçalar. Bir şey ancak en az iki feature kullanınca buraya taşınır. Feature ve store import etmez.
 - `src/features/<ad>/`: domain kodu. Dışarıya sadece `index.ts` ile açılır; başka bir feature'ın iç dosyası import edilmez.
-  - `auth` hiçbir feature'a bağımlı değildir; `profile` auth'a bağımlı olabilir.
+  - `auth` hiçbir feature'a bağımlı değildir; `profile` ve `onboarding` auth'a, `onboarding` ayrıca `profile`'a bağımlı olabilir (`profile` onboarding'e bağımlı olamaz).
     Dosya düzeyindeki yapı: `docs/architecture.md`.
     Bu sınırları eslint-plugin-boundaries denetler; lint'teki bir boundaries hatası mimari ihlal demektir, kuralı gevşeterek değil kodu taşıyarak çöz.
 

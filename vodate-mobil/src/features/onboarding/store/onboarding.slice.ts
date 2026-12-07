@@ -2,21 +2,22 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 import { authActions } from "@src/features/auth";
 
-import type { Gender, LocationDraft, ProfileInfoDraft } from "../types";
+import type { Gender, ProfileInfoDraft } from "../types";
 
 export interface OnboardingState {
   gender: Gender | null;
-  /** `YYYY-MM-DD`, the format `complete_onboarding` expects. */
   birthDate: string | null;
   profileInfo: ProfileInfoDraft | null;
-  location: LocationDraft | null;
+  provinceId: number | null;
+  districtId: number | null;
 }
 
 const initialState: OnboardingState = {
   gender: null,
   birthDate: null,
   profileInfo: null,
-  location: null,
+  provinceId: null,
+  districtId: null,
 };
 
 export const onboardingSlice = createSlice({
@@ -32,14 +33,18 @@ export const onboardingSlice = createSlice({
     profileInfoSaved: (state, action: PayloadAction<ProfileInfoDraft>) => {
       state.profileInfo = action.payload;
     },
-    locationSaved: (state, action: PayloadAction<LocationDraft>) => {
-      state.location = action.payload;
+    /** A different province invalidates the chosen district. */
+    provinceSelected: (state, action: PayloadAction<number>) => {
+      if (state.provinceId !== action.payload) state.districtId = null;
+      state.provinceId = action.payload;
+    },
+    districtSelected: (state, action: PayloadAction<number>) => {
+      state.districtId = action.payload;
     },
     /** After `complete_onboarding` succeeds. */
     reset: () => initialState,
   },
   extraReducers: (builder) => {
-    // The draft belongs to the signed-in user; drop it when the session ends.
     builder
       .addCase(authActions.signedOut, () => initialState)
       .addMatcher(
@@ -53,7 +58,8 @@ export const onboardingSlice = createSlice({
     selectGender: (state) => state.gender,
     selectBirthDate: (state) => state.birthDate,
     selectProfileInfo: (state) => state.profileInfo,
-    selectLocation: (state) => state.location,
+    selectProvinceId: (state) => state.provinceId,
+    selectDistrictId: (state) => state.districtId,
   },
 });
 
@@ -64,10 +70,6 @@ export const {
   selectGender,
   selectBirthDate,
   selectProfileInfo,
-  selectLocation,
+  selectProvinceId,
+  selectDistrictId,
 } = onboardingSlice.selectors;
-
-/** The part of the root state this feature knows about. */
-export type OnboardingRootState = {
-  [onboardingSlice.reducerPath]: OnboardingState;
-};

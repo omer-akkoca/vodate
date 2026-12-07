@@ -2,22 +2,21 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as Location from "expo-location";
 
 import { matchDistrict, matchProvince } from "../lib/matchLocation";
-import { districtsQuery, provincesQuery } from "./useLocationOptions";
+import type { LocationDraft } from "../types";
 import { onboardingKeys } from "./queryKeys";
+import { districtsQuery, provincesQuery } from "./useLocationOptions";
 
 export type LocateErrorCode = "permissionDenied" | "notFound" | "unavailable";
 
 export class LocateError extends Error {
-  constructor(readonly code: LocateErrorCode) {
+  /** `provinceId`: set when the province matched but the district did not. */
+  constructor(
+    readonly code: LocateErrorCode,
+    readonly provinceId: number | null = null,
+  ) {
     super(code);
     this.name = "LocateError";
   }
-}
-
-export interface LocatedPlace {
-  provinceId: number;
-  /** Null when the province was found but not the district. */
-  districtId: number | null;
 }
 
 /**
@@ -30,7 +29,7 @@ export const useLocateMe = () => {
 
   return useMutation({
     mutationKey: onboardingKeys.locate(),
-    mutationFn: async (): Promise<LocatedPlace> => {
+    mutationFn: async (): Promise<LocationDraft> => {
       const { granted } = await Location.requestForegroundPermissionsAsync();
       if (!granted) throw new LocateError("permissionDenied");
 
@@ -45,20 +44,20 @@ export const useLocateMe = () => {
       }
       if (!address) throw new LocateError("notFound");
 
-      const provinces = await queryClient.fetchQuery(provincesQuery);
+      const provinces = await queryClient.query(provincesQuery);
       const province = matchProvince(provinces, [address.region, address.city]);
       if (!province) throw new LocateError("notFound");
 
-      const districts = await queryClient.fetchQuery(
-        districtsQuery(province.id),
-      );
+      const districts = await queryClient.query(districtsQuery(province.id));
       const district = matchDistrict(
         districts,
         [address.subregion, address.district, address.city],
         province.name,
       );
 
-      return { provinceId: province.id, districtId: district?.id ?? null };
+      if (!district) throw new LocateError("notFound", province.id);
+
+      return { provinceId: province.id, districtId: district.id };
     },
   });
 };

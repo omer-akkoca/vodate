@@ -1,15 +1,7 @@
-/**
- * Birth dates are kept as `YYYY-MM-DD` strings (what `complete_onboarding`
- * takes). Native pickers work with `Date`: SwiftUI in local time, Material 3
- * at UTC midnight, so conversions take the zone explicitly.
- */
-
 export type DateZone = "local" | "utc";
 
-/** Earliest birth date the database accepts. */
 export const MIN_BIRTH_DATE = "1900-01-01";
-/** Minimum age; the database rejects younger users. */
-export const MIN_AGE_YEARS = 18;
+export const MIN_AGE_YEARS = 12;
 
 const pad = (value: number, length = 2) => String(value).padStart(length, "0");
 
@@ -37,10 +29,6 @@ export const fromIsoDate = (isoDate: string, zone: DateZone): Date => {
     : new Date(year, month - 1, day);
 };
 
-/**
- * Latest allowed birth date: `today` minus 18 years. Feb 29 becomes Feb 28 in
- * a non-leap year, like Postgres' `current_date - interval '18 years'`.
- */
 export const getMaxBirthDate = (today: Date): string => {
   const year = today.getFullYear() - MIN_AGE_YEARS;
   const month = today.getMonth() + 1;

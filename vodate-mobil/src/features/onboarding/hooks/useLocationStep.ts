@@ -1,56 +1,68 @@
+import { router } from "expo-router";
 import { useState } from "react";
 
+import { useAppDispatch, useAppSelector } from "@src/store/hooks";
 import { mapCompleteError } from "../lib/mapCompleteError";
+import {
+  onboardingActions,
+  selectDistrictId,
+  selectProvinceId,
+} from "../store/onboarding.slice";
 import { useCompleteOnboarding } from "./useCompleteOnboarding";
 import { LocateError, useLocateMe } from "./useLocateMe";
 import { useDistricts, useProvinces } from "./useLocationOptions";
 
-/**
- * Last step. "Allow location" fills province/district from the device; the
- * fields stay editable (and appear for manual choice if locating fails).
- * "Finish" completes onboarding with the location, "Later" without it.
- */
+export type LocationStepMode = "choice" | "manual";
+
 export const useLocationStep = () => {
-  const [provinceId, setProvinceId] = useState<number | null>(null);
-  const [districtId, setDistrictId] = useState<number | null>(null);
-  const [showFields, setShowFields] = useState(false);
+  const dispatch = useAppDispatch();
+  const [mode, setMode] = useState<LocationStepMode>("choice");
+  const provinceId = useAppSelector(selectProvinceId);
+  const districtId = useAppSelector(selectDistrictId);
 
   const provinces = useProvinces();
   const districts = useDistricts(provinceId);
   const locate = useLocateMe();
   const complete = useCompleteOnboarding();
 
-  const selectProvince = (id: number) => {
-    if (id === provinceId) return;
-    setProvinceId(id);
-    setDistrictId(null);
-  };
-
   const locateMe = () => {
     locate.mutate(undefined, {
       onSuccess: (place) => {
-        setProvinceId(place.provinceId);
-        setDistrictId(place.districtId);
+        dispatch(onboardingActions.provinceSelected(place.provinceId));
+        dispatch(onboardingActions.districtSelected(place.districtId));
+        setMode("manual");
       },
-      onSettled: () => setShowFields(true),
+      onError: (error) => {
+        if (error instanceof LocateError && error.provinceId !== null) {
+          dispatch(onboardingActions.provinceSelected(error.provinceId));
+        }
+        setMode("manual");
+      },
     });
   };
 
   const isBusy = locate.isPending || complete.isPending;
 
   return {
-    showFields,
-    provinces: provinces.data ?? [],
-    districts: districts.data ?? [],
-    provinceId,
-    districtId,
-    selectProvince,
-    selectDistrict: setDistrictId,
+    mode,
+    provinceName:
+      provinces.data?.find((province) => province.id === provinceId)?.name ??
+      null,
+    districtName:
+      districts.data?.find((district) => district.id === districtId)?.name ??
+      null,
+    hasProvince: provinceId !== null,
     locateMe,
+    enterManually: () => setMode("manual"),
+    openProvincePicker: () => router.push("/onboarding/province-picker"),
+    openDistrictPicker: () => router.push("/onboarding/district-picker"),
     isLocating: locate.isPending,
     locateErrorCode:
-      locate.error instanceof LocateError ? locate.error.code : null,
-    hasLocateFailed: locate.isError,
+      locate.error instanceof LocateError
+        ? locate.error.code
+        : locate.isError
+          ? ("unavailable" as const)
+          : null,
     canFinish: provinceId !== null && districtId !== null && !isBusy,
     finish: () => {
       if (provinceId !== null && districtId !== null) {
@@ -58,7 +70,8 @@ export const useLocationStep = () => {
       }
     },
     skip: () => complete.mutate(null),
-    isCompleting: complete.isPending,
+    isSaving: complete.isPending && complete.variables !== null,
+    isSkipping: complete.isPending && complete.variables === null,
     isBusy,
     completeErrorKey: complete.error ? mapCompleteError(complete.error) : null,
   };

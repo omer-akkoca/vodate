@@ -71,7 +71,6 @@
       "usernameLabel": "Kullanıcı adı",
       "usernamePlaceholder": "kullaniciadi",
       "errors": {
-        "avatarRequired": "Bir profil fotoğrafı seç.",
         "displayNameLength": "Ad 2–50 karakter olmalı.",
         "usernameInvalid": "3–20 karakter; sadece küçük harf, rakam, _ ve . kullanılabilir.",
         "usernameTaken": "Bu kullanıcı adı alınmış.",
@@ -81,12 +80,20 @@
     "location": {
       "title": "Konumun nerede?",
       "description": "Nerenin kazananı olduğunu görmek için konumunu paylaşabilirsin.",
-      "allow": "Konum erişimine izin ver",
-      "later": "Sonra",
+      "allow": "Konum Erişimine İzin Ver",
+      "manual": "Konumu Elle Gir",
+      "skip": "Bu Adımı Atla",
       "finish": "Bitir",
       "provinceLabel": "İl",
       "districtLabel": "İlçe",
       "selectPlaceholder": "Seç",
+      "picker": {
+        "provinceTitle": "İlini seç",
+        "districtTitle": "İlçeni seç",
+        "searchPlaceholder": "Ara",
+        "save": "Kaydet",
+        "noResults": "Sonuç bulunamadı."
+      },
       "errors": {
         "permissionDenied": "Konum izni verilmedi. İlini ve ilçeni listeden seçebilirsin.",
         "notFound": "Konumundan il/ilçe bulunamadı. Listeden seçebilirsin.",

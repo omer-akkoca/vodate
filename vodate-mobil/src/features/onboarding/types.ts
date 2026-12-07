@@ -4,7 +4,10 @@ export type Gender = Enums<"gender">;
 
 /** Step 3: avatar, display name and username. */
 export interface ProfileInfoDraft {
-  /** Local image URI; uploaded on the last step before `complete_onboarding`. */
+  /**
+   * Local image URI, uploaded on the last step before `complete_onboarding`.
+   * Empty string when the user skipped the photo.
+   */
   avatarUri: string;
   displayName: string;
   username: string;
@@ -24,6 +27,12 @@ export interface BirthDatePickerProps {
   /** Latest selectable date, `YYYY-MM-DD`. */
   maxDate: string;
   onChange: (value: string) => void;
+}
+
+/** A row of `provinces` or `districts` as shown in a picker. */
+export interface Place {
+  id: number;
+  name: string;
 }
 
 export type Province = Pick<Tables<"provinces">, "id" | "name">;

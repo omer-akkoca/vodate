@@ -29,10 +29,6 @@ const toItem = (
 
 export type SessionUser = Pick<User, "email" | "user_metadata">;
 
-/**
- * What the profile screen shows: the avatar and at most three filled-in
- * fields. The `profiles` row wins over provider metadata.
- */
 export const getProfileDetails = (
   profile: Profile | null,
   user: SessionUser | null,

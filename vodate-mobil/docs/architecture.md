@@ -16,7 +16,7 @@ app  →  store  →  features  →  shared / core
 | `shared/`   | `core`                               | `features`, `store`, `app`             |
 | `core/`     | (sadece dış kütüphaneler)            | `features`, `store`, `shared`, `app`   |
 
-Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir; `profile` → `auth`, `onboarding` → `auth` ve `onboarding` → `profile` izinlidir.
+Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir; `profile` → `auth`, `onboarding` → `auth`, `onboarding` → `profile`, `home` → `auth` ve `home` → `profile` izinlidir.
 
 ## Ağaç
 

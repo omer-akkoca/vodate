@@ -25,6 +25,10 @@ module.exports = {
         input: color("input"),
         "input-border": color("input-border"),
         "input-placeholder": color("input-placeholder"),
+        "card-matches": color("card-matches"),
+        "card-monthly": color("card-monthly"),
+        "card-city": color("card-city"),
+        "card-foreground": color("card-foreground"),
       },
       fontFamily: {
         sans: ["Inter"],

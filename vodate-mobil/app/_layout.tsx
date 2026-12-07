@@ -35,6 +35,16 @@ function RootNavigator() {
 
   if (!hasBooted) return null;
 
+  // Pages pushed from the home cards: native header with a back button only.
+  const detailScreenOptions = {
+    headerShown: true,
+    title: "",
+    headerShadowVisible: false,
+    headerBackButtonDisplayMode: "minimal",
+    headerStyle: { backgroundColor: colors.background },
+    headerTintColor: colors.foreground,
+  } as const;
+
   return (
     <>
       <StatusBar style="auto" />
@@ -46,6 +56,9 @@ function RootNavigator() {
       >
         <Stack.Protected guard={isReady && !needsOnboarding}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="matches" options={detailScreenOptions} />
+          <Stack.Screen name="monthly-top" options={detailScreenOptions} />
+          <Stack.Screen name="city-top" options={detailScreenOptions} />
         </Stack.Protected>
         <Stack.Protected guard={isReady && needsOnboarding}>
           <Stack.Screen name="onboarding" />

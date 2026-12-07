@@ -44,7 +44,18 @@
     }
   },
   "home": {
-    "title": "Home"
+    "welcome": "Welcome, {{name}}",
+    "welcomeNoName": "Welcome",
+    "cards": {
+      "matches": "See my matches",
+      "monthlyTop": "See this month's most right",
+      "cityTop": "See your city's most right"
+    },
+    "pages": {
+      "matches": "My matches",
+      "monthlyTop": "This month's most right",
+      "cityTop": "Your city's most right"
+    }
   },
   "profile": {
     "fields": {

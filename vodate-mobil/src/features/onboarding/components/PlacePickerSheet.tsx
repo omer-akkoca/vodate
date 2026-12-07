@@ -19,17 +19,13 @@ interface PlacePickerSheetProps {
   onSave: (id: number) => void;
 }
 
-/**
- * Body of the province/district form sheets: search on top, the list in the
- * middle and "Save" at the bottom. Saving calls `onSave` and closes the sheet.
- */
-export const PlacePickerSheet = ({
+export const PlacePickerSheet: React.FC<PlacePickerSheetProps> = ({
   title,
   places,
   isLoading,
   initialId,
   onSave,
-}: PlacePickerSheetProps) => {
+}) => {
   const { t } = useTranslation();
   const { colors } = useColorScheme();
   const insets = useSafeAreaInsets();
@@ -68,6 +64,7 @@ export const PlacePickerSheet = ({
       ) : (
         <FlashList
           data={picker.items}
+          nestedScrollEnabled
           keyExtractor={(item) => String(item.id)}
           extraData={picker.selectedId}
           keyboardShouldPersistTaps="handled"

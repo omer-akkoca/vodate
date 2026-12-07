@@ -44,7 +44,18 @@
     }
   },
   "home": {
-    "title": "Anasayfa"
+    "welcome": "Hoş geldin, {{name}}",
+    "welcomeNoName": "Hoş geldin",
+    "cards": {
+      "matches": "Eşleşmelerimi gör",
+      "monthlyTop": "Ayın haklılarını gör",
+      "cityTop": "Şehrin en haklılarını gör"
+    },
+    "pages": {
+      "matches": "Eşleşmelerim",
+      "monthlyTop": "Ayın haklıları",
+      "cityTop": "Şehrin en haklıları"
+    }
   },
   "profile": {
     "fields": {

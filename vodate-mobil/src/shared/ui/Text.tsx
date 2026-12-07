@@ -23,6 +23,7 @@ const text = tv({
       danger: "text-danger",
       primary: "text-primary",
       onPrimary: "text-primary-foreground",
+      onCard: "text-card-foreground",
     },
     align: {
       left: "text-left",

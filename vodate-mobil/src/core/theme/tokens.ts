@@ -21,11 +21,17 @@ export type ColorToken =
   // Text input fields (TextField), platform-independent.
   | "input"
   | "input-border"
-  | "input-placeholder";
+  | "input-placeholder"
+  // Home cards, scheme-independent: mid-tone pastels with white labels.
+  | "card-matches"
+  | "card-monthly"
+  | "card-city"
+  | "card-foreground";
 
 export type ColorPalette = Record<ColorToken, string>;
 
 type SocialToken = "social" | "social-foreground";
+type CardToken = Extract<ColorToken, `card-${string}`>;
 type InputToken = Extract<ColorToken, `input${string}`>;
 type TextToken = Extract<ColorToken, `foreground${string}`>;
 
@@ -52,6 +58,13 @@ const social: Record<SocialToken, string> = {
   "social-foreground": "#000000",
 };
 
+const card: Record<CardToken, string> = {
+  "card-matches": "#9B8AE6",
+  "card-monthly": "#4FB5A5",
+  "card-city": "#F0907A",
+  "card-foreground": "#FFFFFF",
+};
+
 const inputLight: Record<InputToken, string> = {
   input: "#FFFFFF",
   "input-border": "#E5E5E5",
@@ -75,6 +88,7 @@ const iosColors: Record<ColorScheme, ColorPalette> = {
     ...textLight,
     ...inputLight,
     ...social,
+    ...card,
   },
   dark: {
     background: "#1C1C1E",
@@ -86,6 +100,7 @@ const iosColors: Record<ColorScheme, ColorPalette> = {
     ...textDark,
     ...inputDark,
     ...social,
+    ...card,
   },
 };
 
@@ -100,6 +115,7 @@ const androidColors: Record<ColorScheme, ColorPalette> = {
     ...textLight,
     ...inputLight,
     ...social,
+    ...card,
   },
   dark: {
     background: "#1C1C1E",
@@ -111,6 +127,7 @@ const androidColors: Record<ColorScheme, ColorPalette> = {
     ...textDark,
     ...inputDark,
     ...social,
+    ...card,
   },
 };
 

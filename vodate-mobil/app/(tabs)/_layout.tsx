@@ -17,7 +17,10 @@ export default function TabsLayout() {
     <NativeTabs
       tintColor={colors.primary}
       backgroundColor={colors.background}
-      iconColor={{ default: colors["foreground-secondary"], selected: colors.primary }}
+      iconColor={{
+        default: colors["foreground-secondary"],
+        selected: colors.primary,
+      }}
       labelStyle={{
         default: { color: colors["foreground-secondary"] },
         selected: { color: colors.primary },
@@ -28,7 +31,19 @@ export default function TabsLayout() {
           sf={{ default: "house", selected: "house.fill" }}
           md="home"
         />
-        <NativeTabs.Trigger.Label>{t("common.tabs.home")}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>
+          {t("common.tabs.home")}
+        </NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="explore">
+        <NativeTabs.Trigger.Icon
+          sf={{ default: "safari", selected: "safari.fill" }}
+          md="explore"
+        />
+        <NativeTabs.Trigger.Label>
+          {t("common.tabs.explore")}
+        </NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="profile">

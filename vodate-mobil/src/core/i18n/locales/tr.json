@@ -10,6 +10,7 @@
     },
     "tabs": {
       "home": "Anasayfa",
+      "explore": "Keşfet",
       "profile": "Profil"
     }
   },
@@ -115,5 +116,20 @@
       }
     },
     "next": "İleri"
+  },
+  "explore": {
+    "empty": "Henüz yayınlanmış bir tartışma yok",
+    "error": "Tartışmalar yüklenemedi",
+    "tweet": {
+      "edited": "Düzenlendi",
+      "viewOnX": "X'te görüntüle ↗",
+      "openPhoto": "Fotoğrafı X'te aç",
+      "playVideo": "Videoyu oynat",
+      "relative": {
+        "second": "{{count}}sn",
+        "minute": "{{count}}dk",
+        "hour": "{{count}}s"
+      }
+    }
   }
 }

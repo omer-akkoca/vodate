@@ -14,24 +14,16 @@ interface TweetCardProps {
   onOpenLink: (url: string) => void;
 }
 
-/** Embedded tweet; tapping empty space opens the tweet. */
 export const TweetCard: React.FC<TweetCardProps> = ({ tweet, onOpenLink }) => {
   const { t } = useTranslation();
   const time = useTweetTime(tweet.tweetedAt);
-  const openTweet = () => null; //onOpenLink(tweet.url);
+  const openTweet = () => onOpenLink(tweet.url);
 
   return (
-    <Pressable
-      onPress={openTweet}
-      className="gap-3 rounded-2xl border border-border/30 bg-surface p-4"
-    >
+    <View className="gap-3 rounded-2xl border border-border/30 bg-surface p-4">
       <TweetHeader tweet={tweet} onOpenLink={onOpenLink} />
       <TweetText segments={tweet.segments} onOpenLink={onOpenLink} />
-      <TweetMediaList
-        tweetId={tweet.id}
-        media={tweet.media}
-        onOpenTweet={openTweet}
-      />
+      <TweetMediaList tweetId={tweet.id} media={tweet.media} />
       <View className="flex-row items-center justify-between gap-2">
         <Text variant="caption" tone="tertiary">
           {tweet.isEdited
@@ -49,6 +41,6 @@ export const TweetCard: React.FC<TweetCardProps> = ({ tweet, onOpenLink }) => {
           </Text>
         </Pressable>
       </View>
-    </Pressable>
+    </View>
   );
 };

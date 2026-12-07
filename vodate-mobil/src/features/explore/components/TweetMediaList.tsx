@@ -14,24 +14,17 @@ import { TweetVideo } from "./TweetVideo";
 interface TweetMediaListProps {
   tweetId: string;
   media: readonly TweetMedia[];
-  onOpenTweet: () => void;
 }
 
 interface MediaItemProps {
   tweetId: string;
   item: TweetMedia;
   style: ViewStyle;
-  onOpenTweet: () => void;
 }
 
 const BOX_CLASS = "overflow-hidden rounded-xl bg-black/5";
 
-const MediaItem: React.FC<MediaItemProps> = ({
-  tweetId,
-  item,
-  style,
-  onOpenTweet,
-}) => {
+const MediaItem: React.FC<MediaItemProps> = ({ tweetId, item, style }) => {
   const { t } = useTranslation();
 
   if (item.kind === "video" && item.videoUri) {
@@ -51,7 +44,6 @@ const MediaItem: React.FC<MediaItemProps> = ({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t("explore.tweet.openPhoto")}
-      onPress={onOpenTweet}
       className={BOX_CLASS}
       style={style}
     >
@@ -68,16 +60,10 @@ const MediaItem: React.FC<MediaItemProps> = ({
   );
 };
 
-/**
- * One item: full width, height from its own aspect ratio.
- * Several: side by side in a horizontal row, each 3/4 of the card wide.
- * Nothing is cropped.
- */
-export const TweetMediaList = ({
+export const TweetMediaList: React.FC<TweetMediaListProps> = ({
   tweetId,
   media,
-  onOpenTweet,
-}: TweetMediaListProps) => {
+}) => {
   const [width, setWidth] = useState(0);
 
   if (media.length === 0) return null;
@@ -92,7 +78,6 @@ export const TweetMediaList = ({
           width: "100%",
           aspectRatio: getMediaAspectRatio(item.aspectRatio),
         }}
-        onOpenTweet={onOpenTweet}
       />
     );
   }
@@ -119,7 +104,6 @@ export const TweetMediaList = ({
               tweetId={tweetId}
               item={item}
               style={{ width: itemWidth, height: rowHeight }}
-              onOpenTweet={onOpenTweet}
             />
           ))}
         </ScrollView>

@@ -55,3 +55,14 @@ export const formatTime = (date: Date, language?: string): string =>
     hour: "numeric",
     minute: "2-digit",
   }).format(date);
+
+/** 0–100 → "%33,3" / "33.3%" (at most one decimal). */
+export const formatPercent = (value: number, language?: string): string =>
+  new Intl.NumberFormat(activeLanguage(language), {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(value / 100);
+
+/** "12.345" / "12,345". */
+export const formatNumber = (value: number, language?: string): string =>
+  new Intl.NumberFormat(activeLanguage(language)).format(value);

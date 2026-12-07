@@ -9,6 +9,8 @@ import { EventListItem } from "../components/EventListItem";
 import { useOpenLink } from "../hooks/useOpenLink";
 import { usePublishedEvents } from "../hooks/usePublishedEvents";
 
+const EventSeparator = () => <View className="h-4" />;
+
 export const ExploreScreen = () => {
   const { t } = useTranslation();
   const { colors } = useColorScheme();
@@ -49,6 +51,7 @@ export const ExploreScreen = () => {
         renderItem={({ item }) => (
           <EventListItem event={item} onOpenLink={openLink} />
         )}
+        ItemSeparatorComponent={EventSeparator}
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
         refreshing={isRefreshing}

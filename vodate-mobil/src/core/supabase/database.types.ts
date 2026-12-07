@@ -277,6 +277,8 @@ export type Database = {
           author_id: string
           author_name: string | null
           author_username: string
+          edit_history: Json | null
+          entities: Json | null
           event_id: string
           fetched_at: string
           id: string
@@ -293,6 +295,8 @@ export type Database = {
           author_id: string
           author_name?: string | null
           author_username: string
+          edit_history?: never
+          entities?: never
           event_id: string
           fetched_at?: string
           id?: string
@@ -308,6 +312,8 @@ export type Database = {
           author_id?: string
           author_name?: string | null
           author_username?: string
+          edit_history?: never
+          entities?: never
           event_id?: string
           fetched_at?: string
           id?: string
@@ -328,11 +334,62 @@ export type Database = {
           },
         ]
       }
+      votes: {
+        Row: {
+          created_at: string
+          event_id: string
+          id: string
+          side_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_id: string
+          id?: string
+          side_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          id?: string
+          side_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "votes_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "votes_event_id_side_id_fkey"
+            columns: ["event_id", "side_id"]
+            isOneToOne: false
+            referencedRelation: "sides"
+            referencedColumns: ["event_id", "id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      cast_vote: {
+        Args: { p_event_id: string; p_side_id: string }
+        Returns: {
+          is_my_vote: boolean
+          name: string
+          percentage: number
+          position: number
+          side_id: string
+          vote_count: number
+        }[]
+      }
       check_username: { Args: { p_username: string }; Returns: string }
       complete_onboarding: {
         Args: {
@@ -360,6 +417,17 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      get_event_results: {
+        Args: { p_event_id: string }
+        Returns: {
+          is_my_vote: boolean
+          name: string
+          percentage: number
+          position: number
+          side_id: string
+          vote_count: number
+        }[]
       }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       save_event_draft: {

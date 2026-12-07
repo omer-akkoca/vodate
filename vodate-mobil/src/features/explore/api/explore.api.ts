@@ -15,10 +15,16 @@ import type {
 
 const TWEET_MEDIA_BUCKET = "tweet-media";
 
-// One request for the whole page: event → its tweet → the tweet's media.
-// `!inner` keeps only events that have a tweet.
+// One request for the whole page: event → its sides and its tweet → the tweet's media.
+// `!inner` keeps only events that have a tweet. `votes()` is an empty embed
+// used only by the anti-join below (current user's votes `is null`), so only
+// events they haven't voted on are listed. The user filter is explicit: RLS
+// lets admins read everyone's votes. FK hints: `votes` links both `events`
+// and `sides`, which would otherwise make the `sides` embed ambiguous.
 const EVENT_SELECT = `
-  id, title, summary, created_at,
+  id, title, summary, created_at, voting_open,
+  sides!sides_event_id_fkey(id, name, position),
+  votes!votes_event_id_fkey(),
   tweets!inner(
     id, url, text, tweeted_at,
     author_name, author_username, author_avatar,
@@ -38,10 +44,17 @@ const resolveTweetMediaUrl = (path: string): string =>
 export const getPublishedEvents = async (
   cursor?: EventsCursor,
 ): Promise<EventsPage> => {
+  // Read from local storage; no network call.
+  const { data: auth } = await supabase.auth.getSession();
+  const userId = auth.session?.user.id;
+  if (!userId) throw new Error("not_authenticated");
+
   let query = supabase
     .from("events")
     .select(EVENT_SELECT)
     .eq("status", "published")
+    .eq("votes.user_id", userId)
+    .is("votes", null)
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .limit(EVENTS_PAGE_SIZE);

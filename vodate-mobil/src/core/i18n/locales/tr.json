@@ -130,6 +130,16 @@
         "minute": "{{count}}dk",
         "hour": "{{count}}s"
       }
+    },
+    "vote": {
+      "total_one": "{{value}} oy",
+      "total_other": "{{value}} oy",
+      "closed": "Oylama kapandı",
+      "error": {
+        "closed": "Bu tartışmada oylama kapandı",
+        "onboardingRequired": "Oy vermek için profilini tamamla",
+        "unknown": "Oyun kaydedilemedi, tekrar dene"
+      }
     }
   }
 }

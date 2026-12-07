@@ -1,4 +1,4 @@
-import type { Tables } from "@src/core/supabase/database.types";
+import type { Database, Tables } from "@src/core/supabase/database.types";
 
 /** Keyset cursor: the last row of the previous page. */
 export interface EventsCursor {
@@ -37,10 +37,13 @@ export type TweetRow = Pick<
   tweet_media: TweetMediaRow[];
 };
 
+export type SideRow = Pick<Tables<"sides">, "id" | "name" | "position">;
+
 export type ExploreEventRow = Pick<
   Tables<"events">,
-  "id" | "title" | "summary" | "created_at"
+  "id" | "title" | "summary" | "created_at" | "voting_open"
 > & {
+  sides: SideRow[];
   tweets: TweetRow[];
 };
 
@@ -75,11 +78,39 @@ export interface Tweet {
   media: TweetMedia[];
 }
 
+export interface EventSide {
+  id: string;
+  name: string;
+}
+
 export interface ExploreEvent {
   id: string;
   title: string | null;
   summary: string | null;
+  /** Ordered by `position`. */
+  sides: EventSide[];
+  votingOpen: boolean;
   tweet: Tweet;
+}
+
+// --- Vote results ---
+
+/** One row of `cast_vote` / `get_event_results`. */
+export type SideResultRow = Database["public"]["Functions"]["get_event_results"]["Returns"][number];
+
+export interface SideResult {
+  sideId: string;
+  name: string;
+  voteCount: number;
+  /** 0–100, one decimal. */
+  percentage: number;
+  isMyVote: boolean;
+}
+
+export interface EventResults {
+  /** Ordered by `position`. */
+  sides: SideResult[];
+  totalVotes: number;
 }
 
 export interface EventsPage {

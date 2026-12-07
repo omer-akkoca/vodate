@@ -59,10 +59,14 @@
     }
   },
   "profile": {
-    "fields": {
-      "name": "Name",
-      "username": "Username",
-      "email": "Email"
+    "avatarLabel": "Profile photo",
+    "menu": {
+      "editProfile": "Edit profile",
+      "privacyPolicy": "Privacy Policy",
+      "helpCenter": "Help Center"
+    },
+    "edit": {
+      "title": "Edit profile"
     }
   },
   "onboarding": {

@@ -59,10 +59,14 @@
     }
   },
   "profile": {
-    "fields": {
-      "name": "Ad",
-      "username": "Kullanıcı adı",
-      "email": "E-posta"
+    "avatarLabel": "Profil fotoğrafı",
+    "menu": {
+      "editProfile": "Profili düzenle",
+      "privacyPolicy": "Gizlilik Politikası",
+      "helpCenter": "Yardım Merkezi"
+    },
+    "edit": {
+      "title": "Profili düzenle"
     }
   },
   "onboarding": {

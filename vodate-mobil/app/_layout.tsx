@@ -59,6 +59,7 @@ function RootNavigator() {
           <Stack.Screen name="matches" options={detailScreenOptions} />
           <Stack.Screen name="monthly-top" options={detailScreenOptions} />
           <Stack.Screen name="city-top" options={detailScreenOptions} />
+          <Stack.Screen name="profile/edit" options={detailScreenOptions} />
         </Stack.Protected>
         <Stack.Protected guard={isReady && needsOnboarding}>
           <Stack.Screen name="onboarding" />

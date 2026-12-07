@@ -26,6 +26,7 @@ app/                          # Expo Router rotaları; sadece feature ekranını
 ├── (tabs)/                   # Giriş sonrası native bottom tabs (expo-router NativeTabs)
 │   ├── _layout.tsx           # Sekmeler; ikonlar SF Symbols (iOS) / Material (Android), profilde avatar
 │   ├── index.tsx             # home → HomeScreen
+│   ├── explore.tsx           # explore → ExploreScreen
 │   └── profile.tsx           # profile → ProfileScreen
 ├── onboarding/               # Giriş sonrası profil tamamlama: gender → birth-date → profile → location
 └── auth/                     # login, callback

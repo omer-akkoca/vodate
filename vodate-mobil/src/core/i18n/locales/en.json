@@ -10,6 +10,7 @@
     },
     "tabs": {
       "home": "Home",
+      "explore": "Explore",
       "profile": "Profile"
     }
   },
@@ -115,5 +116,20 @@
       }
     },
     "next": "Next"
+  },
+  "explore": {
+    "empty": "No published debates yet",
+    "error": "Couldn't load debates",
+    "tweet": {
+      "edited": "Edited",
+      "viewOnX": "View on X ↗",
+      "openPhoto": "Open photo on X",
+      "playVideo": "Play video",
+      "relative": {
+        "second": "{{count}}s",
+        "minute": "{{count}}m",
+        "hour": "{{count}}h"
+      }
+    }
   }
 }

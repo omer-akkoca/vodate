@@ -126,8 +126,17 @@ export const signInWithX = async (): Promise<Session> => {
   return exchanged.session;
 };
 
+/**
+ * Signs this device out. `local` scope removes the stored session before the
+ * network call, so it works offline too; a thrown error only means the server
+ * could not revoke the refresh token. Google is signed out as well so the next
+ * Google sign-in asks for an account again.
+ */
 export const signOut = async (): Promise<void> => {
-  const { error } = await supabase.auth.signOut();
+  const [{ error }] = await Promise.all([
+    supabase.auth.signOut({ scope: "local" }),
+    GoogleSignin.signOut().catch(() => undefined),
+  ]);
   if (error) throw error;
 };
 

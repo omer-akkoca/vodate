@@ -5,47 +5,27 @@ import { View } from "react-native";
 import { useColorScheme } from "@src/core/theme";
 import { Button, Text } from "@src/shared/ui";
 
+import { LocationField } from "../components/LocationField";
 import { OnboardingStep } from "../components/OnboardingStep";
-import { SelectField } from "../components/SelectField";
 import { useLocationStep } from "../hooks/useLocationStep";
 
 export const LocationScreen = () => {
   const { t } = useTranslation();
   const { colors } = useColorScheme();
   const step = useLocationStep();
-
-  const locateErrorKey = step.hasLocateFailed
-    ? (`onboarding.location.errors.${step.locateErrorCode ?? "unavailable"}` as const)
-    : null;
+  const isManual = step.mode === "manual";
 
   return (
     <OnboardingStep
       footer={
-        <View className="gap-2">
-          {step.showFields ? (
-            <Button
-              label={t("onboarding.location.finish")}
-              onPress={step.finish}
-              disabled={!step.canFinish}
-              loading={step.isCompleting}
-            />
-          ) : (
-            <Button
-              label={t("onboarding.location.allow")}
-              onPress={step.locateMe}
-              disabled={step.isBusy}
-              loading={step.isLocating}
-            />
-          )}
+        isManual ? (
           <Button
-            variant="text"
-            label={t("onboarding.location.later")}
-            onPress={step.skip}
-            disabled={step.isBusy}
-            className="self-center"
-            fullWidth={false}
+            label={t("onboarding.location.finish")}
+            onPress={step.finish}
+            disabled={!step.canFinish}
+            loading={step.isSaving}
           />
-        </View>
+        ) : undefined
       }
     >
       <View className="w-full items-center gap-4">
@@ -63,31 +43,53 @@ export const LocationScreen = () => {
           {t("onboarding.location.description")}
         </Text>
 
-        {step.showFields ? (
+        {isManual ? (
           <View className="mt-4 w-full gap-4">
-            {locateErrorKey ? (
+            {step.locateErrorCode ? (
               <Text accessibilityRole="alert" variant="caption" tone="danger">
-                {t(locateErrorKey)}
+                {t(`onboarding.location.errors.${step.locateErrorCode}`)}
               </Text>
             ) : null}
-            <SelectField
+            <LocationField
               label={t("onboarding.location.provinceLabel")}
               placeholder={t("onboarding.location.selectPlaceholder")}
-              options={step.provinces}
-              selectedId={step.provinceId}
-              onChange={step.selectProvince}
+              value={step.provinceName}
+              onPress={step.openProvincePicker}
               disabled={step.isBusy}
             />
-            <SelectField
+            <LocationField
               label={t("onboarding.location.districtLabel")}
               placeholder={t("onboarding.location.selectPlaceholder")}
-              options={step.districts}
-              selectedId={step.districtId}
-              onChange={step.selectDistrict}
-              disabled={step.isBusy || step.provinceId === null}
+              value={step.districtName}
+              onPress={step.openDistrictPicker}
+              disabled={step.isBusy || !step.hasProvince}
             />
           </View>
-        ) : null}
+        ) : (
+          <View className="mt-4 w-full gap-2">
+            <Button
+              label={t("onboarding.location.allow")}
+              onPress={step.locateMe}
+              disabled={step.isBusy}
+              loading={step.isLocating}
+            />
+            <Button
+              variant="outlined"
+              label={t("onboarding.location.manual")}
+              onPress={step.enterManually}
+              disabled={step.isBusy}
+            />
+            <Button
+              variant="text"
+              label={t("onboarding.location.skip")}
+              onPress={step.skip}
+              disabled={step.isBusy}
+              loading={step.isSkipping}
+              className="self-center"
+              fullWidth={false}
+            />
+          </View>
+        )}
 
         {step.completeErrorKey ? (
           <Text accessibilityRole="alert" variant="caption" tone="danger">

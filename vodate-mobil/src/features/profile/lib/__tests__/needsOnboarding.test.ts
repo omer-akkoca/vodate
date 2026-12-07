@@ -4,6 +4,7 @@ import { needsOnboarding } from "../needsOnboarding";
 const profile = (onboarding_completed_at: string | null): Profile => ({
   id: "user-1",
   username: null,
+  display_name: null,
   avatar_url: null,
   onboarding_completed_at,
 });

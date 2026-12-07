@@ -336,7 +336,7 @@ export type Database = {
       check_username: { Args: { p_username: string }; Returns: string }
       complete_onboarding: {
         Args: {
-          p_avatar_url: string
+          p_avatar_url?: string
           p_birth_date: string
           p_display_name: string
           p_district_id?: number

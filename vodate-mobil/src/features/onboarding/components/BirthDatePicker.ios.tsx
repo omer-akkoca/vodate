@@ -12,13 +12,12 @@ import { useColorScheme } from "@src/core/theme";
 import { fromIsoDate, toIsoDate } from "../lib/birthDate";
 import type { BirthDatePickerProps } from "../types";
 
-/** Native SwiftUI wheel date picker; month names follow the app language. */
-export const BirthDatePicker = ({
+export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
   value,
   minDate,
   maxDate,
   onChange,
-}: BirthDatePickerProps) => {
+}) => {
   const { i18n } = useTranslation();
   const { scheme, colors } = useColorScheme();
 

@@ -71,7 +71,6 @@
       "usernameLabel": "Username",
       "usernamePlaceholder": "username",
       "errors": {
-        "avatarRequired": "Choose a profile photo.",
         "displayNameLength": "Name must be 2–50 characters.",
         "usernameInvalid": "3–20 characters; only lowercase letters, digits, _ and . are allowed.",
         "usernameTaken": "This username is taken.",
@@ -81,12 +80,20 @@
     "location": {
       "title": "What is your location?",
       "description": "Share your location to see which place is winning.",
-      "allow": "Allow location access",
-      "later": "Later",
+      "allow": "Allow Location Access",
+      "manual": "Enter Location Manually",
+      "skip": "Skip This Step",
       "finish": "Finish",
       "provinceLabel": "Province",
       "districtLabel": "District",
       "selectPlaceholder": "Select",
+      "picker": {
+        "provinceTitle": "Choose your province",
+        "districtTitle": "Choose your district",
+        "searchPlaceholder": "Search",
+        "save": "Save",
+        "noResults": "No results found."
+      },
       "errors": {
         "permissionDenied": "Location permission was not granted. You can pick your province and district from the list.",
         "notFound": "Couldn't find a province/district for your location. You can pick it from the list.",

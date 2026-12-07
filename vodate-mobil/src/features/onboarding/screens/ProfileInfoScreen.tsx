@@ -1,12 +1,12 @@
-import { Controller } from "react-hook-form";
+import { SymbolView } from "expo-symbols";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { Text, TextField } from "@src/shared/ui";
+import { useColorScheme } from "@src/core/theme";
+import { TextField } from "@src/shared/ui";
 
 import { AvatarPicker } from "../components/AvatarPicker";
 import { OnboardingStep } from "../components/OnboardingStep";
-import { usePickAvatar } from "../hooks/usePickAvatar";
 import { useProfileInfoForm } from "../hooks/useProfileInfoForm";
 import {
   DISPLAY_NAME_MAX,
@@ -15,8 +15,8 @@ import {
 
 export const ProfileInfoScreen = () => {
   const { t } = useTranslation();
-  const { control, onNext, isChecking, hasCheckFailed } = useProfileInfoForm();
-  const pickAvatar = usePickAvatar();
+  const { control, onNext, isChecking } = useProfileInfoForm();
+  const { colors } = useColorScheme();
 
   const translateError = (message: string) =>
     isProfileInfoValidationKey(message) ? t(message) : undefined;
@@ -28,29 +28,10 @@ export const ProfileInfoScreen = () => {
       nextLoading={isChecking}
     >
       <View className="w-full gap-6">
-        <Controller
+        <AvatarPicker
           control={control}
-          name="avatarUri"
-          render={({ field, fieldState }) => (
-            <AvatarPicker
-              uri={field.value}
-              label={t(
-                field.value
-                  ? "onboarding.profileInfo.avatarChange"
-                  : "onboarding.profileInfo.avatarAdd",
-              )}
-              error={
-                fieldState.error?.message
-                  ? translateError(fieldState.error.message)
-                  : undefined
-              }
-              disabled={isChecking}
-              onPress={async () => {
-                const uri = await pickAvatar();
-                if (uri) field.onChange(uri);
-              }}
-            />
-          )}
+          formatError={translateError}
+          disabled={isChecking}
         />
 
         <TextField
@@ -72,7 +53,13 @@ export const ProfileInfoScreen = () => {
           label={t("onboarding.profileInfo.usernameLabel")}
           placeholder={t("onboarding.profileInfo.usernamePlaceholder")}
           formatError={translateError}
-          prefix={<Text tone="secondary">@</Text>}
+          prefix={
+            <SymbolView
+              name={{ ios: "at", android: "alternate_email" }}
+              size={18}
+              tintColor={colors["foreground-secondary"]}
+            />
+          }
           autoCapitalize="none"
           autoCorrect={false}
           autoComplete="username-new"
@@ -82,12 +69,6 @@ export const ProfileInfoScreen = () => {
           onSubmitEditing={onNext}
           editable={!isChecking}
         />
-
-        {hasCheckFailed ? (
-          <Text accessibilityRole="alert" variant="caption" tone="danger">
-            {t("onboarding.profileInfo.errors.checkFailed")}
-          </Text>
-        ) : null}
       </View>
     </OnboardingStep>
   );

@@ -12,13 +12,12 @@ interface GenderOptionProps {
   onPress: () => void;
 }
 
-/** Round option with the gender icon and name inside; primary when selected. */
-export const GenderOption = ({
+export const GenderOption: React.FC<GenderOptionProps> = ({
   label,
   icon,
   selected,
   onPress,
-}: GenderOptionProps) => {
+}) => {
   const { colors } = useColorScheme();
 
   return (

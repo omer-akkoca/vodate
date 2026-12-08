@@ -3,9 +3,8 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
-import { Text } from "@src/shared/ui";
+import { Avatar, Text } from "@src/shared/ui";
 
-import { ProfileAvatar } from "../components/ProfileAvatar";
 import { ProfileMenuItem } from "../components/ProfileMenuItem";
 import { useProfileDetails } from "../hooks/useProfileDetails";
 import { useProfileMenu } from "../hooks/useProfileMenu";
@@ -49,7 +48,7 @@ export const ProfileScreen = () => {
       contentContainerStyle={{ paddingTop: insets.top + 32 }}
     >
       <View className="items-center gap-1">
-        <ProfileAvatar
+        <Avatar
           uri={details.avatarUrl}
           size={AVATAR_SIZE}
           accessibilityLabel={t("profile.avatarLabel")}

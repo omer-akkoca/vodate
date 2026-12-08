@@ -61,7 +61,8 @@ src/
 │   ├── constants/            # index.ts + links.ts vb.
 │   ├── lib/format.ts         # Tarih/sayı/yüzde formatlama (aktif dile göre)
 │   ├── lib/cn.ts             # className birleştirme (clsx + tailwind-merge)
-│   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır
+│   ├── lib/pickSquareImage.ts # Galeriden kare kırpılmış görsel seçimi (expo-image-picker)
+│   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır; `Avatar` gösterim ya da `control`+`name` ile düzenlenebilir
 │
 ├── features/<ad>/            # Domain kodu; dışarıya sadece index.ts
 │   └── (yapı aşağıda)
@@ -122,19 +123,27 @@ features/auth/
 
 ```
 features/profile/
-├── api/profile.api.ts              # getProfile(userId) → public.profiles
+├── api/profile.api.ts              # profiles / profile_private oku-güncelle, il/ilçe listeleri, uploadAvatar
+├── components/
+│   ├── PlacePickerSheet.tsx        # aranabilir il/ilçe listesi (onboarding de kullanır)
+│   └── EditProfileForm.tsx         # avatar, ad, salt-okunur kullanıcı adı, telefon, şehir
 ├── hooks/
-│   ├── queryKeys.ts                # profileKeys
-│   ├── useProfile.ts               # useQuery; oturumdaki kullanıcının id'si
+│   ├── queryKeys.ts                # profileKeys, placeKeys
+│   ├── useProfile.ts / usePrivateProfile.ts  # useQuery; oturumdaki kullanıcının satırları
+│   ├── useLocationOptions.ts       # useProvinces / useDistricts (statik veri)
+│   ├── useEditProfileForm.ts / useUpdateProfile.ts
 │   ├── useProfileDetails.ts        # profil + gösterilecek alanlar
 │   ├── useProfileAvatarUrl.ts      # tab ikonu için avatar
 │   └── useOnboardingStatus.ts      # kök navigator için onboarding durumu
-├── lib/getProfileDetails.ts        # avatar + en fazla 3 alan (ad, kullanıcı adı, e-posta)
-├── lib/needsOnboarding.ts          # onboarding_completed_at boş mu
+├── lib/                            # getProfileDetails, needsOnboarding, normalizePhone, buildProfileChanges, filterByName, normalizePlaceName
+├── schemas/editProfile.schema.ts
 ├── screens/ProfileScreen.tsx       # app/(tabs)/profile.tsx
+├── screens/EditProfileScreen.tsx   # app/profile/edit.tsx
 ├── types.ts
 └── index.ts
 ```
+
+Avatar yükleme ve il/ilçe verisi `profile`'dadır; `onboarding` bunları `profile`'ın `index.ts`'inden kullanır.
 
 `features/home` şimdilik sadece `screens/HomeScreen.tsx` içerir (`app/(tabs)/index.tsx`).
 

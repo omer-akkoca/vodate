@@ -1,8 +1,9 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
+import { PlacePickerSheet, useDistricts } from "@src/features/profile";
+
 import { useAppDispatch, useAppSelector } from "@src/store/hooks";
-import { PlacePickerSheet } from "../components/PlacePickerSheet";
-import { useDistricts } from "../hooks/useLocationOptions";
 import {
   onboardingActions,
   selectDistrictId,
@@ -26,7 +27,10 @@ export const DistrictPickerScreen = () => {
       places={districts.data ?? []}
       isLoading={provinceId !== null && districts.isPending}
       initialId={districtId}
-      onSave={(id) => dispatch(onboardingActions.districtSelected(id))}
+      onSave={(id) => {
+        dispatch(onboardingActions.districtSelected(id));
+        router.back();
+      }}
     />
   );
 };

@@ -1,8 +1,9 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
+import { PlacePickerSheet, useProvinces } from "@src/features/profile";
+
 import { useAppDispatch, useAppSelector } from "@src/store/hooks";
-import { PlacePickerSheet } from "../components/PlacePickerSheet";
-import { useProvinces } from "../hooks/useLocationOptions";
 import { onboardingActions, selectProvinceId } from "../store/onboarding.slice";
 
 /** Form sheet: choose a province; "Save" writes its id to the store. */
@@ -18,7 +19,10 @@ export const ProvincePickerScreen = () => {
       places={provinces.data ?? []}
       isLoading={provinces.isPending}
       initialId={provinceId}
-      onSave={(id) => dispatch(onboardingActions.provinceSelected(id))}
+      onSave={(id) => {
+        dispatch(onboardingActions.provinceSelected(id));
+        router.back();
+      }}
     />
   );
 };

@@ -1,4 +1,4 @@
-import { normalizePlaceName } from "./matchLocation";
+import { normalizePlaceName } from "./normalizePlaceName";
 
 /**
  * Places whose name contains `query`, ignoring case, Turkish letters and

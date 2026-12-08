@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as Location from "expo-location";
 
+import { districtsQuery, provincesQuery } from "@src/features/profile";
+
 import { matchDistrict, matchProvince } from "../lib/matchLocation";
 import type { LocationDraft } from "../types";
 import { onboardingKeys } from "./queryKeys";
-import { districtsQuery, provincesQuery } from "./useLocationOptions";
 
 export type LocateErrorCode = "permissionDenied" | "notFound" | "unavailable";
 

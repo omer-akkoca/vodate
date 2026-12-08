@@ -3,9 +3,10 @@ import { Pressable, View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
-import { Text } from "@src/shared/ui";
+import { Text } from "./Text";
 
-interface LocationFieldProps {
+/** Read-only field that looks like a text input and opens a picker on press. */
+export interface SelectFieldProps {
   label: string;
   placeholder: string;
   value: string | null;
@@ -13,7 +14,7 @@ interface LocationFieldProps {
   disabled?: boolean;
 }
 
-export const LocationField: React.FC<LocationFieldProps> = ({
+export const SelectField: React.FC<SelectFieldProps> = ({
   label,
   placeholder,
   value,

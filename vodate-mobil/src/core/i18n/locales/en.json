@@ -5,6 +5,10 @@
       "cancel": "Cancel",
       "retry": "Try again"
     },
+    "avatar": {
+      "add": "Add photo",
+      "change": "Change photo"
+    },
     "errors": {
       "generic": "Something went wrong."
     },
@@ -66,7 +70,27 @@
       "helpCenter": "Help Center"
     },
     "edit": {
-      "title": "Edit profile"
+      "title": "Edit profile",
+      "displayNameLabel": "Name",
+      "displayNamePlaceholder": "Your full name",
+      "usernameLabel": "Username",
+      "usernameHint": "Your username can't be changed.",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+90 532 123 45 67",
+      "cityLabel": "City",
+      "cityPlaceholder": "Select",
+      "cityPickerTitle": "Choose your city",
+      "save": "Save",
+      "errors": {
+        "displayNameLength": "Name must be 2–50 characters.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "saveFailed": "Couldn't save your profile. Check your connection and try again."
+      }
+    },
+    "placePicker": {
+      "searchPlaceholder": "Search",
+      "save": "Save",
+      "noResults": "No results found."
     }
   },
   "onboarding": {
@@ -80,8 +104,6 @@
     },
     "profileInfo": {
       "title": "Your profile",
-      "avatarAdd": "Add photo",
-      "avatarChange": "Change photo",
       "displayNameLabel": "Name",
       "displayNamePlaceholder": "Your full name",
       "usernameLabel": "Username",
@@ -105,10 +127,7 @@
       "selectPlaceholder": "Select",
       "picker": {
         "provinceTitle": "Choose your province",
-        "districtTitle": "Choose your district",
-        "searchPlaceholder": "Search",
-        "save": "Save",
-        "noResults": "No results found."
+        "districtTitle": "Choose your district"
       },
       "errors": {
         "permissionDenied": "Location permission was not granted. You can pick your province and district from the list.",

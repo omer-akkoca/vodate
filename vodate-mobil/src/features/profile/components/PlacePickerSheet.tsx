@@ -1,5 +1,4 @@
 import { FlashList } from "@shopify/flash-list";
-import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Pressable, View } from "react-native";
@@ -11,6 +10,10 @@ import { Button, Text, TextField } from "@src/shared/ui";
 import { usePlacePicker } from "../hooks/usePlacePicker";
 import type { Place } from "../types";
 
+/**
+ * Searchable single-choice list of provinces or districts. Nothing is chosen
+ * until "Save"; closing the sheet after `onSave` is the caller's job.
+ */
 interface PlacePickerSheetProps {
   title: string;
   places: readonly Place[];
@@ -34,7 +37,6 @@ export const PlacePickerSheet: React.FC<PlacePickerSheetProps> = ({
   const save = () => {
     if (picker.selectedId === null) return;
     onSave(picker.selectedId);
-    router.back();
   };
 
   return (
@@ -44,8 +46,8 @@ export const PlacePickerSheet: React.FC<PlacePickerSheetProps> = ({
         <TextField
           control={picker.control}
           name="query"
-          placeholder={t("onboarding.location.picker.searchPlaceholder")}
-          accessibilityLabel={t("onboarding.location.picker.searchPlaceholder")}
+          placeholder={t("profile.placePicker.searchPlaceholder")}
+          accessibilityLabel={t("profile.placePicker.searchPlaceholder")}
           autoCorrect={false}
           autoCapitalize="none"
           returnKeyType="search"
@@ -71,7 +73,7 @@ export const PlacePickerSheet: React.FC<PlacePickerSheetProps> = ({
           keyboardDismissMode="on-drag"
           ListEmptyComponent={
             <Text tone="secondary" align="center" className="mt-6">
-              {t("onboarding.location.picker.noResults")}
+              {t("profile.placePicker.noResults")}
             </Text>
           }
           renderItem={({ item }) => {
@@ -102,7 +104,7 @@ export const PlacePickerSheet: React.FC<PlacePickerSheetProps> = ({
         style={{ paddingBottom: Math.max(insets.bottom, 16) }}
       >
         <Button
-          label={t("onboarding.location.picker.save")}
+          label={t("profile.placePicker.save")}
           onPress={save}
           disabled={picker.selectedId === null}
         />

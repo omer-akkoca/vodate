@@ -3,9 +3,8 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
-import { Button, Text } from "@src/shared/ui";
+import { Button, SelectField, Text } from "@src/shared/ui";
 
-import { LocationField } from "../components/LocationField";
 import { OnboardingStep } from "../components/OnboardingStep";
 import { useLocationStep } from "../hooks/useLocationStep";
 
@@ -50,14 +49,14 @@ export const LocationScreen = () => {
                 {t(`onboarding.location.errors.${step.locateErrorCode}`)}
               </Text>
             ) : null}
-            <LocationField
+            <SelectField
               label={t("onboarding.location.provinceLabel")}
               placeholder={t("onboarding.location.selectPlaceholder")}
               value={step.provinceName}
               onPress={step.openProvincePicker}
               disabled={step.isBusy}
             />
-            <LocationField
+            <SelectField
               label={t("onboarding.location.districtLabel")}
               placeholder={t("onboarding.location.selectPlaceholder")}
               value={step.districtName}

@@ -1,6 +1,8 @@
 import { router } from "expo-router";
 import { useState } from "react";
 
+import { useDistricts, useProvinces } from "@src/features/profile";
+
 import { useAppDispatch, useAppSelector } from "@src/store/hooks";
 import { mapCompleteError } from "../lib/mapCompleteError";
 import {
@@ -10,7 +12,6 @@ import {
 } from "../store/onboarding.slice";
 import { useCompleteOnboarding } from "./useCompleteOnboarding";
 import { LocateError, useLocateMe } from "./useLocateMe";
-import { useDistricts, useProvinces } from "./useLocationOptions";
 
 export type LocationStepMode = "choice" | "manual";
 

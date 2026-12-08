@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { DISPLAY_NAME_MAX, DISPLAY_NAME_MIN } from "@src/features/profile";
+
 export const profileInfoValidationKeys = [
   "onboarding.profileInfo.errors.displayNameLength",
   "onboarding.profileInfo.errors.usernameInvalid",
@@ -14,8 +16,6 @@ export const isProfileInfoValidationKey = (
 ): value is ProfileInfoValidationKey =>
   profileInfoValidationKeys.some((key) => key === value);
 
-export const DISPLAY_NAME_MIN = 2;
-export const DISPLAY_NAME_MAX = 50;
 export const USERNAME_PATTERN = /^[a-z0-9_.]{3,20}$/;
 
 export const normalizeUsername = (value: string) => value.trim().toLowerCase();

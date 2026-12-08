@@ -3,15 +3,12 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
-import { TextField } from "@src/shared/ui";
+import { DISPLAY_NAME_MAX } from "@src/features/profile";
+import { Avatar, TextField } from "@src/shared/ui";
 
-import { AvatarPicker } from "../components/AvatarPicker";
 import { OnboardingStep } from "../components/OnboardingStep";
 import { useProfileInfoForm } from "../hooks/useProfileInfoForm";
-import {
-  DISPLAY_NAME_MAX,
-  isProfileInfoValidationKey,
-} from "../schemas/profileInfo.schema";
+import { isProfileInfoValidationKey } from "../schemas/profileInfo.schema";
 
 export const ProfileInfoScreen = () => {
   const { t } = useTranslation();
@@ -28,9 +25,11 @@ export const ProfileInfoScreen = () => {
       nextLoading={isChecking}
     >
       <View className="w-full gap-6">
-        <AvatarPicker
+        <Avatar
           control={control}
-          formatError={translateError}
+          name="avatarUri"
+          addLabel={t("common.avatar.add")}
+          changeLabel={t("common.avatar.change")}
           disabled={isChecking}
         />
 

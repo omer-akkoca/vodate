@@ -1,4 +1,4 @@
-import type { Enums, Tables } from "@src/core/supabase/database.types";
+import type { Enums } from "@src/core/supabase/database.types";
 
 export type Gender = Enums<"gender">;
 
@@ -28,12 +28,3 @@ export interface BirthDatePickerProps {
   maxDate: string;
   onChange: (value: string) => void;
 }
-
-/** A row of `provinces` or `districts` as shown in a picker. */
-export interface Place {
-  id: number;
-  name: string;
-}
-
-export type Province = Pick<Tables<"provinces">, "id" | "name">;
-export type District = Pick<Tables<"districts">, "id" | "name" | "province_id">;

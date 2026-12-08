@@ -1,9 +1,7 @@
-import { SymbolView } from "expo-symbols";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useColorScheme } from "@src/core/theme";
 import {
   Avatar,
   Button,
@@ -31,7 +29,6 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
   initial,
 }) => {
   const { t } = useTranslation();
-  const { colors } = useColorScheme();
   const insets = useSafeAreaInsets();
   const form = useEditProfileForm(initial);
 
@@ -70,25 +67,6 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
           returnKeyType="next"
           editable={!form.isSaving}
         />
-
-        <View className="gap-1.5">
-          <TextField
-            control={form.control}
-            name="username"
-            label={t("profile.edit.usernameLabel")}
-            prefix={
-              <SymbolView
-                name={{ ios: "at", android: "alternate_email" }}
-                size={18}
-                tintColor={colors["foreground-secondary"]}
-              />
-            }
-            editable={false}
-          />
-          <Text variant="caption" tone="secondary">
-            {t("profile.edit.usernameHint")}
-          </Text>
-        </View>
 
         <TextField
           control={form.control}

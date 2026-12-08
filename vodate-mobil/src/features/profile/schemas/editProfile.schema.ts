@@ -26,8 +26,6 @@ export const editProfileSchema = z.object({
     .trim()
     .min(DISPLAY_NAME_MIN, { error: "profile.edit.errors.displayNameLength" })
     .max(DISPLAY_NAME_MAX, { error: "profile.edit.errors.displayNameLength" }),
-  /** Shown read-only; never sent. */
-  username: z.string(),
   /** E.164 after parsing; "" when the user left it blank. */
   phone: z.string().transform((value, ctx) => {
     const phone = normalizePhone(value);

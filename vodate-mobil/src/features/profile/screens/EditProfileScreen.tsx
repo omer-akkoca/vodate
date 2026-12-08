@@ -58,7 +58,6 @@ export const EditProfileScreen = () => {
         initial={{
           avatarUrl: data.avatar_url?.trim() || null,
           displayName: data.display_name?.trim() ?? "",
-          username: data.username ?? "",
           phone: privateData?.phone ?? "",
           provinceId: privateData?.province_id ?? null,
           districtId: privateData?.district_id ?? null,

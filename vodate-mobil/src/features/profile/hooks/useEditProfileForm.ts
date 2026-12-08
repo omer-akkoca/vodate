@@ -14,7 +14,6 @@ import { useUpdateProfile } from "./useUpdateProfile";
 
 export interface EditProfileInitialValues extends CurrentProfile {
   displayName: string;
-  username: string;
   phone: string;
 }
 
@@ -32,7 +31,6 @@ export const useEditProfileForm = (initial: EditProfileInitialValues) => {
     defaultValues: {
       avatarUri: initial.avatarUrl ?? "",
       displayName: initial.displayName,
-      username: initial.username,
       phone: initial.phone,
       provinceId: initial.provinceId,
     },

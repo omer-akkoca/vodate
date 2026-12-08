@@ -78,8 +78,6 @@
       "title": "Edit profile",
       "displayNameLabel": "Name",
       "displayNamePlaceholder": "Your full name",
-      "usernameLabel": "Username",
-      "usernameHint": "Your username can't be changed.",
       "phoneLabel": "Phone",
       "phonePlaceholder": "+90 532 123 45 67",
       "cityLabel": "City",

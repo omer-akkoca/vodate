@@ -9,8 +9,6 @@ import { ProfileMenuItem } from "../components/ProfileMenuItem";
 import { useProfileDetails } from "../hooks/useProfileDetails";
 import { useProfileMenu } from "../hooks/useProfileMenu";
 
-const AVATAR_SIZE = 96;
-
 export const ProfileScreen = () => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -50,7 +48,6 @@ export const ProfileScreen = () => {
       <View className="items-center gap-1">
         <Avatar
           uri={details.avatarUrl}
-          size={AVATAR_SIZE}
           accessibilityLabel={t("profile.avatarLabel")}
         />
         {details.displayName ? (

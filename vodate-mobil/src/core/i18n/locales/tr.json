@@ -78,8 +78,6 @@
       "title": "Profili düzenle",
       "displayNameLabel": "Ad",
       "displayNamePlaceholder": "Adın ve soyadın",
-      "usernameLabel": "Kullanıcı adı",
-      "usernameHint": "Kullanıcı adı değiştirilemez.",
       "phoneLabel": "Telefon",
       "phonePlaceholder": "0532 123 45 67",
       "cityLabel": "Şehir",

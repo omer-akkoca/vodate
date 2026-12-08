@@ -16,6 +16,11 @@
       "home": "Anasayfa",
       "explore": "Keşfet",
       "profile": "Profil"
+    },
+    "selectSheet": {
+      "search": "Ara",
+      "save": "Kaydet",
+      "empty": "Sonuç bulunamadı."
     }
   },
   "auth": {
@@ -86,11 +91,6 @@
         "phoneInvalid": "Geçerli bir telefon numarası gir.",
         "saveFailed": "Profilin kaydedilemedi. Bağlantını kontrol edip tekrar dene."
       }
-    },
-    "placePicker": {
-      "searchPlaceholder": "Ara",
-      "save": "Kaydet",
-      "noResults": "Sonuç bulunamadı."
     }
   },
   "onboarding": {

@@ -16,6 +16,11 @@
       "home": "Home",
       "explore": "Explore",
       "profile": "Profile"
+    },
+    "selectSheet": {
+      "search": "Search",
+      "save": "Save",
+      "empty": "No results found."
     }
   },
   "auth": {
@@ -86,11 +91,6 @@
         "phoneInvalid": "Enter a valid phone number.",
         "saveFailed": "Couldn't save your profile. Check your connection and try again."
       }
-    },
-    "placePicker": {
-      "searchPlaceholder": "Search",
-      "save": "Save",
-      "noResults": "No results found."
     }
   },
   "onboarding": {

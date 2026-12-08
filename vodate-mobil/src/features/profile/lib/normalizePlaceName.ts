@@ -1,3 +1,5 @@
+import { normalizeSearchText } from "@src/shared/lib/normalizeSearchText";
+
 const SUFFIXES = /\b(province|district|ili|ilcesi|il|ilce)\b/g;
 
 /**
@@ -5,13 +7,4 @@ const SUFFIXES = /\b(province|district|ili|ilcesi|il|ilce)\b/g;
  * "Istanbul" and "Istanbul Province" all become "istanbul".
  */
 export const normalizePlaceName = (name: string): string =>
-  name
-    .replace(/İ/g, "i")
-    .replace(/I/g, "ı")
-    .toLowerCase()
-    .replace(/ı/g, "i")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(SUFFIXES, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  normalizeSearchText(name).replace(SUFFIXES, " ").replace(/\s+/g, " ").trim();

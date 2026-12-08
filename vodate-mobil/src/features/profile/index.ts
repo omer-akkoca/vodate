@@ -1,6 +1,5 @@
 export { EditProfileScreen } from "./screens/EditProfileScreen";
 export { ProfileScreen } from "./screens/ProfileScreen";
-export { PlacePickerSheet } from "./components/PlacePickerSheet";
 export { useAvatarTabIcon } from "./hooks/useAvatarTabIcon";
 export {
   districtsQuery,

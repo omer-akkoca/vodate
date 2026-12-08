@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { router } from "expo-router";
+import { useCallback } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
 import type { CurrentProfile } from "../lib/buildProfileChanges";
@@ -39,6 +40,12 @@ export const useEditProfileForm = (initial: EditProfileInitialValues) => {
 
   const provinceId = useWatch({ control, name: "provinceId" });
 
+  // Stable, so the select sheet's request isn't rewritten on every render.
+  const selectProvince = useCallback(
+    (id: number) => setValue("provinceId", id, { shouldDirty: true }),
+    [setValue],
+  );
+
   const save = handleSubmit(({ avatarUri, displayName, phone, provinceId }) =>
     update
       .mutateAsync(
@@ -53,13 +60,9 @@ export const useEditProfileForm = (initial: EditProfileInitialValues) => {
   return {
     control,
     provinceId,
-    provinceName:
-      provinces.data?.find((province) => province.id === provinceId)?.name ??
-      null,
     provinces: provinces.data ?? [],
     isProvincesLoading: provinces.isPending,
-    selectProvince: (id: number) =>
-      setValue("provinceId", id, { shouldDirty: true }),
+    selectProvince,
     save: () => {
       update.reset();
       void save();

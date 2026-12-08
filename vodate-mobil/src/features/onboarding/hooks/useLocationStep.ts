@@ -1,7 +1,10 @@
-import { router } from "expo-router";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
-import { useDistricts, useProvinces } from "@src/features/profile";
+import {
+  type Place,
+  useDistricts,
+  useProvinces,
+} from "@src/features/profile";
 
 import { useAppDispatch, useAppSelector } from "@src/store/hooks";
 import { mapCompleteError } from "../lib/mapCompleteError";
@@ -12,6 +15,8 @@ import {
 } from "../store/onboarding.slice";
 import { useCompleteOnboarding } from "./useCompleteOnboarding";
 import { LocateError, useLocateMe } from "./useLocateMe";
+
+const EMPTY: readonly Place[] = [];
 
 export type LocationStepMode = "choice" | "manual";
 
@@ -42,21 +47,30 @@ export const useLocationStep = () => {
     });
   };
 
+  const selectProvince = useCallback(
+    (id: number) => dispatch(onboardingActions.provinceSelected(id)),
+    [dispatch],
+  );
+  const selectDistrict = useCallback(
+    (id: number) => dispatch(onboardingActions.districtSelected(id)),
+    [dispatch],
+  );
+
   const isBusy = locate.isPending || complete.isPending;
 
   return {
     mode,
-    provinceName:
-      provinces.data?.find((province) => province.id === provinceId)?.name ??
-      null,
-    districtName:
-      districts.data?.find((district) => district.id === districtId)?.name ??
-      null,
+    provinceId,
+    districtId,
+    provinces: provinces.data ?? EMPTY,
+    districts: districts.data ?? EMPTY,
+    isProvincesLoading: provinces.isPending,
+    isDistrictsLoading: provinceId !== null && districts.isPending,
+    selectProvince,
+    selectDistrict,
     hasProvince: provinceId !== null,
     locateMe,
     enterManually: () => setMode("manual"),
-    openProvincePicker: () => router.push("/onboarding/province-picker"),
-    openDistrictPicker: () => router.push("/onboarding/district-picker"),
     isLocating: locate.isPending,
     locateErrorCode:
       locate.error instanceof LocateError

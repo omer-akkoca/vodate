@@ -62,7 +62,11 @@ src/
 │   ├── lib/format.ts         # Tarih/sayı/yüzde formatlama (aktif dile göre)
 │   ├── lib/cn.ts             # className birleştirme (clsx + tailwind-merge)
 │   ├── lib/pickSquareImage.ts # Galeriden kare kırpılmış görsel seçimi (expo-image-picker)
-│   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır; `Avatar` gösterim ya da `control`+`name` ile düzenlenebilir
+│   ├── lib/filterByName.ts   # Türkçe harf/aksan duyarsız ada göre filtre (normalizeSearchText)
+│   ├── lib/selectSheetStore.ts # SelectSheetField → /select-sheet route'una istek (başlık, liste, onChange)
+│   ├── hooks/useSelectSheet.ts # Sheet'in arama + geçici seçim state'i
+│   ├── screens/SelectSheetScreen.tsx # app/select-sheet.tsx (native formSheet); etiketleri i18n'den alır
+│   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır; `Avatar` gösterim ya da `control`+`name` ile düzenlenebilir; `SelectSheetField` alana basınca `/select-sheet` sheet'ini açar, "Kaydet"te `onChange(id)` çağırır (il/ilçe/şehir seçimi)
 │
 ├── features/<ad>/            # Domain kodu; dışarıya sadece index.ts
 │   └── (yapı aşağıda)
@@ -125,7 +129,6 @@ features/auth/
 features/profile/
 ├── api/profile.api.ts              # profiles / profile_private oku-güncelle, il/ilçe listeleri, uploadAvatar
 ├── components/
-│   ├── PlacePickerSheet.tsx        # aranabilir il/ilçe listesi (onboarding de kullanır)
 │   └── EditProfileForm.tsx         # avatar, ad, salt-okunur kullanıcı adı, telefon, şehir
 ├── hooks/
 │   ├── queryKeys.ts                # profileKeys, placeKeys

@@ -68,6 +68,14 @@ function RootNavigator() {
           <Stack.Screen name="auth/login" />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" />
+        <Stack.Screen
+          name="select-sheet"
+          options={{
+            presentation: "formSheet",
+            sheetAllowedDetents: [0.75],
+            sheetGrabberVisible: true,
+          }}
+        />
       </Stack>
     </>
   );

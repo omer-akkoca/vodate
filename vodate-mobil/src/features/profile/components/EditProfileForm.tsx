@@ -1,17 +1,16 @@
 import { SymbolView } from "expo-symbols";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  ScrollView,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
-import { Avatar, Button, SelectField, Text, TextField } from "@src/shared/ui";
+import {
+  Avatar,
+  Button,
+  SelectSheetField,
+  Text,
+  TextField,
+} from "@src/shared/ui";
 
 import {
   useEditProfileForm,
@@ -21,7 +20,6 @@ import {
   DISPLAY_NAME_MAX,
   isEditProfileValidationKey,
 } from "../schemas/editProfile.schema";
-import { PlacePickerSheet } from "./PlacePickerSheet";
 
 const IOS_HEADER_HEIGHT = 44;
 
@@ -36,7 +34,6 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
   const { colors } = useColorScheme();
   const insets = useSafeAreaInsets();
   const form = useEditProfileForm(initial);
-  const [isCityPickerOpen, setCityPickerOpen] = useState(false);
 
   const translateError = (message: string) =>
     isEditProfileValidationKey(message) ? t(message) : undefined;
@@ -107,11 +104,15 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
           editable={!form.isSaving}
         />
 
-        <SelectField
+        <SelectSheetField
           label={t("profile.edit.cityLabel")}
           placeholder={t("profile.edit.cityPlaceholder")}
-          value={form.provinceName}
-          onPress={() => setCityPickerOpen(true)}
+          sheetTitle={t("profile.edit.cityPickerTitle")}
+          items={form.provinces}
+          isLoading={form.isProvincesLoading}
+          searchable
+          value={form.provinceId}
+          onChange={form.selectProvince}
           disabled={form.isSaving}
         />
       </ScrollView>
@@ -132,24 +133,6 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
           loading={form.isSaving}
         />
       </View>
-
-      <Modal
-        visible={isCityPickerOpen}
-        animationType="slide"
-        presentationStyle="pageSheet"
-        onRequestClose={() => setCityPickerOpen(false)}
-      >
-        <PlacePickerSheet
-          title={t("profile.edit.cityPickerTitle")}
-          places={form.provinces}
-          isLoading={form.isProvincesLoading}
-          initialId={form.provinceId}
-          onSave={(id) => {
-            form.selectProvince(id);
-            setCityPickerOpen(false);
-          }}
-        />
-      </Modal>
     </KeyboardAvoidingView>
   );
 };

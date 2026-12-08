@@ -5,6 +5,10 @@
       "cancel": "Cancel",
       "retry": "Try again"
     },
+    "avatar": {
+      "add": "Add photo",
+      "change": "Change photo"
+    },
     "errors": {
       "generic": "Something went wrong."
     },
@@ -12,6 +16,11 @@
       "home": "Home",
       "explore": "Explore",
       "profile": "Profile"
+    },
+    "selectSheet": {
+      "search": "Search",
+      "save": "Save",
+      "empty": "No results found."
     }
   },
   "auth": {
@@ -56,13 +65,41 @@
       "matches": "My matches",
       "monthlyTop": "This month's most right",
       "cityTop": "Your city's most right"
+    },
+    "monthlyTop": {
+      "title": "{{month}}'s Most Right",
+      "rank": "{{rank}}.",
+      "username": "@{{username}}",
+      "points": "{{points}} pts",
+      "avatarLabel": "{{username}}'s profile photo",
+      "rowLabel": "Rank {{rank}}, @{{username}}, {{points}} points",
+      "gap": "…",
+      "empty": "No one has scored this month yet.",
+      "error": "Couldn't load the list."
     }
   },
   "profile": {
-    "fields": {
-      "name": "Name",
-      "username": "Username",
-      "email": "Email"
+    "avatarLabel": "Profile photo",
+    "menu": {
+      "editProfile": "Edit profile",
+      "privacyPolicy": "Privacy Policy",
+      "helpCenter": "Help Center"
+    },
+    "edit": {
+      "title": "Edit profile",
+      "displayNameLabel": "Name",
+      "displayNamePlaceholder": "Your full name",
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+90 532 123 45 67",
+      "cityLabel": "City",
+      "cityPlaceholder": "Select",
+      "cityPickerTitle": "Choose your city",
+      "save": "Save",
+      "errors": {
+        "displayNameLength": "Name must be 2–50 characters.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "saveFailed": "Couldn't save your profile. Check your connection and try again."
+      }
     }
   },
   "onboarding": {
@@ -76,8 +113,6 @@
     },
     "profileInfo": {
       "title": "Your profile",
-      "avatarAdd": "Add photo",
-      "avatarChange": "Change photo",
       "displayNameLabel": "Name",
       "displayNamePlaceholder": "Your full name",
       "usernameLabel": "Username",
@@ -101,10 +136,7 @@
       "selectPlaceholder": "Select",
       "picker": {
         "provinceTitle": "Choose your province",
-        "districtTitle": "Choose your district",
-        "searchPlaceholder": "Search",
-        "save": "Save",
-        "noResults": "No results found."
+        "districtTitle": "Choose your district"
       },
       "errors": {
         "permissionDenied": "Location permission was not granted. You can pick your province and district from the list.",

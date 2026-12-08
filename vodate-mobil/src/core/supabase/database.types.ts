@@ -429,6 +429,10 @@ export type Database = {
           vote_count: number
         }[]
       }
+      get_monthly_leaderboard: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       save_event_draft: {
         Args: {

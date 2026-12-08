@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useSession } from "@src/features/auth";
-import { profileKeys, useProfile } from "@src/features/profile";
+import { profileKeys, uploadAvatar, useProfile } from "@src/features/profile";
 
 import { useAppDispatch, useAppSelector } from "@src/store/hooks";
-import { completeOnboarding, uploadAvatar } from "../api/onboarding.api";
+import { completeOnboarding } from "../api/onboarding.api";
 import {
   onboardingActions,
   selectOnboardingDraft,

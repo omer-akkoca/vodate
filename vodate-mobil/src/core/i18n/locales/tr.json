@@ -5,6 +5,10 @@
       "cancel": "İptal",
       "retry": "Tekrar dene"
     },
+    "avatar": {
+      "add": "Fotoğraf ekle",
+      "change": "Fotoğrafı değiştir"
+    },
     "errors": {
       "generic": "Bir şeyler ters gitti."
     },
@@ -12,6 +16,11 @@
       "home": "Anasayfa",
       "explore": "Keşfet",
       "profile": "Profil"
+    },
+    "selectSheet": {
+      "search": "Ara",
+      "save": "Kaydet",
+      "empty": "Sonuç bulunamadı."
     }
   },
   "auth": {
@@ -56,13 +65,41 @@
       "matches": "Eşleşmelerim",
       "monthlyTop": "Ayın haklıları",
       "cityTop": "Şehrin en haklıları"
+    },
+    "monthlyTop": {
+      "title": "{{month}} Ayının Haklıları",
+      "rank": "{{rank}}.",
+      "username": "@{{username}}",
+      "points": "{{points}} puan",
+      "avatarLabel": "{{username}} profil fotoğrafı",
+      "rowLabel": "{{rank}}. sıra, @{{username}}, {{points}} puan",
+      "gap": "…",
+      "empty": "Bu ay henüz puan kazanan yok.",
+      "error": "Liste yüklenemedi."
     }
   },
   "profile": {
-    "fields": {
-      "name": "Ad",
-      "username": "Kullanıcı adı",
-      "email": "E-posta"
+    "avatarLabel": "Profil fotoğrafı",
+    "menu": {
+      "editProfile": "Profili düzenle",
+      "privacyPolicy": "Gizlilik Politikası",
+      "helpCenter": "Yardım Merkezi"
+    },
+    "edit": {
+      "title": "Profili düzenle",
+      "displayNameLabel": "Ad",
+      "displayNamePlaceholder": "Adın ve soyadın",
+      "phoneLabel": "Telefon",
+      "phonePlaceholder": "0532 123 45 67",
+      "cityLabel": "Şehir",
+      "cityPlaceholder": "Seç",
+      "cityPickerTitle": "Şehrini seç",
+      "save": "Kaydet",
+      "errors": {
+        "displayNameLength": "Ad 2–50 karakter olmalı.",
+        "phoneInvalid": "Geçerli bir telefon numarası gir.",
+        "saveFailed": "Profilin kaydedilemedi. Bağlantını kontrol edip tekrar dene."
+      }
     }
   },
   "onboarding": {
@@ -76,8 +113,6 @@
     },
     "profileInfo": {
       "title": "Profilin",
-      "avatarAdd": "Fotoğraf ekle",
-      "avatarChange": "Fotoğrafı değiştir",
       "displayNameLabel": "Ad",
       "displayNamePlaceholder": "Adın ve soyadın",
       "usernameLabel": "Kullanıcı adı",
@@ -101,10 +136,7 @@
       "selectPlaceholder": "Seç",
       "picker": {
         "provinceTitle": "İlini seç",
-        "districtTitle": "İlçeni seç",
-        "searchPlaceholder": "Ara",
-        "save": "Kaydet",
-        "noResults": "Sonuç bulunamadı."
+        "districtTitle": "İlçeni seç"
       },
       "errors": {
         "permissionDenied": "Konum izni verilmedi. İlini ve ilçeni listeden seçebilirsin.",

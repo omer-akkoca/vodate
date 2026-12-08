@@ -1,3 +1,5 @@
+import { normalizePlaceName } from "@src/features/profile";
+
 /**
  * Maps a reverse-geocoded address onto rows of `provinces` / `districts`.
  * Device geocoders differ (language, "İstanbul" vs "Istanbul", "Düzce Merkez",
@@ -8,21 +10,6 @@ interface Named {
   id: number;
   name: string;
 }
-
-const SUFFIXES = /\b(province|district|ili|ilcesi|il|ilce)\b/g;
-
-/** Lowercase ASCII form of a Turkish place name for comparison. */
-export const normalizePlaceName = (name: string): string =>
-  name
-    .replace(/İ/g, "i")
-    .replace(/I/g, "ı")
-    .toLowerCase()
-    .replace(/ı/g, "i")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(SUFFIXES, " ")
-    .replace(/\s+/g, " ")
-    .trim();
 
 const findByName = <T extends Named>(
   items: readonly T[],

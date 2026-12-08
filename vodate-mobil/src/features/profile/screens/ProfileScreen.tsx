@@ -1,22 +1,20 @@
-import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
-import { useSignOut } from "@src/features/auth";
-import { Button, Text } from "@src/shared/ui";
+import { Avatar, Text } from "@src/shared/ui";
 
+import { ProfileMenuItem } from "../components/ProfileMenuItem";
 import { useProfileDetails } from "../hooks/useProfileDetails";
-
-const AVATAR_SIZE = 96;
+import { useProfileMenu } from "../hooks/useProfileMenu";
 
 export const ProfileScreen = () => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { colors } = useColorScheme();
   const { details, isPending, isError, refetch } = useProfileDetails();
-  const signOut = useSignOut();
+  const menuItems = useProfileMenu();
 
   if (isPending) {
     return (
@@ -44,43 +42,35 @@ export const ProfileScreen = () => {
   return (
     <ScrollView
       className="flex-1 bg-background"
-      contentContainerClassName="flex-grow items-center gap-8 px-6 pb-8"
+      contentContainerClassName="flex-grow gap-8 px-6 pb-8"
       contentContainerStyle={{ paddingTop: insets.top + 32 }}
     >
-      {details.avatarUrl ? (
-        <Image
-          source={{ uri: details.avatarUrl }}
-          style={{
-            width: AVATAR_SIZE,
-            height: AVATAR_SIZE,
-            borderRadius: AVATAR_SIZE / 2,
-          }}
-          contentFit="cover"
-          transition={150}
+      <View className="items-center gap-1">
+        <Avatar
+          uri={details.avatarUrl}
+          accessibilityLabel={t("profile.avatarLabel")}
         />
-      ) : null}
-
-      <View className="w-full gap-4">
-        {details.items.map((item) => (
-          <View
-            key={item.field}
-            className="gap-1 rounded-xl border border-border bg-surface px-4 py-3"
-          >
-            <Text variant="caption" tone="secondary">
-              {t(`profile.fields.${item.field}`)}
-            </Text>
-            <Text>{item.value}</Text>
-          </View>
-        ))}
+        {details.displayName ? (
+          <Text variant="heading" align="center" className="mt-3">
+            {details.displayName}
+          </Text>
+        ) : null}
+        {details.username ? (
+          <Text tone="secondary" align="center">
+            @{details.username}
+          </Text>
+        ) : null}
       </View>
 
-      <Button
-        label={t("auth.signOut.label")}
-        variant="outlined"
-        loading={signOut.isPending}
-        onPress={() => signOut.mutate()}
-        testID="profile-sign-out"
-      />
+      <View>
+        {menuItems.map(({ key, ...item }, index) => (
+          <ProfileMenuItem
+            key={key}
+            {...item}
+            showDivider={index < menuItems.length - 1}
+          />
+        ))}
+      </View>
     </ScrollView>
   );
 };

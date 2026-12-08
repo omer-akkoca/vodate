@@ -3,9 +3,8 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
-import { Button, Text } from "@src/shared/ui";
+import { Button, SelectSheetField, Text } from "@src/shared/ui";
 
-import { LocationField } from "../components/LocationField";
 import { OnboardingStep } from "../components/OnboardingStep";
 import { useLocationStep } from "../hooks/useLocationStep";
 
@@ -50,18 +49,25 @@ export const LocationScreen = () => {
                 {t(`onboarding.location.errors.${step.locateErrorCode}`)}
               </Text>
             ) : null}
-            <LocationField
+            <SelectSheetField
               label={t("onboarding.location.provinceLabel")}
               placeholder={t("onboarding.location.selectPlaceholder")}
-              value={step.provinceName}
-              onPress={step.openProvincePicker}
+              sheetTitle={t("onboarding.location.picker.provinceTitle")}
+              items={step.provinces}
+              isLoading={step.isProvincesLoading}
+              searchable
+              value={step.provinceId}
+              onChange={step.selectProvince}
               disabled={step.isBusy}
             />
-            <LocationField
+            <SelectSheetField
               label={t("onboarding.location.districtLabel")}
               placeholder={t("onboarding.location.selectPlaceholder")}
-              value={step.districtName}
-              onPress={step.openDistrictPicker}
+              sheetTitle={t("onboarding.location.picker.districtTitle")}
+              items={step.districts}
+              isLoading={step.isDistrictsLoading}
+              value={step.districtId}
+              onChange={step.selectDistrict}
               disabled={step.isBusy || !step.hasProvince}
             />
           </View>

@@ -1,6 +1,6 @@
 import * as ImagePicker from "expo-image-picker";
 
-export const usePickAvatar = () => async (): Promise<string | null> => {
+export const pickSquareImage = async (): Promise<string | null> => {
   try {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],

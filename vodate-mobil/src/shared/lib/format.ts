@@ -66,3 +66,9 @@ export const formatPercent = (value: number, language?: string): string =>
 /** "12.345" / "12,345". */
 export const formatNumber = (value: number, language?: string): string =>
   new Intl.NumberFormat(activeLanguage(language)).format(value);
+
+/** "Aralık" / "December". */
+export const formatMonthName = (date: Date, language?: string): string =>
+  new Intl.DateTimeFormat(activeLanguage(language), { month: "long" }).format(
+    date,
+  );

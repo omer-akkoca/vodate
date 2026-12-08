@@ -65,6 +65,17 @@
       "matches": "Eşleşmelerim",
       "monthlyTop": "Ayın haklıları",
       "cityTop": "Şehrin en haklıları"
+    },
+    "monthlyTop": {
+      "title": "{{month}} Ayının Haklıları",
+      "rank": "{{rank}}.",
+      "username": "@{{username}}",
+      "points": "{{points}} puan",
+      "avatarLabel": "{{username}} profil fotoğrafı",
+      "rowLabel": "{{rank}}. sıra, @{{username}}, {{points}} puan",
+      "gap": "…",
+      "empty": "Bu ay henüz puan kazanan yok.",
+      "error": "Liste yüklenemedi."
     }
   },
   "profile": {

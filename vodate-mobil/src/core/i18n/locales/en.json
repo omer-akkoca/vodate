@@ -65,6 +65,17 @@
       "matches": "My matches",
       "monthlyTop": "This month's most right",
       "cityTop": "Your city's most right"
+    },
+    "monthlyTop": {
+      "title": "{{month}}'s Most Right",
+      "rank": "{{rank}}.",
+      "username": "@{{username}}",
+      "points": "{{points}} pts",
+      "avatarLabel": "{{username}}'s profile photo",
+      "rowLabel": "Rank {{rank}}, @{{username}}, {{points}} points",
+      "gap": "…",
+      "empty": "No one has scored this month yet.",
+      "error": "Couldn't load the list."
     }
   },
   "profile": {

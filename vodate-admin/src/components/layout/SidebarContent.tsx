@@ -27,11 +27,11 @@ export default function SidebarContent({ onNavigate }: SidebarContentProps) {
       </div>
 
       <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3">
-        {menuItems.map(({ to, label, icon: Icon }) => (
+        {menuItems.map(({ to, label, icon: Icon, end = true }) => (
           <NavLink
             key={to}
             to={to}
-            end
+            end={end}
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(

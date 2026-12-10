@@ -76,6 +76,7 @@ function RootNavigator() {
         </Stack.Protected>
         <Stack.Protected guard={!isReady}>
           <Stack.Screen name="auth/login" />
+          <Stack.Screen name="auth/sign-up" />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" />
         <Stack.Screen

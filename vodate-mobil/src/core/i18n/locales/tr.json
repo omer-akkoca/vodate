@@ -40,15 +40,32 @@
       "showPassword": "Şifreyi göster",
       "hidePassword": "Şifreyi gizle",
       "submit": "Giriş Yap",
-      "divider": "veya"
+      "divider": "veya",
+      "noAccount": "Hesabın yok mu?",
+      "toSignUp": "Kayıt ol"
+    },
+    "signUp": {
+      "title": "Kayıt Ol",
+      "subtitle": "Hesabını oluştur, tartışmalarda tarafını seç",
+      "passwordPlaceholder": "En az 6 karakter",
+      "passwordConfirmLabel": "Şifre (tekrar)",
+      "passwordConfirmPlaceholder": "Şifreni tekrar gir",
+      "submit": "Kayıt Ol",
+      "haveAccount": "Zaten hesabın var mı?",
+      "toLogin": "Giriş yap",
+      "confirmTitle": "E-postanı kontrol et",
+      "confirmBody": "Hesabını etkinleştirmek için e-posta adresine gönderdiğimiz bağlantıya dokun, ardından giriş yap."
     },
     "validation": {
       "emailInvalid": "Geçerli bir e-posta adresi gir.",
-      "passwordMin": "Şifre en az 6 karakter olmalı."
+      "passwordMin": "Şifre en az 6 karakter olmalı.",
+      "passwordMismatch": "Şifreler eşleşmiyor."
     },
     "errors": {
       "invalidCredentials": "E-posta veya şifre hatalı.",
-      "emailNotConfirmed": "Giriş yapmadan önce e-posta adresini doğrulaman gerekiyor."
+      "emailNotConfirmed": "Giriş yapmadan önce e-posta adresini doğrulaman gerekiyor.",
+      "emailTaken": "Bu e-posta adresiyle zaten bir hesap var.",
+      "weakPassword": "Bu şifre çok zayıf, daha güçlü bir şifre seç."
     },
     "signOut": {
       "label": "Çıkış yap"

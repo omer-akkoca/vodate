@@ -1,9 +1,11 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Text } from "@src/shared/ui";
 
+import { AuthSwitchPrompt } from "../components/AuthSwitchPrompt";
 import { EmailPasswordForm } from "../components/EmailPasswordForm";
 import { OrDivider } from "../components/OrDivider";
 import { SocialSignInButtons } from "../components/SocialSignInButtons";
@@ -39,6 +41,13 @@ export const LoginScreen = () => {
           <OrDivider label={t("auth.login.divider")} className="my-6" />
 
           <SocialSignInButtons />
+
+          <AuthSwitchPrompt
+            prompt={t("auth.login.noAccount")}
+            actionLabel={t("auth.login.toSignUp")}
+            onPress={() => router.push("/auth/sign-up")}
+            className="mt-8"
+          />
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

@@ -34,6 +34,19 @@ export const signInWithPassword = async ({
   return data.session;
 };
 
+/**
+ * Creates an e-mail/password account. Returns `null` when the project requires
+ * e-mail confirmation: the user exists but has no session until they confirm.
+ */
+export const signUpWithPassword = async ({
+  email,
+  password,
+}: PasswordCredentials): Promise<Session | null> => {
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error) throw error;
+  return data.session;
+};
+
 let isGoogleConfigured = false;
 
 const configureGoogle = () => {

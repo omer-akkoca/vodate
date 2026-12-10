@@ -40,15 +40,32 @@
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "submit": "Sign In",
-      "divider": "or"
+      "divider": "or",
+      "noAccount": "Don't have an account?",
+      "toSignUp": "Sign up"
+    },
+    "signUp": {
+      "title": "Sign Up",
+      "subtitle": "Create your account and pick your side",
+      "passwordPlaceholder": "At least 6 characters",
+      "passwordConfirmLabel": "Confirm password",
+      "passwordConfirmPlaceholder": "Re-enter your password",
+      "submit": "Sign Up",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Sign in",
+      "confirmTitle": "Check your email",
+      "confirmBody": "Tap the link we sent to your email to activate your account, then sign in."
     },
     "validation": {
       "emailInvalid": "Enter a valid email address.",
-      "passwordMin": "Password must be at least 6 characters."
+      "passwordMin": "Password must be at least 6 characters.",
+      "passwordMismatch": "Passwords do not match."
     },
     "errors": {
       "invalidCredentials": "Incorrect email or password.",
-      "emailNotConfirmed": "Please confirm your email address before signing in."
+      "emailNotConfirmed": "Please confirm your email address before signing in.",
+      "emailTaken": "An account with this email already exists.",
+      "weakPassword": "This password is too weak, choose a stronger one."
     },
     "signOut": {
       "label": "Sign out"

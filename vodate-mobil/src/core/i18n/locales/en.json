@@ -3,7 +3,8 @@
     "actions": {
       "ok": "OK",
       "cancel": "Cancel",
-      "retry": "Try again"
+      "retry": "Try again",
+      "back": "Back"
     },
     "avatar": {
       "add": "Add photo",
@@ -76,6 +77,12 @@
       "gap": "…",
       "empty": "No one has scored this month yet.",
       "error": "Couldn't load the list."
+    },
+    "cityTop": {
+      "champion": "Most Right in {{province}}",
+      "cardLabel": "Most right in {{province}}, @{{username}}, {{points}} points",
+      "mapLabel": "Map of Turkey, {{total}} provinces have a champion",
+      "error": "Couldn't load the map."
     }
   },
   "profile": {

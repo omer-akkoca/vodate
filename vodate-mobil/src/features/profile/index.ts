@@ -8,6 +8,7 @@ export {
   useProvinces,
 } from "./hooks/useLocationOptions";
 export { useOnboardingStatus } from "./hooks/useOnboardingStatus";
+export { usePrivateProfile } from "./hooks/usePrivateProfile";
 export { useProfile } from "./hooks/useProfile";
 export { profileKeys } from "./hooks/queryKeys";
 export { uploadAvatar } from "./api/profile.api";

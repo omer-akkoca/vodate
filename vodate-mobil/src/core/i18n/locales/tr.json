@@ -3,7 +3,8 @@
     "actions": {
       "ok": "Tamam",
       "cancel": "İptal",
-      "retry": "Tekrar dene"
+      "retry": "Tekrar dene",
+      "back": "Geri"
     },
     "avatar": {
       "add": "Fotoğraf ekle",
@@ -76,6 +77,12 @@
       "gap": "…",
       "empty": "Bu ay henüz puan kazanan yok.",
       "error": "Liste yüklenemedi."
+    },
+    "cityTop": {
+      "champion": "{{provinceOf}} En Haklısı",
+      "cardLabel": "{{provinceOf}} en haklısı @{{username}}, {{points}} puan",
+      "mapLabel": "Türkiye haritası, {{total}} ilin birincisi var",
+      "error": "Harita yüklenemedi."
     }
   },
   "profile": {

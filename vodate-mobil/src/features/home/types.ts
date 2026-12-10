@@ -1,8 +1,26 @@
 import type { z } from "zod";
 
+import type { cityChampionRowSchema } from "./schemas/cityChampions.schema";
 import type { leaderboardRowSchema } from "./schemas/leaderboard.schema";
 
 export type LeaderboardRow = z.infer<typeof leaderboardRowSchema>;
+export type CityChampionRow = z.infer<typeof cityChampionRowSchema>;
+
+/** A province's all-time top scorer. */
+export interface CityChampion {
+  /** Plate code, same as `provinces.id`. */
+  provinceId: number;
+  userId: string;
+  username: string;
+  /** `null` when the user hasn't set one. */
+  displayName: string | null;
+  avatarUrl: string | null;
+  score: number;
+  isMe: boolean;
+}
+
+/** Champions keyed by province id; provinces without one are absent. */
+export type CityChampions = ReadonlyMap<number, CityChampion>;
 
 export interface LeaderboardEntry {
   userId: string;

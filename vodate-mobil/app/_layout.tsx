@@ -58,7 +58,17 @@ function RootNavigator() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="matches" options={detailScreenOptions} />
           <Stack.Screen name="monthly-top" options={detailScreenOptions} />
-          <Stack.Screen name="city-top" options={detailScreenOptions} />
+          {/* No native header: the screen draws its own floating back button. */}
+          <Stack.Screen name="city-top" />
+          <Stack.Screen
+            name="city-champion"
+            options={{
+              presentation: "formSheet",
+              sheetAllowedDetents: "fitToContents",
+              sheetGrabberVisible: true,
+              contentStyle: { backgroundColor: colors.surface },
+            }}
+          />
           <Stack.Screen name="profile/edit" options={detailScreenOptions} />
         </Stack.Protected>
         <Stack.Protected guard={isReady && needsOnboarding}>

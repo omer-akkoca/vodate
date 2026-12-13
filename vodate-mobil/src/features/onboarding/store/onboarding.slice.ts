@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 import { authActions } from "@src/features/auth";
 
+import { onboardingDraftSchema } from "../schemas/onboardingDraft.schema";
 import type { Gender, ProfileInfoDraft } from "../types";
 
 export interface OnboardingState {
@@ -63,6 +64,10 @@ export const onboardingSlice = createSlice({
   },
 });
 
+export type OnboardingRootState = {
+  [onboardingSlice.reducerPath]: OnboardingState;
+};
+
 export const onboardingReducer = onboardingSlice.reducer;
 export const onboardingActions = onboardingSlice.actions;
 export const {
@@ -73,3 +78,12 @@ export const {
   selectProvinceId,
   selectDistrictId,
 } = onboardingSlice.selectors;
+
+/**
+ * Validates the draft read back from MMKV, so answers survive an app restart.
+ * `null` (unknown shape) drops it and onboarding starts empty.
+ */
+export const parseOnboardingState = (raw: unknown): OnboardingState | null => {
+  const result = onboardingDraftSchema.safeParse(raw);
+  return result.success ? result.data : null;
+};

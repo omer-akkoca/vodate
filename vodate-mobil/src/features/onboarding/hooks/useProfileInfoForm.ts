@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 
 import { useProfile } from "@src/features/profile";
 
-import { useAppDispatch, useAppSelector } from "@src/store/hooks";
 import {
   profileInfoSchema,
   type ProfileInfoFormInput,
@@ -14,11 +13,15 @@ import {
   onboardingActions,
   selectProfileInfo,
 } from "../store/onboarding.slice";
+import {
+  useOnboardingDispatch,
+  useOnboardingSelector,
+} from "./useOnboardingStore";
 import { useCheckUsername } from "./useCheckUsername";
 
 export const useProfileInfoForm = () => {
-  const dispatch = useAppDispatch();
-  const saved = useAppSelector(selectProfileInfo);
+  const dispatch = useOnboardingDispatch();
+  const saved = useOnboardingSelector(selectProfileInfo);
   const checkUsername = useCheckUsername();
 
   const profile = useProfile().data;
@@ -61,7 +64,7 @@ export const useProfileInfoForm = () => {
     }
 
     dispatch(onboardingActions.profileInfoSaved(values));
-    router.push("/onboarding/location");
+    router.push("/onboarding/starter-votes");
   });
 
   return {

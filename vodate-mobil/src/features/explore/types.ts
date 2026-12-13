@@ -96,7 +96,8 @@ export interface ExploreEvent {
 // --- Vote results ---
 
 /** One row of `cast_vote` / `get_event_results`. */
-export type SideResultRow = Database["public"]["Functions"]["get_event_results"]["Returns"][number];
+export type SideResultRow =
+  Database["public"]["Functions"]["get_event_results"]["Returns"][number];
 
 export interface SideResult {
   sideId: string;

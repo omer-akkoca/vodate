@@ -8,15 +8,15 @@ Katman kuralları ve gerekçeleri `CLAUDE.md`'de. Bu belge her katmanın içinde
 app  →  store  →  features  →  shared / core
 ```
 
-| Katman      | Import edebilir                      | Import edemez                          |
-| ----------- | ------------------------------------ | -------------------------------------- |
-| `app/`      | `store`, `features` (`index.ts`), `shared`, `core` | feature iç dosyaları        |
-| `store/`    | `features` (`index.ts`), `core`      | feature iç dosyaları, `app`            |
-| `features/` | `shared`, `core`, izinli feature'ın `index.ts`'i | `store`, `app`, başka feature'ın iç dosyası |
-| `shared/`   | `core`                               | `features`, `store`, `app`             |
-| `core/`     | (sadece dış kütüphaneler)            | `features`, `store`, `shared`, `app`   |
+| Katman      | Import edebilir                                    | Import edemez                               |
+| ----------- | -------------------------------------------------- | ------------------------------------------- |
+| `app/`      | `store`, `features` (`index.ts`), `shared`, `core` | feature iç dosyaları                        |
+| `store/`    | `features` (`index.ts`), `core`                    | feature iç dosyaları, `app`                 |
+| `features/` | `shared`, `core`, izinli feature'ın `index.ts`'i   | `store`, `app`, başka feature'ın iç dosyası |
+| `shared/`   | `core`                                             | `features`, `store`, `app`                  |
+| `core/`     | (sadece dış kütüphaneler)                          | `features`, `store`, `shared`, `app`        |
 
-Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir; `profile` → `auth`, `onboarding` → `auth`, `onboarding` → `profile`, `home` → `auth` ve `home` → `profile` izinlidir.
+Feature'lar arası bağımlılık: `auth` hiçbir feature'a bağımlı değildir; `profile` → `auth`, `onboarding` → `auth`, `onboarding` → `profile`, `onboarding` → `explore`, `home` → `auth` ve `home` → `profile` izinlidir.
 
 ## Ağaç
 
@@ -28,7 +28,7 @@ app/                          # Expo Router rotaları; sadece feature ekranını
 │   ├── index.tsx             # home → HomeScreen
 │   ├── explore.tsx           # explore → ExploreScreen
 │   └── profile.tsx           # profile → ProfileScreen
-├── onboarding/               # Giriş sonrası profil tamamlama: gender → birth-date → profile → location
+├── onboarding/               # Giriş sonrası profil tamamlama: gender → birth-date → profile → starter-votes → location
 └── auth/                     # login, callback
 
 src/
@@ -150,7 +150,7 @@ Avatar yükleme ve il/ilçe verisi `profile`'dadır; `onboarding` bunları `prof
 
 `features/home` şimdilik sadece `screens/HomeScreen.tsx` içerir (`app/(tabs)/index.tsx`).
 
-`features/onboarding` şimdilik iskelet: 4 adımın ekranı (`GenderScreen`, `BirthDateScreen`, `ProfileInfoScreen`, `LocationScreen`) ve ortak `components/OnboardingStep.tsx`. Adımların cevapları `store/onboarding.slice.ts`'te toplanır: her ekran "İleri"de (`OnboardingStep` `onNext`) kendi action'ını dispatch eder (`genderSaved`, `birthDateSaved`, `profileInfoSaved`, `locationSaved`); son adım hepsini tek istekte gönderir. Slice kalıcı değildir; `auth/signedOut` ve oturum bitince sıfırlanır. 3. adımda (`ProfileInfoScreen`) "İleri" önce form doğrulamasını (`schemas/profileInfo.schema.ts`), sonra `api/onboarding.api.ts` `checkUsername` → `check_username` RPC'sini çalıştırır; `ok` dönerse adım kaydedilir ve konuma geçilir, `invalid`/`taken` kullanıcı adı alanında hata olarak gösterilir. Avatar `expo-image-picker` ile seçilir, yerel URI olarak tutulur ve son adımda yüklenir. 4. adım (`LocationScreen`, opsiyonel): "Konum erişimine izin ver" `expo-location` ile konumu alır, cihazda adrese çevirir ve `lib/matchLocation.ts` ile `provinces`/`districts` satırlarına eşler (koordinat sunucuya gitmez); il/ilçe alanları (iOS SwiftUI `Picker`, Android Material `ExposedDropdownMenu`) düzenlenebilir. "Bitir" ya da "Sonra" `useCompleteOnboarding`'i çalıştırır: avatar `avatars/{userId}/` altına yüklenir, `complete_onboarding` tek istekte çağrılır (konum "Sonra"da boş), profil sorgusu yenilenir ve kök navigator `(tabs)`'a geçer. Adımlar `app/onboarding/` altında; `complete_onboarding` RPC'si henüz bağlı değil.
+`features/onboarding` şimdilik iskelet: 5 adımın ekranı (`GenderScreen`, `BirthDateScreen`, `ProfileInfoScreen`, `StarterVotesScreen`, `LocationScreen`) ve ortak `components/OnboardingStep.tsx`. Adımların cevapları `store/onboarding.slice.ts`'te toplanır: her ekran "İleri"de (`OnboardingStep` `onNext`) kendi action'ını dispatch eder (`genderSaved`, `birthDateSaved`, `profileInfoSaved`, `locationSaved`); son adım hepsini tek istekte gönderir. Slice MMKV'ye yazılır (`@src/store/persistence`, `parseOnboardingState` ile doğrulanır): uygulama kapanıp açılınca akış yine ilk adımdan başlar ama doldurulan alanlar gelir. `auth/signedOut`, oturum bitişi ve `complete_onboarding` sonrası `reset` ile sıfırlanır; kalıcı kopya da böylece temizlenir. Taslaktaki avatar önbellekteki yerel dosyadır; OS silmişse `Avatar` alanı boşaltır ve kullanıcı yeniden seçer. 3. adımda (`ProfileInfoScreen`) "İleri" önce form doğrulamasını (`schemas/profileInfo.schema.ts`), sonra `api/onboarding.api.ts` `checkUsername` → `check_username` RPC'sini çalıştırır; `ok` dönerse adım kaydedilir ve başlangıç oylarına geçilir, `invalid`/`taken` kullanıcı adı alanında hata olarak gösterilir. Avatar `expo-image-picker` ile seçilir, yerel URI olarak tutulur ve son adımda yüklenir. 4. adım (`StarterVotesScreen`, zorunlu): `starter_events`'teki olaylar sırayla, scrollsuz tek kart olarak gösterilir (kart `explore`'un `TweetCard`'ı, `fill` modunda); alttaki taraf butonları `explore`'un `castVote`'u ile `cast_vote`'u çağırır (sunucu onboarding bitmeden sadece starter event'lere izin verir) ve kart kayarak sonrakine geçer. `hooks/useStarterVotes.ts` sadece kullanıcının oy vermediği starter event'leri çeker, böylece uygulama yarıda kapanırsa kaldığı yerden devam eder; sağ üstte `n/toplam` gösterilir. Son oydan sonra konuma geçilir. Oylar Redux'a değil doğrudan sunucuya yazılır. 5. adım (`LocationScreen`, opsiyonel): "Konum erişimine izin ver" `expo-location` ile konumu alır, cihazda adrese çevirir ve `lib/matchLocation.ts` ile `provinces`/`districts` satırlarına eşler (koordinat sunucuya gitmez); il/ilçe alanları (iOS SwiftUI `Picker`, Android Material `ExposedDropdownMenu`) düzenlenebilir. "Bitir" ya da "Sonra" `useCompleteOnboarding`'i çalıştırır: avatar `avatars/{userId}/` altına yüklenir, `complete_onboarding` tek istekte çağrılır (konum "Sonra"da boş), profil sorgusu yenilenir ve kök navigator `(tabs)`'a geçer. Adımlar `app/onboarding/` altında; `complete_onboarding` RPC'si henüz bağlı değil.
 
 Oturum akışı: Supabase session'ı MMKV'de tutar ve yeniler → `AuthProvider` `onAuthStateChange` ile `auth` slice'ına yazar → `app/_layout.tsx` `useSession()` ve `useOnboardingStatus()` ile `Stack.Protected` guard'larını belirler: oturum yoksa login, `profiles.onboarding_completed_at` boşsa `onboarding`, değilse `(tabs)`. Profil yüklenene kadar login ekranı kalır; splash'i ilk açılışta oturum ve profil belli olunca kök navigator kapatır. Profil okunamazsa uygulama kilitlenmez, `(tabs)` açılır. Giriş mutation'ları Redux'a doğrudan yazmaz.
 

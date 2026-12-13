@@ -25,7 +25,7 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 - `src/core/`: altyapı (config, i18n, monitoring, providers, query, storage, supabase, theme). İş mantığı içermez; feature ve store import etmez.
 - `src/shared/`: domain bilmeyen ortak parçalar. Bir şey ancak en az iki feature kullanınca buraya taşınır. Feature ve store import etmez.
 - `src/features/<ad>/`: domain kodu. Dışarıya sadece `index.ts` ile açılır; başka bir feature'ın iç dosyası import edilmez.
-  - `auth` hiçbir feature'a bağımlı değildir; `profile` ve `onboarding` auth'a, `onboarding` ayrıca `profile`'a bağımlı olabilir (`profile` onboarding'e bağımlı olamaz). `home` auth'a ve `profile`'a bağımlı olabilir (`profile` home'a bağımlı olamaz).
+  - `auth` hiçbir feature'a bağımlı değildir; `profile` ve `onboarding` auth'a, `onboarding` ayrıca `profile`'a (`profile` onboarding'e bağımlı olamaz) ve tweet kartı ile oy verme için `explore`'a bağımlı olabilir (`explore` onboarding'e bağımlı olamaz). `home` auth'a ve `profile`'a bağımlı olabilir (`profile` home'a bağımlı olamaz).
     Dosya düzeyindeki yapı: `docs/architecture.md`.
     Bu sınırları eslint-plugin-boundaries denetler; lint'teki bir boundaries hatası mimari ihlal demektir, kuralı gevşeterek değil kodu taşıyarak çöz.
 
@@ -61,13 +61,14 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 <!-- Script adlarını package.json ile eşleştir. Bu yorum context'e girmez. -->
 
 - Tip kontrolü: `npx tsc --noEmit`
-- Lint: `npm run lint`
+- Lint: `npm run lint` (mimari sınırlar dahil: `eslint-plugin-boundaries`, feature bağımlılık listesi `eslint.config.js`'teki `FEATURE_DEPENDENCIES`)
+- Format: `npm run format` (Prettier, varsayılan ayarlar; kontrol: `npm run format:check`)
 - Test: `npm test -- <yol>`
 - Supabase tipleri: `npx supabase gen types typescript --project-id <id> > src/core/supabase/database.types.ts`
 
 ## Bir işi bitirmeden önce
 
-1. `npx tsc --noEmit` ve `npm run lint` temiz olmalı.
+1. `npx tsc --noEmit`, `npm run lint` ve `npm run format:check` temiz olmalı.
 2. Değiştirdiğin dosyaların testlerini çalıştır; yeni saf fonksiyon eklediysen testini de yaz.
 3. Yeni i18n anahtarı eklediysen hem `tr.json` hem `en.json`'da olduğunu kontrol et.
    Hata kalırsa "bitti" deme; neyin kaldığını ve nedenini söyle.

@@ -14,8 +14,9 @@ export const useSocialSignIn = () => {
   const x = useSignInWithX();
   const apple = useSignInWithApple();
   const google = useSignInWithGoogle();
-  const [lastProvider, setLastProvider] =
-    useState<SocialSignInProvider | null>(null);
+  const [lastProvider, setLastProvider] = useState<SocialSignInProvider | null>(
+    null,
+  );
   const [isAppleAvailable, setIsAppleAvailable] = useState(false);
 
   useEffect(() => {

@@ -2,6 +2,7 @@ import { logger } from "@src/core/monitoring/logger";
 import { storageKeys } from "@src/core/storage/keys";
 import { appStorage } from "@src/core/storage/mmkv";
 import { parseMatchFilters } from "@src/features/home";
+import { parseOnboardingState } from "@src/features/onboarding";
 
 import type { RootState } from "./rootReducer";
 
@@ -22,6 +23,12 @@ type PersistedSlices = {
 /** Slices written to MMKV. Server data never goes here. */
 export const persistedSlices: PersistedSlices = {
   matchFilters: { key: storageKeys.matchFilters, parse: parseMatchFilters },
+  // Onboarding answers survive an app restart; the slice resets (and so
+  // overwrites this) on sign-out, session loss and after completion.
+  onboarding: {
+    key: storageKeys.onboardingDraft,
+    parse: parseOnboardingState,
+  },
 };
 
 const entries = (slices: PersistedSlices) =>

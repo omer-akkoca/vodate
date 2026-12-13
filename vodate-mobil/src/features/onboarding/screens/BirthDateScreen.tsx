@@ -1,17 +1,20 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import {
+  useOnboardingDispatch,
+  useOnboardingSelector,
+} from "../hooks/useOnboardingStore";
 import { BirthDatePicker } from "../components/BirthDatePicker";
 import { OnboardingStep } from "../components/OnboardingStep";
 
-import { useAppDispatch, useAppSelector } from "@src/store/hooks";
 import { getMaxBirthDate, MIN_BIRTH_DATE } from "../lib/birthDate";
 import { onboardingActions, selectBirthDate } from "../store/onboarding.slice";
 
 export const BirthDateScreen = () => {
   const { t } = useTranslation();
-  const dispatch = useAppDispatch();
-  const savedBirthDate = useAppSelector(selectBirthDate);
+  const dispatch = useOnboardingDispatch();
+  const savedBirthDate = useOnboardingSelector(selectBirthDate);
   const maxDate = useMemo(() => getMaxBirthDate(new Date()), []);
 
   const [birthDate, setBirthDate] = useState(savedBirthDate ?? maxDate);

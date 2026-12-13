@@ -4,10 +4,7 @@ import {
   isSuccessResponse,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import type {
-  AuthChangeEvent,
-  Session,
-} from "@supabase/supabase-js";
+import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
@@ -68,7 +65,10 @@ export const signInWithGoogle = async (): Promise<Session> => {
     if (!isSuccessResponse(response)) throw new AuthCancelledError();
     idToken = response.data.idToken;
   } catch (error) {
-    if (isErrorWithCode(error) && error.code === statusCodes.SIGN_IN_CANCELLED) {
+    if (
+      isErrorWithCode(error) &&
+      error.code === statusCodes.SIGN_IN_CANCELLED
+    ) {
       throw new AuthCancelledError();
     }
     throw error;
@@ -105,7 +105,8 @@ export const signInWithApple = async (): Promise<Session> => {
     if (isAppleCancel(error)) throw new AuthCancelledError();
     throw error;
   }
-  if (!identityToken) throw new Error("Apple sign-in returned no identityToken");
+  if (!identityToken)
+    throw new Error("Apple sign-in returned no identityToken");
 
   const { data, error } = await supabase.auth.signInWithIdToken({
     provider: "apple",

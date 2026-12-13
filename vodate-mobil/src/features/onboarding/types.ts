@@ -1,4 +1,5 @@
 import type { Enums } from "@src/core/supabase/database.types";
+import type { ExploreEvent } from "@src/features/explore";
 
 export type Gender = Enums<"gender">;
 
@@ -27,4 +28,12 @@ export interface BirthDatePickerProps {
   /** Latest selectable date, `YYYY-MM-DD`. */
   maxDate: string;
   onChange: (value: string) => void;
+}
+
+/** Starter-vote step: what the user has done and what is left. */
+export interface StarterVotes {
+  /** Starter events the user has already voted on. */
+  answeredCount: number;
+  /** Starter events still to vote on, in admin order. */
+  events: ExploreEvent[];
 }

@@ -22,7 +22,10 @@ const listeners = new Set<() => void>();
 
 const notify = () => listeners.forEach((listener) => listener());
 
-export const setSelectSheetRequest = (id: string, request: SelectSheetRequest) => {
+export const setSelectSheetRequest = (
+  id: string,
+  request: SelectSheetRequest,
+) => {
   requests.set(id, request);
   notify();
 };

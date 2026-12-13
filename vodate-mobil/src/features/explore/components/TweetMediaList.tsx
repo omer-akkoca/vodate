@@ -1,7 +1,13 @@
 import { Image } from "expo-image";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, View, type ViewStyle } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  View,
+  type LayoutChangeEvent,
+  type ViewStyle,
+} from "react-native";
 
 import {
   getMediaAspectRatio,
@@ -14,6 +20,11 @@ import { TweetVideo } from "./TweetVideo";
 interface TweetMediaListProps {
   tweetId: string;
   media: readonly TweetMedia[];
+  /**
+   * Fill the parent's remaining height instead of sizing to the media's
+   * aspect ratio (for screens that must not scroll).
+   */
+  fill?: boolean;
 }
 
 interface MediaItemProps {
@@ -63,8 +74,13 @@ const MediaItem: React.FC<MediaItemProps> = ({ tweetId, item, style }) => {
 export const TweetMediaList: React.FC<TweetMediaListProps> = ({
   tweetId,
   media,
+  fill = false,
 }) => {
-  const [width, setWidth] = useState(0);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const onLayout = (event: LayoutChangeEvent) => {
+    const { width, height } = event.nativeEvent.layout;
+    setSize({ width, height });
+  };
 
   if (media.length === 0) return null;
 
@@ -74,23 +90,30 @@ export const TweetMediaList: React.FC<TweetMediaListProps> = ({
       <MediaItem
         tweetId={tweetId}
         item={item}
-        style={{
-          width: "100%",
-          aspectRatio: getMediaAspectRatio(item.aspectRatio),
-        }}
+        style={
+          fill
+            ? { flex: 1, width: "100%" }
+            : {
+                width: "100%",
+                aspectRatio: getMediaAspectRatio(item.aspectRatio),
+              }
+        }
       />
     );
   }
 
-  const itemWidth = width * MEDIA_ROW_ITEM_WIDTH_RATIO;
-  const rowHeight = getMediaRowHeight(
-    itemWidth,
-    media.map((item) => item.aspectRatio),
-  );
+  const itemWidth = size.width * MEDIA_ROW_ITEM_WIDTH_RATIO;
+  // In `fill` mode the row takes the space it is given; items letterbox.
+  const rowHeight = fill
+    ? size.height
+    : getMediaRowHeight(
+        itemWidth,
+        media.map((item) => item.aspectRatio),
+      );
 
   return (
-    <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
-      {width > 0 ? (
+    <View onLayout={onLayout} className={fill ? "flex-1" : undefined}>
+      {size.width > 0 && rowHeight > 0 ? (
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}

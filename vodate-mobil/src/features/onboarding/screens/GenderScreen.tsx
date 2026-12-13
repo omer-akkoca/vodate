@@ -3,7 +3,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { useAppDispatch, useAppSelector } from "@src/store/hooks";
+import {
+  useOnboardingDispatch,
+  useOnboardingSelector,
+} from "../hooks/useOnboardingStore";
 import { GenderOption } from "../components/GenderOption";
 import { OnboardingStep } from "../components/OnboardingStep";
 import { onboardingActions, selectGender } from "../store/onboarding.slice";
@@ -18,8 +21,8 @@ const options: { value: GenderChoice; icon: SymbolViewProps["name"] }[] = [
 
 export const GenderScreen = () => {
   const { t } = useTranslation();
-  const dispatch = useAppDispatch();
-  const savedGender = useAppSelector(selectGender);
+  const dispatch = useOnboardingDispatch();
+  const savedGender = useOnboardingSelector(selectGender);
 
   const [selected, setSelected] = useState<Gender | null>(savedGender);
 

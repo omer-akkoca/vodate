@@ -183,6 +183,17 @@
         "checkFailed": "Kullanıcı adı kontrol edilemedi. Bağlantını kontrol edip tekrar dene."
       }
     },
+    "starterVotes": {
+      "title": "Kim haklı?",
+      "progress": "{{current}}/{{total}}",
+      "progressLabel": "{{total}} tartışmadan {{current}}.",
+      "voteFor": "{{side}} haklı",
+      "voteFailed": "Oyun kaydedilemedi, tekrar dene.",
+      "loadFailed": "Tartışmalar yüklenemedi",
+      "retry": "Tekrar Dene",
+      "doneTitle": "Hepsini oyladın",
+      "doneDescription": "Seçimlerin, seninle en çok uyuşan kişileri bulmamıza yardım edecek."
+    },
     "location": {
       "title": "Konumun nerede?",
       "description": "Nerenin kazananı olduğunu görmek için konumunu paylaşabilirsin.",

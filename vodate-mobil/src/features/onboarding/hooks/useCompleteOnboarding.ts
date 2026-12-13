@@ -3,7 +3,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "@src/features/auth";
 import { profileKeys, uploadAvatar, useProfile } from "@src/features/profile";
 
-import { useAppDispatch, useAppSelector } from "@src/store/hooks";
+import {
+  useOnboardingDispatch,
+  useOnboardingSelector,
+} from "./useOnboardingStore";
 import { completeOnboarding } from "../api/onboarding.api";
 import {
   onboardingActions,
@@ -20,9 +23,9 @@ import { onboardingKeys } from "./queryKeys";
  */
 export const useCompleteOnboarding = () => {
   const queryClient = useQueryClient();
-  const dispatch = useAppDispatch();
+  const dispatch = useOnboardingDispatch();
   const { user } = useSession();
-  const draft = useAppSelector(selectOnboardingDraft);
+  const draft = useOnboardingSelector(selectOnboardingDraft);
   const currentAvatarUrl = useProfile().data?.avatar_url?.trim();
 
   return useMutation({

@@ -19,6 +19,7 @@ export default function OnboardingLayout() {
       <Stack.Screen name="gender" />
       <Stack.Screen name="birth-date" />
       <Stack.Screen name="profile" />
+      <Stack.Screen name="starter-votes" />
       <Stack.Screen name="location" />
     </Stack>
   );

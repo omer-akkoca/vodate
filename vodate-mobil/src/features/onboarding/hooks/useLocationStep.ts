@@ -1,12 +1,11 @@
 import { useCallback, useState } from "react";
 
-import {
-  type Place,
-  useDistricts,
-  useProvinces,
-} from "@src/features/profile";
+import { type Place, useDistricts, useProvinces } from "@src/features/profile";
 
-import { useAppDispatch, useAppSelector } from "@src/store/hooks";
+import {
+  useOnboardingDispatch,
+  useOnboardingSelector,
+} from "./useOnboardingStore";
 import { mapCompleteError } from "../lib/mapCompleteError";
 import {
   onboardingActions,
@@ -21,10 +20,10 @@ const EMPTY: readonly Place[] = [];
 export type LocationStepMode = "choice" | "manual";
 
 export const useLocationStep = () => {
-  const dispatch = useAppDispatch();
+  const dispatch = useOnboardingDispatch();
   const [mode, setMode] = useState<LocationStepMode>("choice");
-  const provinceId = useAppSelector(selectProvinceId);
-  const districtId = useAppSelector(selectDistrictId);
+  const provinceId = useOnboardingSelector(selectProvinceId);
+  const districtId = useOnboardingSelector(selectDistrictId);
 
   const provinces = useProvinces();
   const districts = useDistricts(provinceId);

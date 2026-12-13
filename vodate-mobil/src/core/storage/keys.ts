@@ -8,4 +8,5 @@ export const storageIds = {
 export const storageKeys = {
   supabaseSession: "supabase.session",
   matchFilters: "home.matchFilters",
+  onboardingDraft: "onboarding.draft",
 } as const;

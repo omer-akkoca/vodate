@@ -17,7 +17,10 @@ export const SignUpForm = () => {
 
   if (needsEmailConfirmation) {
     return (
-      <View accessibilityRole="alert" className="gap-2 rounded-2xl bg-surface p-5">
+      <View
+        accessibilityRole="alert"
+        className="gap-2 rounded-2xl bg-surface p-5"
+      >
         <Text variant="heading">{t("auth.signUp.confirmTitle")}</Text>
         <Text tone="secondary">{t("auth.signUp.confirmBody")}</Text>
       </View>

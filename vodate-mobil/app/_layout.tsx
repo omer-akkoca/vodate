@@ -57,6 +57,15 @@ function RootNavigator() {
         <Stack.Protected guard={isReady && !needsOnboarding}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="matches" options={detailScreenOptions} />
+          <Stack.Screen
+            name="match-filters"
+            options={{
+              presentation: "formSheet",
+              sheetAllowedDetents: [0.9],
+              sheetGrabberVisible: true,
+              contentStyle: { backgroundColor: colors.surface },
+            }}
+          />
           <Stack.Screen name="monthly-top" options={detailScreenOptions} />
           {/* No native header: the screen draws its own floating back button. */}
           <Stack.Screen name="city-top" />

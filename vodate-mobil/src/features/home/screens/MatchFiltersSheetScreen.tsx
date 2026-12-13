@@ -1,0 +1,116 @@
+import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { ActivityIndicator, ScrollView, View } from "react-native";
+
+import { useColorScheme } from "@src/core/theme";
+import { Button, Text } from "@src/shared/ui";
+
+import { AgeRangeSlider } from "../components/AgeRangeSlider";
+import { GenderChips } from "../components/GenderChips";
+import { ThresholdSlider } from "../components/ThresholdSlider";
+import { useCategories } from "../hooks/useCategories";
+import { useMatchFiltersDraft } from "../hooks/useMatchFiltersDraft";
+import { AGE_SLIDER_MAX, hasThreshold } from "../lib/matchFilters";
+
+/**
+ * `app/match-filters.tsx`. Edits stay local; "Apply" saves them and the
+ * matches list refetches. Closing the sheet otherwise discards them.
+ */
+export const MatchFiltersSheetScreen = () => {
+  const { t } = useTranslation();
+  const { colors } = useColorScheme();
+  const {
+    draft: filters,
+    setThreshold,
+    toggleGender,
+    setAgeRange,
+    reset,
+    apply,
+  } = useMatchFiltersDraft();
+  const canApply = hasThreshold(filters);
+  const { categories, isLoading, isError, retry } = useCategories();
+
+  const formatAge = (age: number) =>
+    age >= AGE_SLIDER_MAX ? t("home.matches.agePlus", { age }) : String(age);
+
+  return (
+    <ScrollView
+      className="flex-1 bg-surface"
+      contentContainerClassName="gap-8 px-6 pb-10 pt-8"
+    >
+      <View className="flex-row items-center justify-between">
+        <Text variant="heading">{t("home.matches.filtersTitle")}</Text>
+        <Button
+          label={t("home.matches.reset")}
+          variant="text"
+          fullWidth={false}
+          onPress={reset}
+        />
+      </View>
+
+      <View className="gap-4">
+        <Text variant="label" tone="secondary">
+          {t("home.matches.categories")}
+        </Text>
+        {!canApply ? (
+          <Text variant="caption" tone="danger">
+            {t("home.matches.errors.thresholdsEmpty")}
+          </Text>
+        ) : null}
+        {isLoading ? <ActivityIndicator color={colors.primary} /> : null}
+        {isError ? (
+          <View className="gap-2">
+            <Text variant="caption" tone="danger">
+              {t("common.errors.generic")}
+            </Text>
+            <Button
+              label={t("common.actions.retry")}
+              variant="outlined"
+              fullWidth={false}
+              onPress={retry}
+            />
+          </View>
+        ) : null}
+        {categories.map((category) => (
+          <ThresholdSlider
+            key={category.slug}
+            category={category}
+            value={filters.thresholds[category.slug] ?? 0}
+            onChange={(value) => setThreshold(category.slug, value)}
+          />
+        ))}
+      </View>
+
+      <View className="gap-3">
+        <Text variant="label" tone="secondary">
+          {t("home.matches.gender")}
+        </Text>
+        <GenderChips selected={filters.genders} onToggle={toggleGender} />
+      </View>
+
+      <View className="gap-3">
+        <Text variant="label" tone="secondary">
+          {t("home.matches.ageRange")}
+        </Text>
+        <AgeRangeSlider
+          min={filters.minAge}
+          max={filters.maxAge}
+          onChange={setAgeRange}
+          formatAge={formatAge}
+          minLabel={t("home.matches.ageMin")}
+          maxLabel={t("home.matches.ageMax")}
+        />
+      </View>
+
+      <Button
+        label={t("home.matches.apply")}
+        disabled={!canApply}
+        onPress={() => {
+          apply();
+          router.back();
+        }}
+        testID="match-filters-apply"
+      />
+    </ScrollView>
+  );
+};

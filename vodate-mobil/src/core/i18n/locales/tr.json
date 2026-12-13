@@ -100,6 +100,41 @@
       "cardLabel": "{{provinceOf}} en haklısı @{{username}}, {{points}} puan",
       "mapLabel": "Türkiye haritası, {{total}} ilin birincisi var",
       "error": "Harita yüklenemedi."
+    },
+    "matches": {
+      "filter": "Filtrele",
+      "filtersTitle": "Eşleşme filtreleri",
+      "categories": "Kategori eşikleri",
+      "noThreshold": "Filtre yok",
+      "thresholdValue": "{{value}}+",
+      "gender": "Cinsiyet",
+      "genders": {
+        "female": "Kadın",
+        "male": "Erkek",
+        "other": "Diğer"
+      },
+      "ageRange": "Yaş aralığı",
+      "ageMin": "En az",
+      "ageMax": "En çok",
+      "agePlus": "{{age}}+",
+      "reset": "Sıfırla",
+      "apply": "Uygula",
+      "pickFilter": "Filtre seç",
+      "overall": "genel uyum",
+      "common_one": "{{formatted}} ortak oy",
+      "common_other": "{{formatted}} ortak oy",
+      "username": "@{{username}}",
+      "avatarLabel": "@{{username}} profil fotoğrafı",
+      "rowLabel": "@{{username}}, {{overall}} genel uyum, {{common}}",
+      "empty": "Bu filtrelere uyan kimse yok.",
+      "errors": {
+        "thresholdsEmpty": "En az bir kategori için eşik seçmelisin",
+        "gendersEmpty": "En az bir cinsiyet seçmelisin",
+        "ageRangeInvalid": "Yaş aralığı geçersiz",
+        "thresholdInvalid": "Eşik değerleri geçersiz",
+        "onboardingRequired": "Önce profilini tamamlamalısın",
+        "notAuthenticated": "Oturum süresi doldu"
+      }
     }
   },
   "profile": {

@@ -100,6 +100,41 @@
       "cardLabel": "Most right in {{province}}, @{{username}}, {{points}} points",
       "mapLabel": "Map of Turkey, {{total}} provinces have a champion",
       "error": "Couldn't load the map."
+    },
+    "matches": {
+      "filter": "Filter",
+      "filtersTitle": "Match filters",
+      "categories": "Category thresholds",
+      "noThreshold": "No filter",
+      "thresholdValue": "{{value}}+",
+      "gender": "Gender",
+      "genders": {
+        "female": "Female",
+        "male": "Male",
+        "other": "Other"
+      },
+      "ageRange": "Age range",
+      "ageMin": "Minimum",
+      "ageMax": "Maximum",
+      "agePlus": "{{age}}+",
+      "reset": "Reset",
+      "apply": "Apply",
+      "pickFilter": "Choose filters",
+      "overall": "overall",
+      "common_one": "{{formatted}} shared vote",
+      "common_other": "{{formatted}} shared votes",
+      "username": "@{{username}}",
+      "avatarLabel": "@{{username}}'s profile photo",
+      "rowLabel": "@{{username}}, {{overall}} overall, {{common}}",
+      "empty": "No one matches these filters.",
+      "errors": {
+        "thresholdsEmpty": "Set a threshold for at least one category",
+        "gendersEmpty": "Select at least one gender",
+        "ageRangeInvalid": "Invalid age range",
+        "thresholdInvalid": "Invalid threshold values",
+        "onboardingRequired": "Complete your profile first",
+        "notAuthenticated": "Your session has expired"
+      }
     }
   },
   "profile": {

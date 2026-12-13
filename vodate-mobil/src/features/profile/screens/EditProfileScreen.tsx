@@ -60,7 +60,6 @@ export const EditProfileScreen = () => {
           displayName: data.display_name?.trim() ?? "",
           phone: privateData?.phone ?? "",
           provinceId: privateData?.province_id ?? null,
-          districtId: privateData?.district_id ?? null,
         }}
       />
     </>

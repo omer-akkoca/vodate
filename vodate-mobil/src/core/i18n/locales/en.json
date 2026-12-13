@@ -99,7 +99,27 @@
       "champion": "Most Right in {{province}}",
       "cardLabel": "Most right in {{province}}, @{{username}}, {{points}} points",
       "mapLabel": "Map of Turkey, {{total}} provinces have a champion",
-      "error": "Couldn't load the map."
+      "error": "Couldn't load the map.",
+      "permission": {
+        "title": "Location permission needed",
+        "description": "To see your city's most right we need to know your province. Allow location access.",
+        "blockedDescription": "Location access is turned off. Turn it on in Settings to see your city's most right.",
+        "allow": "Allow Location Access",
+        "openSettings": "Open Settings"
+      },
+      "locating": "Getting your location…",
+      "manualHint": "Please enter your location manually and choose your hometown.",
+      "provinceLabel": "Hometown",
+      "selectPlaceholder": "Select a province",
+      "provinceSheetTitle": "Choose your hometown",
+      "continue": "Continue",
+      "setupError": {
+        "title": "Couldn't find your province",
+        "notFound": "Couldn't find a province for your location. Try again.",
+        "unavailable": "Couldn't get your location. Try again.",
+        "saveFailed": "Couldn't save your province. Check your connection and try again.",
+        "retry": "Try Again"
+      }
     },
     "matches": {
       "filter": "Filter",
@@ -198,20 +218,17 @@
       "title": "What is your location?",
       "description": "Share your location to see which place is winning.",
       "allow": "Allow Location Access",
-      "manual": "Enter Location Manually",
       "skip": "Skip This Step",
-      "finish": "Finish",
-      "provinceLabel": "Province",
-      "districtLabel": "District",
-      "selectPlaceholder": "Select",
-      "picker": {
-        "provinceTitle": "Choose your province",
-        "districtTitle": "Choose your district"
-      },
+      "manualHint": "Please enter your location manually and choose your hometown.",
+      "provinceLabel": "Hometown",
+      "selectPlaceholder": "Select a province",
+      "provinceSheetTitle": "Choose your hometown",
+      "continue": "Continue",
+      "locating": "Getting your location…",
       "errors": {
-        "permissionDenied": "Location permission was not granted. You can pick your province and district from the list.",
-        "notFound": "Couldn't find a province/district for your location. You can pick it from the list.",
-        "unavailable": "Couldn't get your location. You can pick your province and district from the list.",
+        "permissionDenied": "Location permission was not granted. You can try again or skip this step.",
+        "notFound": "Couldn't find a province for your location. You can try again or skip this step.",
+        "unavailable": "Couldn't get your location. You can try again or skip this step.",
         "usernameTaken": "This username was just taken. Go back and choose another one.",
         "underage": "You must be over 18 to use Vodate.",
         "completeFailed": "Couldn't save your profile. Check your connection and try again."

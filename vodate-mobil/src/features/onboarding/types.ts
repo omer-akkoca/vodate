@@ -14,10 +14,9 @@ export interface ProfileInfoDraft {
   username: string;
 }
 
-/** Step 4: province and district. */
+/** Step 4: province matched from the device location. */
 export interface LocationDraft {
   provinceId: number;
-  districtId: number;
 }
 
 export interface BirthDatePickerProps {

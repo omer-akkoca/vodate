@@ -9,16 +9,12 @@ export interface OnboardingState {
   gender: Gender | null;
   birthDate: string | null;
   profileInfo: ProfileInfoDraft | null;
-  provinceId: number | null;
-  districtId: number | null;
 }
 
 const initialState: OnboardingState = {
   gender: null,
   birthDate: null,
   profileInfo: null,
-  provinceId: null,
-  districtId: null,
 };
 
 export const onboardingSlice = createSlice({
@@ -33,14 +29,6 @@ export const onboardingSlice = createSlice({
     },
     profileInfoSaved: (state, action: PayloadAction<ProfileInfoDraft>) => {
       state.profileInfo = action.payload;
-    },
-    /** A different province invalidates the chosen district. */
-    provinceSelected: (state, action: PayloadAction<number>) => {
-      if (state.provinceId !== action.payload) state.districtId = null;
-      state.provinceId = action.payload;
-    },
-    districtSelected: (state, action: PayloadAction<number>) => {
-      state.districtId = action.payload;
     },
     /** After `complete_onboarding` succeeds. */
     reset: () => initialState,
@@ -59,8 +47,6 @@ export const onboardingSlice = createSlice({
     selectGender: (state) => state.gender,
     selectBirthDate: (state) => state.birthDate,
     selectProfileInfo: (state) => state.profileInfo,
-    selectProvinceId: (state) => state.provinceId,
-    selectDistrictId: (state) => state.districtId,
   },
 });
 
@@ -75,8 +61,6 @@ export const {
   selectGender,
   selectBirthDate,
   selectProfileInfo,
-  selectProvinceId,
-  selectDistrictId,
 } = onboardingSlice.selectors;
 
 /**

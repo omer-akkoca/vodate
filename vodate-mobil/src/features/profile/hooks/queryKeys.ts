@@ -5,12 +5,12 @@ export const profileKeys = {
   avatarIcon: (avatarUrl: string, sizePx: number) =>
     [...profileKeys.all, "avatarIcon", avatarUrl, sizePx] as const,
   update: () => [...profileKeys.all, "update"] as const,
+  locate: () => [...profileKeys.all, "locate"] as const,
+  saveProvince: () => [...profileKeys.all, "saveProvince"] as const,
 };
 
-/** Province/district reference data; outside `profileKeys.all` so profile invalidation never refetches it. */
+/** Province reference data; outside `profileKeys.all` so profile invalidation never refetches it. */
 export const placeKeys = {
   all: ["places"] as const,
   provinces: () => [...placeKeys.all, "provinces"] as const,
-  districts: (provinceId: number) =>
-    [...placeKeys.all, "districts", provinceId] as const,
 };

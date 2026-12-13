@@ -8,7 +8,7 @@ export type Profile = Pick<
 /** Owner-only fields of `profile_private` shown on the edit screen. */
 export type PrivateProfile = Pick<
   Tables<"profile_private">,
-  "phone" | "province_id" | "district_id"
+  "phone" | "province_id"
 >;
 
 export interface ProfileDetails {
@@ -17,11 +17,15 @@ export interface ProfileDetails {
   username: string | null;
 }
 
-/** A row of `provinces` or `districts` as shown in a picker. */
+/** A row of `provinces` as shown in a picker. */
 export interface Place {
   id: number;
   name: string;
 }
 
+/** Province found from the device location (or picked when abroad). */
+export interface LocatedProvince {
+  provinceId: number;
+}
+
 export type Province = Pick<Tables<"provinces">, "id" | "name">;
-export type District = Pick<Tables<"districts">, "id" | "name" | "province_id">;

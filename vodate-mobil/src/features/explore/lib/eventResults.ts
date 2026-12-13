@@ -6,8 +6,7 @@ export const toEventResults = (
 ): EventResults => {
   const sides = [...rows]
     .sort(
-      (a, b) =>
-        a.position - b.position || a.side_id.localeCompare(b.side_id),
+      (a, b) => a.position - b.position || a.side_id.localeCompare(b.side_id),
     )
     .map((row) => ({
       sideId: row.side_id,

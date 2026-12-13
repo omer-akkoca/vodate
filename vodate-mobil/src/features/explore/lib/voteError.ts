@@ -2,10 +2,7 @@ import { z } from "zod";
 
 /** Reasons `cast_vote` raises that the user can act on or should see. */
 export type VoteErrorReason =
-  | "alreadyVoted"
-  | "closed"
-  | "onboardingRequired"
-  | "unknown";
+  "alreadyVoted" | "closed" | "onboardingRequired" | "unknown";
 
 const errorWithMessage = z.object({ message: z.string() });
 

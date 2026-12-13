@@ -15,16 +15,12 @@ import type {
 
 const TWEET_MEDIA_BUCKET = "tweet-media";
 
-// One request for the whole page: event → its sides and its tweet → the tweet's media.
-// `!inner` keeps only events that have a tweet. `votes()` is an empty embed
-// used only by the anti-join below (current user's votes `is null`), so only
-// events they haven't voted on are listed. The user filter is explicit: RLS
-// lets admins read everyone's votes. FK hints: `votes` links both `events`
-// and `sides`, which would otherwise make the `sides` embed ambiguous.
-const EVENT_SELECT = `
+// Event → its sides and its tweet → the tweet's media; everything a card needs.
+// `!inner` keeps only events that have a tweet. FK hint: `votes` links both
+// `events` and `sides`, which would otherwise make the `sides` embed ambiguous.
+const EVENT_CARD_SELECT = `
   id, title, summary, created_at, voting_open,
   sides!sides_event_id_fkey(id, name, position),
-  votes!votes_event_id_fkey(),
   tweets!inner(
     id, url, text, tweeted_at,
     author_name, author_username, author_avatar,
@@ -35,7 +31,14 @@ const EVENT_SELECT = `
       thumbnail_storage_path, original_thumbnail_url
     )
   )
-`;
+` as const;
+
+// `votes()` is an empty embed used only by the anti-join in
+// `getPublishedEvents` (current user's votes `is null`), so only events they
+// haven't voted on are listed. The user filter is explicit: RLS lets admins
+// read everyone's votes.
+const EVENT_SELECT =
+  `${EVENT_CARD_SELECT}, votes!votes_event_id_fkey()` as const;
 
 const resolveTweetMediaUrl = (path: string): string =>
   supabase.storage.from(TWEET_MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
@@ -72,4 +75,26 @@ export const getPublishedEvents = async (
     // Based on the raw rows, so a dropped event can't end paging early.
     nextCursor: getNextCursor(rows),
   };
+};
+
+/**
+ * Card-ready published events with the given ids, in no particular order.
+ * Events without a tweet are left out.
+ */
+export const getEventsByIds = async (
+  ids: readonly string[],
+): Promise<ExploreEvent[]> => {
+  if (ids.length === 0) return [];
+
+  const { data, error } = await supabase
+    .from("events")
+    .select(EVENT_CARD_SELECT)
+    .eq("status", "published")
+    .in("id", ids);
+  if (error) throw error;
+
+  const rows: ExploreEventRow[] = data;
+  return rows
+    .map((row) => toExploreEvent(row, resolveTweetMediaUrl))
+    .filter((event): event is ExploreEvent => event !== null);
 };

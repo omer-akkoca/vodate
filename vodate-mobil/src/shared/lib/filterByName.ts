@@ -10,5 +10,7 @@ export const filterByName = <T extends { name: string }>(
 ): readonly T[] => {
   const needle = normalizeSearchText(query);
   if (!needle) return items;
-  return items.filter((item) => normalizeSearchText(item.name).includes(needle));
+  return items.filter((item) =>
+    normalizeSearchText(item.name).includes(needle),
+  );
 };

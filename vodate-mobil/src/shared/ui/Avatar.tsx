@@ -38,8 +38,7 @@ interface EditableAvatarProps<
 }
 
 export type AvatarProps<TValues extends FieldValues> =
-  | ReadOnlyAvatarProps
-  | EditableAvatarProps<TValues>;
+  ReadOnlyAvatarProps | EditableAvatarProps<TValues>;
 
 export function Avatar<TValues extends FieldValues>(
   props: AvatarProps<TValues>,
@@ -76,6 +75,13 @@ function EditableAvatar<TValues extends FieldValues>({
           const picked = await pickSquareImage();
           if (picked) field.onChange(picked);
         };
+        // A picked photo is a file in the OS cache, which can be purged
+        // between launches (e.g. a draft restored from storage). Clear it so
+        // the user picks again instead of failing later on upload. Remote
+        // URLs are kept: their load errors may be temporary.
+        const handleLoadError = () => {
+          if (uri.startsWith("file:")) field.onChange("");
+        };
 
         return (
           <Pressable
@@ -85,7 +91,12 @@ function EditableAvatar<TValues extends FieldValues>({
             onPress={pick}
             className="self-center active:opacity-80"
           >
-            <AvatarCircle uri={uri || null} size={size} editable />
+            <AvatarCircle
+              uri={uri || null}
+              size={size}
+              editable
+              onLoadError={handleLoadError}
+            />
           </Pressable>
         );
       }}
@@ -97,9 +108,15 @@ interface AvatarCircleProps {
   uri: string | null;
   size: number;
   editable?: boolean;
+  onLoadError?: () => void;
 }
 
-function AvatarCircle({ uri, size, editable = false }: AvatarCircleProps) {
+function AvatarCircle({
+  uri,
+  size,
+  editable = false,
+  onLoadError,
+}: AvatarCircleProps) {
   const { colors } = useColorScheme();
 
   return (
@@ -117,6 +134,7 @@ function AvatarCircle({ uri, size, editable = false }: AvatarCircleProps) {
             style={{ width: "100%", height: "100%" }}
             contentFit="cover"
             transition={150}
+            onError={onLoadError}
           />
         ) : (
           <SymbolView

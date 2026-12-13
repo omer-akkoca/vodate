@@ -183,6 +183,17 @@
         "checkFailed": "Couldn't check the username. Check your connection and try again."
       }
     },
+    "starterVotes": {
+      "title": "Who's right?",
+      "progress": "{{current}}/{{total}}",
+      "progressLabel": "Debate {{current}} of {{total}}.",
+      "voteFor": "{{side}} is right",
+      "voteFailed": "Couldn't save your vote, try again.",
+      "loadFailed": "Couldn't load the debates",
+      "retry": "Try Again",
+      "doneTitle": "You've voted on all of them",
+      "doneDescription": "Your picks help us find the people you agree with most."
+    },
     "location": {
       "title": "What is your location?",
       "description": "Share your location to see which place is winning.",

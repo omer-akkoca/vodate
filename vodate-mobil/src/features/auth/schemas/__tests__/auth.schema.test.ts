@@ -20,15 +20,18 @@ describe("signUpSchema", () => {
   });
 
   it("rejects mismatched passwords on passwordConfirm", () => {
-    expect(issueAt({ ...valid, passwordConfirm: "other12" }, "passwordConfirm")).toBe(
-      "auth.validation.passwordMismatch",
-    );
+    expect(
+      issueAt({ ...valid, passwordConfirm: "other12" }, "passwordConfirm"),
+    ).toBe("auth.validation.passwordMismatch");
   });
 
   it("rejects short passwords and invalid emails", () => {
-    expect(issueAt({ ...valid, password: "abc", passwordConfirm: "abc" }, "password")).toBe(
-      "auth.validation.passwordMin",
-    );
+    expect(
+      issueAt(
+        { ...valid, password: "abc", passwordConfirm: "abc" },
+        "password",
+      ),
+    ).toBe("auth.validation.passwordMin");
     expect(issueAt({ ...valid, email: "nope" }, "email")).toBe(
       "auth.validation.emailInvalid",
     );

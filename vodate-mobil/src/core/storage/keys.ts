@@ -7,4 +7,5 @@ export const storageIds = {
 /** Keys written to MMKV. */
 export const storageKeys = {
   supabaseSession: "supabase.session",
+  matchFilters: "home.matchFilters",
 } as const;

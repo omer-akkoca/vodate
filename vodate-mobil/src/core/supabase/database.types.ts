@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      categories: {
+        Row: {
+          created_at: string
+          description: string | null
+          emoji: string | null
+          id: number
+          is_active: boolean
+          name: string
+          position: number
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          emoji?: string | null
+          id?: never
+          is_active?: boolean
+          name: string
+          position?: number
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          emoji?: string | null
+          id?: never
+          is_active?: boolean
+          name?: string
+          position?: number
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       districts: {
         Row: {
           id: number
@@ -43,6 +80,7 @@ export type Database = {
       }
       events: {
         Row: {
+          category_id: number | null
           created_at: string
           id: string
           published_at: string | null
@@ -55,6 +93,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          category_id?: number | null
           created_at?: string
           id?: string
           published_at?: string | null
@@ -66,6 +105,7 @@ export type Database = {
           voting_open?: boolean
         }
         Update: {
+          category_id?: number | null
           created_at?: string
           id?: string
           published_at?: string | null
@@ -76,7 +116,15 @@ export type Database = {
           voting_closed_at?: string | null
           voting_open?: boolean
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "events_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profile_private: {
         Row: {
@@ -215,6 +263,33 @@ export type Database = {
             foreignKeyName: "sides_event_id_fkey"
             columns: ["event_id"]
             isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      starter_events: {
+        Row: {
+          created_at: string
+          event_id: string
+          position: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_id: string
+          position?: number
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "starter_events_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
             referencedRelation: "events"
             referencedColumns: ["id"]
           },
@@ -418,6 +493,24 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      find_matches: {
+        Args: {
+          p_genders: Database["public"]["Enums"]["gender"][]
+          p_max_age?: number
+          p_min_age?: number
+          p_page?: number
+          p_thresholds: Json
+        }
+        Returns: {
+          avatar_url: string
+          category_stats: Json
+          overall_pct: number
+          total_common: number
+          user_id: string
+          username: string
+        }[]
+      }
+      get_city_champions: { Args: Record<PropertyKey, never>; Returns: Json }
       get_event_results: {
         Args: { p_event_id: string }
         Returns: {
@@ -436,6 +529,7 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       save_event_draft: {
         Args: {
+          p_category_id?: number
           p_event_id: string
           p_sides: Json
           p_summary: string

@@ -1,7 +1,7 @@
 import { supabase } from "@src/core/supabase/client";
 import type { TablesUpdate } from "@src/core/supabase/database.types";
 
-import type { District, PrivateProfile, Profile, Province } from "../types";
+import type { PrivateProfile, Profile, Province } from "../types";
 
 export const getProfile = async (userId: string): Promise<Profile | null> => {
   const { data, error } = await supabase
@@ -19,7 +19,7 @@ export const getPrivateProfile = async (
 ): Promise<PrivateProfile | null> => {
   const { data, error } = await supabase
     .from("profile_private")
-    .select("phone, province_id, district_id")
+    .select("phone, province_id")
     .eq("id", userId)
     .maybeSingle();
   if (error) throw error;
@@ -44,7 +44,7 @@ export const updateProfile = async (
 
 export type PrivateProfileUpdate = Pick<
   TablesUpdate<"profile_private">,
-  "phone" | "province_id" | "district_id"
+  "phone" | "province_id"
 >;
 
 export const updatePrivateProfile = async (
@@ -61,16 +61,6 @@ export const updatePrivateProfile = async (
 /** All provinces (81 rows). */
 export const getProvinces = async (): Promise<Province[]> => {
   const { data, error } = await supabase.from("provinces").select("id, name");
-  if (error) throw error;
-  return data;
-};
-
-/** Districts of one province. */
-export const getDistricts = async (provinceId: number): Promise<District[]> => {
-  const { data, error } = await supabase
-    .from("districts")
-    .select("id, name, province_id")
-    .eq("province_id", provinceId);
   if (error) throw error;
   return data;
 };

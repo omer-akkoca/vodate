@@ -53,7 +53,6 @@ export const useCompleteOnboarding = () => {
         p_display_name: profileInfo.displayName,
         p_username: profileInfo.username,
         p_province_id: location?.provinceId,
-        p_district_id: location?.districtId,
       });
     },
     onSuccess: async () => {

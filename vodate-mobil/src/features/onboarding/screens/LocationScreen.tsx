@@ -1,6 +1,6 @@
 import { SymbolView } from "expo-symbols";
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { Button, SelectSheetField, Text } from "@src/shared/ui";
@@ -19,10 +19,10 @@ export const LocationScreen = () => {
       footer={
         isManual ? (
           <Button
-            label={t("onboarding.location.finish")}
-            onPress={step.finish}
-            disabled={!step.canFinish}
-            loading={step.isSaving}
+            label={t("onboarding.location.continue")}
+            onPress={step.continueWithProvince}
+            disabled={!step.canContinue}
+            loading={step.isLocating}
           />
         ) : undefined
       }
@@ -42,33 +42,26 @@ export const LocationScreen = () => {
           {t("onboarding.location.description")}
         </Text>
 
-        {isManual ? (
+        {step.mode === "checking" || step.mode === "auto" ? (
+          <View className="mt-4 items-center gap-2">
+            <ActivityIndicator color={colors.primary} />
+            <Text tone="secondary" align="center">
+              {t("onboarding.location.locating")}
+            </Text>
+          </View>
+        ) : isManual ? (
           <View className="mt-4 w-full gap-4">
-            {step.locateErrorCode ? (
-              <Text accessibilityRole="alert" variant="caption" tone="danger">
-                {t(`onboarding.location.errors.${step.locateErrorCode}`)}
-              </Text>
-            ) : null}
+            <Text align="center">{t("onboarding.location.manualHint")}</Text>
             <SelectSheetField
               label={t("onboarding.location.provinceLabel")}
               placeholder={t("onboarding.location.selectPlaceholder")}
-              sheetTitle={t("onboarding.location.picker.provinceTitle")}
+              sheetTitle={t("onboarding.location.provinceSheetTitle")}
               items={step.provinces}
               isLoading={step.isProvincesLoading}
               searchable
               value={step.provinceId}
               onChange={step.selectProvince}
               disabled={step.isBusy}
-            />
-            <SelectSheetField
-              label={t("onboarding.location.districtLabel")}
-              placeholder={t("onboarding.location.selectPlaceholder")}
-              sheetTitle={t("onboarding.location.picker.districtTitle")}
-              items={step.districts}
-              isLoading={step.isDistrictsLoading}
-              value={step.districtId}
-              onChange={step.selectDistrict}
-              disabled={step.isBusy || !step.hasProvince}
             />
           </View>
         ) : (
@@ -78,12 +71,6 @@ export const LocationScreen = () => {
               onPress={step.locateMe}
               disabled={step.isBusy}
               loading={step.isLocating}
-            />
-            <Button
-              variant="outlined"
-              label={t("onboarding.location.manual")}
-              onPress={step.enterManually}
-              disabled={step.isBusy}
             />
             <Button
               variant="text"
@@ -97,8 +84,23 @@ export const LocationScreen = () => {
           </View>
         )}
 
+        {step.locateErrorCode ? (
+          <Text
+            accessibilityRole="alert"
+            variant="caption"
+            tone="danger"
+            align="center"
+          >
+            {t(`onboarding.location.errors.${step.locateErrorCode}`)}
+          </Text>
+        ) : null}
         {step.completeErrorKey ? (
-          <Text accessibilityRole="alert" variant="caption" tone="danger">
+          <Text
+            accessibilityRole="alert"
+            variant="caption"
+            tone="danger"
+            align="center"
+          >
             {t(step.completeErrorKey)}
           </Text>
         ) : null}

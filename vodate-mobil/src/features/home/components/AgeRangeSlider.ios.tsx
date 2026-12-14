@@ -1,11 +1,10 @@
 import { View } from "react-native";
 
-import { Text } from "@src/shared/ui";
+import { NativeSlider, Text } from "@src/shared/ui";
 
 import { useAgeRangeDraft } from "../hooks/useAgeRangeDraft";
 import { AGE_SLIDER_MAX, AGE_SLIDER_MIN } from "../lib/matchFilters";
 import type { AgeRangeSliderProps } from "../types";
-import { NativeSlider } from "./NativeSlider";
 
 /** SwiftUI has no range slider: one slider per end, each stopping at the other. */
 export const AgeRangeSlider = ({

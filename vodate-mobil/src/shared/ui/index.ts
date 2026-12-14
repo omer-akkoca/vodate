@@ -13,4 +13,5 @@ export {
 } from "./SelectSheetField";
 export { Avatar, type AvatarProps } from "./Avatar";
 export { BackButton, type BackButtonProps } from "./BackButton";
+export { NativeSlider, type NativeSliderProps } from "./NativeSlider";
 export type { SelectOption } from "@src/shared/lib/selectSheetStore";

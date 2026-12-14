@@ -11,8 +11,6 @@ export interface EditProfileValues {
 
 export interface CurrentProfile {
   avatarUrl: string | null;
-  provinceId: number | null;
-  districtId: number | null;
 }
 
 export interface ProfileChanges {
@@ -24,9 +22,7 @@ export interface ProfileChanges {
 
 /**
  * Splits the edit form into the `profiles` and `profile_private` updates.
- * The avatar is only touched when a different photo was picked. The district
- * is kept while the province stays the same and cleared when it changes,
- * since a district must belong to the saved province.
+ * The avatar is only touched when a different photo was picked.
  */
 export const buildProfileChanges = (
   values: EditProfileValues,
@@ -45,10 +41,6 @@ export const buildProfileChanges = (
     private: {
       phone: values.phone,
       province_id: values.provinceId,
-      district_id:
-        values.provinceId !== null && values.provinceId === current.provinceId
-          ? current.districtId
-          : null,
     },
   };
 };

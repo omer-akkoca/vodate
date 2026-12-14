@@ -1,92 +1,113 @@
-import { useCallback, useState } from "react";
-
-import { type Place, useDistricts, useProvinces } from "@src/features/profile";
+import * as Location from "expo-location";
+import { useEffect, useEffectEvent, useState } from "react";
 
 import {
-  useOnboardingDispatch,
-  useOnboardingSelector,
-} from "./useOnboardingStore";
+  LocateError,
+  type LocateErrorCode,
+  type Province,
+  useLocateMe,
+  useProvinces,
+} from "@src/features/profile";
+
 import { mapCompleteError } from "../lib/mapCompleteError";
-import {
-  onboardingActions,
-  selectDistrictId,
-  selectProvinceId,
-} from "../store/onboarding.slice";
+import type { LocationDraft } from "../types";
 import { useCompleteOnboarding } from "./useCompleteOnboarding";
-import { LocateError, useLocateMe } from "./useLocateMe";
 
-const EMPTY: readonly Place[] = [];
+const EMPTY: readonly Province[] = [];
 
-export type LocationStepMode = "choice" | "manual";
+/**
+ * `checking`: reading the current permission. `auto`: the location is being
+ * fetched (permission already granted, or the user tapped "allow"); only a
+ * loading state is shown. `choice`: allow location or skip. `manual`: the device is
+ * outside Turkey, so the user picks their hometown province from the list.
+ */
+export type LocationStepMode = "checking" | "auto" | "choice" | "manual";
 
+/**
+ * Location step: find the province from the device location and finish
+ * onboarding with it, pick it by hand when abroad, or skip without a location.
+ * If permission is already granted the lookup starts on its own.
+ */
 export const useLocationStep = () => {
-  const dispatch = useOnboardingDispatch();
-  const [mode, setMode] = useState<LocationStepMode>("choice");
-  const provinceId = useOnboardingSelector(selectProvinceId);
-  const districtId = useOnboardingSelector(selectDistrictId);
+  const [mode, setMode] = useState<LocationStepMode>("checking");
+  const [provinceId, setProvinceId] = useState<number | null>(null);
 
   const provinces = useProvinces();
-  const districts = useDistricts(provinceId);
   const locate = useLocateMe();
   const complete = useCompleteOnboarding();
 
+  /** Back to the buttons when the automatic attempt fails. */
+  const fallBackToChoice = () =>
+    setMode((current) => (current === "auto" ? "choice" : current));
+
+  const finish = (location: LocationDraft | null) =>
+    complete.mutate(location, { onError: fallBackToChoice });
+
   const locateMe = () => {
+    setMode("auto");
+    complete.reset();
     locate.mutate(undefined, {
-      onSuccess: (place) => {
-        dispatch(onboardingActions.provinceSelected(place.provinceId));
-        dispatch(onboardingActions.districtSelected(place.districtId));
-        setMode("manual");
-      },
+      onSuccess: finish,
       onError: (error) => {
-        if (error instanceof LocateError && error.provinceId !== null) {
-          dispatch(onboardingActions.provinceSelected(error.provinceId));
+        if (error instanceof LocateError && error.code === "outsideTurkey") {
+          setMode("manual");
+        } else {
+          fallBackToChoice();
         }
-        setMode("manual");
       },
     });
   };
 
-  const selectProvince = useCallback(
-    (id: number) => dispatch(onboardingActions.provinceSelected(id)),
-    [dispatch],
-  );
-  const selectDistrict = useCallback(
-    (id: number) => dispatch(onboardingActions.districtSelected(id)),
-    [dispatch],
-  );
+  const onPermissionChecked = useEffectEvent((granted: boolean) => {
+    if (granted) locateMe();
+    else setMode("choice");
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    Location.getForegroundPermissionsAsync()
+      .then(({ granted }) => granted)
+      .catch(() => false)
+      .then((granted) => {
+        if (!cancelled) onPermissionChecked(granted);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const isBusy = locate.isPending || complete.isPending;
+  const locateErrorCode: Exclude<LocateErrorCode, "outsideTurkey"> | null =
+    locate.error instanceof LocateError
+      ? locate.error.code === "outsideTurkey"
+        ? null
+        : locate.error.code
+      : locate.isError
+        ? "unavailable"
+        : null;
 
   return {
     mode,
-    provinceId,
-    districtId,
-    provinces: provinces.data ?? EMPTY,
-    districts: districts.data ?? EMPTY,
-    isProvincesLoading: provinces.isPending,
-    isDistrictsLoading: provinceId !== null && districts.isPending,
-    selectProvince,
-    selectDistrict,
-    hasProvince: provinceId !== null,
     locateMe,
-    enterManually: () => setMode("manual"),
-    isLocating: locate.isPending,
-    locateErrorCode:
-      locate.error instanceof LocateError
-        ? locate.error.code
-        : locate.isError
-          ? ("unavailable" as const)
-          : null,
-    canFinish: provinceId !== null && districtId !== null && !isBusy,
-    finish: () => {
-      if (provinceId !== null && districtId !== null) {
-        complete.mutate({ provinceId, districtId });
-      }
+    skip: () => {
+      locate.reset();
+      finish(null);
     },
-    skip: () => complete.mutate(null),
-    isSaving: complete.isPending && complete.variables !== null,
+    isLocating:
+      locate.isPending || (complete.isPending && complete.variables !== null),
     isSkipping: complete.isPending && complete.variables === null,
     isBusy,
+    /** `outsideTurkey` is not an error message: it opens the manual picker. */
+    locateErrorCode,
     completeErrorKey: complete.error ? mapCompleteError(complete.error) : null,
+
+    provinces: provinces.data ?? EMPTY,
+    isProvincesLoading: provinces.isPending,
+    provinceId,
+    selectProvince: setProvinceId,
+    canContinue: provinceId !== null && !isBusy,
+    continueWithProvince: () => {
+      if (provinceId !== null) finish({ provinceId });
+    },
   };
 };

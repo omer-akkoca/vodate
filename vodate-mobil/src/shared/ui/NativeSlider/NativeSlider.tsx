@@ -1,9 +1,8 @@
-import { Host, Slider } from "@expo/ui/swift-ui";
-import { tint } from "@expo/ui/swift-ui/modifiers";
+import { Host, Slider } from "@expo/ui/jetpack-compose";
 
 import { useColorScheme } from "@src/core/theme";
 
-import type { NativeSliderProps } from "../types";
+import type { NativeSliderProps } from "./types";
 
 export const NativeSlider = ({
   value,
@@ -26,14 +25,19 @@ export const NativeSlider = ({
         value={value}
         min={min}
         max={max}
-        step={1}
+        // Whole numbers: one stop per value between the ends.
+        steps={max - min - 1}
         lowerLimit={lowerLimit}
         upperLimit={upperLimit}
-        onValueChange={(next) => onValueChange(Math.round(next))}
-        onEditingChanged={(isEditing) => {
-          if (!isEditing) onCommit();
+        colors={{
+          thumbColor: colors.primary,
+          activeTrackColor: colors.primary,
+          inactiveTrackColor: colors.border,
+          activeTickColor: "transparent",
+          inactiveTickColor: "transparent",
         }}
-        modifiers={[tint(colors.primary)]}
+        onValueChange={(next) => onValueChange(Math.round(next))}
+        onValueChangeFinished={onCommit}
       />
     </Host>
   );

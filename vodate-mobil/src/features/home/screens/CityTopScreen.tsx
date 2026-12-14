@@ -1,5 +1,5 @@
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { router } from "expo-router";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,13 +8,47 @@ import { useColorScheme } from "@src/core/theme";
 import { usePrivateProfile } from "@src/features/profile";
 import { BackButton, Text } from "@src/shared/ui";
 
+import { CityProvinceSetup } from "../components/CityProvinceSetup";
 import { TurkeyMap } from "../components/TurkeyMap";
 import { useCityChampions } from "../hooks/useCityChampions";
 
-const BACK_TOP = 0;
-const BACK_LEFT = 16;
+const CityTopBackButton = () => {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+
+  return (
+    <BackButton
+      accessibilityLabel={t("common.actions.back")}
+      className="absolute"
+      style={{ top: insets.top, left: 16 }}
+    />
+  );
+};
 
 export const CityTopScreen = () => {
+  const { t } = useTranslation();
+  const { colors } = useColorScheme();
+  const privateProfile = usePrivateProfile();
+
+  if (privateProfile.data?.province_id != null) return <CityTopMap />;
+
+  return (
+    <View className="flex-1 items-center justify-center bg-background">
+      {privateProfile.isPending ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : privateProfile.isError ? (
+        <Text tone="secondary" align="center" className="px-6">
+          {t("home.cityTop.error")}
+        </Text>
+      ) : (
+        <CityProvinceSetup />
+      )}
+      <CityTopBackButton />
+    </View>
+  );
+};
+
+const CityTopMap = () => {
   const { t } = useTranslation();
   const { colors } = useColorScheme();
   const insets = useSafeAreaInsets();
@@ -22,14 +56,6 @@ export const CityTopScreen = () => {
 
   const privateProfile = usePrivateProfile();
   const [selectedId, setSelectedId] = useState<number | null>(null);
-
-  // The champion sheet is open while a province is selected; once it closes
-  // and the map is focused again, drop the highlight.
-  useFocusEffect(
-    useCallback(() => {
-      setSelectedId(null);
-    }, []),
-  );
 
   const onSelect = (provinceId: number | null) => {
     if (provinceId === null) return;
@@ -40,13 +66,7 @@ export const CityTopScreen = () => {
     });
   };
 
-  const backButton = (
-    <BackButton
-      accessibilityLabel={t("common.actions.back")}
-      className="absolute"
-      style={{ top: insets.top + BACK_TOP, left: BACK_LEFT }}
-    />
-  );
+  const backButton = <CityTopBackButton />;
 
   if (isLoading || privateProfile.isLoading) {
     return (

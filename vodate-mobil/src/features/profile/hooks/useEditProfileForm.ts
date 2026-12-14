@@ -15,6 +15,7 @@ import { useUpdateProfile } from "./useUpdateProfile";
 export interface EditProfileInitialValues extends CurrentProfile {
   displayName: string;
   phone: string;
+  provinceId: number | null;
 }
 
 export const useEditProfileForm = (initial: EditProfileInitialValues) => {

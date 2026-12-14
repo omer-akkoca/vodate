@@ -99,7 +99,27 @@
       "champion": "{{provinceOf}} En Haklısı",
       "cardLabel": "{{provinceOf}} en haklısı @{{username}}, {{points}} puan",
       "mapLabel": "Türkiye haritası, {{total}} ilin birincisi var",
-      "error": "Harita yüklenemedi."
+      "error": "Harita yüklenemedi.",
+      "permission": {
+        "title": "Konum izni gerekli",
+        "description": "Şehrinin en haklılarını görmek için hangi ilde olduğunu bilmemiz gerekiyor. Konum erişimine izin ver.",
+        "blockedDescription": "Konum izni kapalı. Şehrinin en haklılarını görmek için ayarlardan konum erişimini aç.",
+        "allow": "Konum Erişimine İzin Ver",
+        "openSettings": "Ayarları Aç"
+      },
+      "locating": "Konumun alınıyor…",
+      "manualHint": "Lütfen konumunuzu elle giriniz ve memleketinizi seçiniz.",
+      "provinceLabel": "Memleket",
+      "selectPlaceholder": "İl seç",
+      "provinceSheetTitle": "Memleketini seç",
+      "continue": "İlerle",
+      "setupError": {
+        "title": "İlin bulunamadı",
+        "notFound": "Konumundan il bulunamadı. Tekrar dene.",
+        "unavailable": "Konumun alınamadı. Tekrar dene.",
+        "saveFailed": "İlin kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+        "retry": "Tekrar Dene"
+      }
     },
     "matches": {
       "filter": "Filtrele",
@@ -198,20 +218,17 @@
       "title": "Konumun nerede?",
       "description": "Nerenin kazananı olduğunu görmek için konumunu paylaşabilirsin.",
       "allow": "Konum Erişimine İzin Ver",
-      "manual": "Konumu Elle Gir",
       "skip": "Bu Adımı Atla",
-      "finish": "Bitir",
-      "provinceLabel": "İl",
-      "districtLabel": "İlçe",
-      "selectPlaceholder": "Seç",
-      "picker": {
-        "provinceTitle": "İlini seç",
-        "districtTitle": "İlçeni seç"
-      },
+      "manualHint": "Lütfen konumunuzu elle giriniz ve memleketinizi seçiniz.",
+      "provinceLabel": "Memleket",
+      "selectPlaceholder": "İl seç",
+      "provinceSheetTitle": "Memleketini seç",
+      "continue": "İlerle",
+      "locating": "Konumun alınıyor…",
       "errors": {
-        "permissionDenied": "Konum izni verilmedi. İlini ve ilçeni listeden seçebilirsin.",
-        "notFound": "Konumundan il/ilçe bulunamadı. Listeden seçebilirsin.",
-        "unavailable": "Konumun alınamadı. İlini ve ilçeni listeden seçebilirsin.",
+        "permissionDenied": "Konum izni verilmedi. Tekrar deneyebilir ya da bu adımı atlayabilirsin.",
+        "notFound": "Konumundan il bulunamadı. Tekrar deneyebilir ya da bu adımı atlayabilirsin.",
+        "unavailable": "Konumun alınamadı. Tekrar deneyebilir ya da bu adımı atlayabilirsin.",
         "usernameTaken": "Bu kullanıcı adı az önce alındı. Geri dönüp başka bir ad seç.",
         "underage": "Vodate'i kullanmak için 18 yaşından büyük olmalısın.",
         "completeFailed": "Profilin kaydedilemedi. Bağlantını kontrol edip tekrar dene."

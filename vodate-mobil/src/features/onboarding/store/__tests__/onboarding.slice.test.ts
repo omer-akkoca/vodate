@@ -25,16 +25,12 @@ const filled: OnboardingState = {
     displayName: "Ayşe Yılmaz",
     username: "ayse",
   },
-  provinceId: 34,
-  districtId: null,
 };
 
 const empty: OnboardingState = {
   gender: null,
   birthDate: null,
   profileInfo: null,
-  provinceId: null,
-  districtId: null,
 };
 
 describe("parseOnboardingState", () => {

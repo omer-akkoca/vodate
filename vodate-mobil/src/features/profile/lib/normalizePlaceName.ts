@@ -1,6 +1,6 @@
 import { normalizeSearchText } from "@src/shared/lib/normalizeSearchText";
 
-const SUFFIXES = /\b(province|district|ili|ilcesi|il|ilce)\b/g;
+const SUFFIXES = /\b(province|ili|il)\b/g;
 
 /**
  * Lowercase ASCII form of a Turkish place name for comparison: "İstanbul",

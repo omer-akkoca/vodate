@@ -51,33 +51,6 @@ export type Database = {
         }
         Relationships: []
       }
-      districts: {
-        Row: {
-          id: number
-          name: string
-          province_id: number
-        }
-        ComputedFields: never
-        Insert: {
-          id?: number
-          name: string
-          province_id: number
-        }
-        Update: {
-          id?: number
-          name?: string
-          province_id?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "districts_province_id_fkey"
-            columns: ["province_id"]
-            isOneToOne: false
-            referencedRelation: "provinces"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       events: {
         Row: {
           category_id: number | null
@@ -130,7 +103,6 @@ export type Database = {
         Row: {
           birth_date: string | null
           created_at: string
-          district_id: number | null
           id: string
           phone: string | null
           province_id: number | null
@@ -140,7 +112,6 @@ export type Database = {
         Insert: {
           birth_date?: string | null
           created_at?: string
-          district_id?: number | null
           id: string
           phone?: string | null
           province_id?: number | null
@@ -149,20 +120,12 @@ export type Database = {
         Update: {
           birth_date?: string | null
           created_at?: string
-          district_id?: number | null
           id?: string
           phone?: string | null
           province_id?: number | null
           updated_at?: string
         }
         Relationships: [
-          {
-            foreignKeyName: "profile_private_district_in_province"
-            columns: ["district_id", "province_id"]
-            isOneToOne: false
-            referencedRelation: "districts"
-            referencedColumns: ["id", "province_id"]
-          },
           {
             foreignKeyName: "profile_private_id_fkey"
             columns: ["id"]
@@ -471,7 +434,6 @@ export type Database = {
           p_avatar_url?: string
           p_birth_date: string
           p_display_name: string
-          p_district_id?: number
           p_gender: Database["public"]["Enums"]["gender"]
           p_province_id?: number
           p_username: string

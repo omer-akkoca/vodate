@@ -19,6 +19,4 @@ export const onboardingDraftSchema = z.object({
       username: z.string(),
     })
     .nullable(),
-  provinceId: z.number().int().nullable(),
-  districtId: z.number().int().nullable(),
 }) satisfies z.ZodType<OnboardingState>;

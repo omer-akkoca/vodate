@@ -1,19 +1,33 @@
 import type { SymbolViewProps } from "expo-symbols";
 import { SymbolView } from "expo-symbols";
-import { ActivityIndicator, Pressable } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
-import { Text } from "@src/shared/ui";
+import { Text, Toggle } from "@src/shared/ui";
 
-export interface ProfileMenuItemProps {
+interface BaseProps {
   icon: SymbolViewProps["name"];
   label: string;
-  onPress: () => void;
-  loading?: boolean;
   showDivider?: boolean;
   testID?: string;
 }
+
+/** Opens something: chevron (or a spinner while loading) on the right. */
+interface LinkProps extends BaseProps {
+  onPress: () => void;
+  loading?: boolean;
+  toggle?: never;
+}
+
+/** On/off setting: a toggle on the right; tapping the row flips it too. */
+interface ToggleRowProps extends BaseProps {
+  toggle: { value: boolean; onValueChange: (value: boolean) => void };
+  onPress?: never;
+  loading?: never;
+}
+
+export type ProfileMenuItemProps = LinkProps | ToggleRowProps;
 
 const ICON_SIZE = 22;
 const CHEVRON_SIZE = 16;
@@ -23,35 +37,58 @@ export const ProfileMenuItem = ({
   label,
   onPress,
   loading = false,
+  toggle,
   showDivider = false,
   testID,
 }: ProfileMenuItemProps) => {
   const { colors } = useColorScheme();
 
+  const trailing = toggle ? (
+    <Toggle
+      value={toggle.value}
+      onValueChange={toggle.onValueChange}
+      accessibilityLabel={label}
+    />
+  ) : loading ? (
+    <ActivityIndicator size="small" color={colors.primary} />
+  ) : (
+    <SymbolView
+      name={{ ios: "chevron.right", android: "chevron_right" }}
+      size={CHEVRON_SIZE}
+      tintColor={colors["foreground-tertiary"]}
+    />
+  );
+
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={toggle ? "switch" : "button"}
       accessibilityLabel={label}
-      accessibilityState={{ busy: loading, disabled: loading }}
+      accessibilityState={
+        toggle
+          ? { checked: toggle.value }
+          : { busy: loading, disabled: loading }
+      }
       disabled={loading}
-      onPress={onPress}
+      onPress={toggle ? () => toggle.onValueChange(!toggle.value) : onPress}
       testID={testID}
-      className={cn(
-        "flex-row items-center gap-4 py-4 active:opacity-60",
-        showDivider && "border-b border-border",
-      )}
+      className="flex-row items-center gap-4 active:opacity-60"
     >
       <SymbolView name={icon} size={ICON_SIZE} tintColor={colors.primary} />
-      <Text className="flex-1">{label}</Text>
-      {loading ? (
-        <ActivityIndicator size="small" color={colors.primary} />
-      ) : (
-        <SymbolView
-          name={{ ios: "chevron.right", android: "chevron_right" }}
-          size={CHEVRON_SIZE}
-          tintColor={colors.primary}
-        />
-      )}
+      {/* Divider spans from the label's left edge to under the trailing control (iOS inset separator). */}
+      <View
+        className={cn(
+          "min-h-14 flex-1 flex-row items-center gap-4 py-2",
+          showDivider && "border-separator",
+        )}
+        style={showDivider ? styles.divider : undefined}
+      >
+        <Text className="flex-1">{label}</Text>
+        {trailing}
+      </View>
     </Pressable>
   );
 };
+
+const styles = StyleSheet.create({
+  divider: { borderBottomWidth: StyleSheet.hairlineWidth },
+});

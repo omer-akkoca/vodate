@@ -6,13 +6,17 @@ import { useEffect, useState } from "react";
 import { AppProviders } from "@src/core/providers/AppProviders";
 import { useColorScheme } from "@src/core/theme";
 import { AuthProvider, useSession } from "@src/features/auth";
-import { useOnboardingStatus } from "@src/features/profile";
+import {
+  useApplyThemePreference,
+  useOnboardingStatus,
+} from "@src/features/profile";
 import { StoreProvider } from "@src/store";
 
 // Hidden by RootNavigator once the session and onboarding state are known.
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
+  useApplyThemePreference();
   const { isLoading: isSessionLoading, isAuthenticated } = useSession();
   const { isLoading: isOnboardingLoading, needsOnboarding } =
     useOnboardingStatus();

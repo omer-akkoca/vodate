@@ -29,3 +29,10 @@ export interface LocatedProvince {
 }
 
 export type Province = Pick<Tables<"provinces">, "id" | "name">;
+
+/** Light/dark choice; "system" follows the device setting. */
+export type ThemePreference = "system" | "light" | "dark";
+
+export interface ThemeState {
+  preference: ThemePreference;
+}

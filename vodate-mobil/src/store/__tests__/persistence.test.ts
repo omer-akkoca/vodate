@@ -10,6 +10,7 @@ jest.mock("@src/features/home", () => ({ parseMatchFilters: jest.fn() }));
 jest.mock("@src/features/onboarding", () => ({
   parseOnboardingState: jest.fn(),
 }));
+jest.mock("@src/features/profile", () => ({ parseThemeState: jest.fn() }));
 
 type Filters = RootState["matchFilters"];
 

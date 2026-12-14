@@ -161,6 +161,7 @@
     "avatarLabel": "Profile photo",
     "menu": {
       "editProfile": "Edit profile",
+      "darkMode": "Dark mode",
       "privacyPolicy": "Privacy Policy",
       "helpCenter": "Help Center"
     },

@@ -10,7 +10,7 @@ const button = tv({
   base: "h-12 flex-row items-center justify-center rounded-full px-6 active:opacity-80",
   variants: {
     variant: {
-      fill: "bg-primary shadow-sm",
+      fill: "bg-primary",
       outlined: "border-[1.5px] border-primary",
       text: "",
     },

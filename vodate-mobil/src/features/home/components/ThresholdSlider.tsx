@@ -2,12 +2,11 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { formatPercent } from "@src/shared/lib/format";
-import { Text } from "@src/shared/ui";
+import { NativeSlider, Text } from "@src/shared/ui";
 
 import { useSliderDraft } from "../hooks/useSliderDraft";
 import { THRESHOLD_MAX } from "../lib/matchFilters";
 import type { Category } from "../types";
-import { NativeSlider } from "./NativeSlider";
 
 interface ThresholdSliderProps {
   category: Category;

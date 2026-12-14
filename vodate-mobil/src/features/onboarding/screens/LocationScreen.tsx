@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
-import { Button, SelectSheetField, Text } from "@src/shared/ui";
+import { AppCard, Button, SelectSheetField, Text } from "@src/shared/ui";
 
 import { OnboardingStep } from "../components/OnboardingStep";
 import { useLocationStep } from "../hooks/useLocationStep";
@@ -52,17 +52,20 @@ export const LocationScreen = () => {
         ) : isManual ? (
           <View className="mt-4 w-full gap-4">
             <Text align="center">{t("onboarding.location.manualHint")}</Text>
-            <SelectSheetField
-              label={t("onboarding.location.provinceLabel")}
-              placeholder={t("onboarding.location.selectPlaceholder")}
-              sheetTitle={t("onboarding.location.provinceSheetTitle")}
-              items={step.provinces}
-              isLoading={step.isProvincesLoading}
-              searchable
-              value={step.provinceId}
-              onChange={step.selectProvince}
-              disabled={step.isBusy}
-            />
+            <AppCard className="py-0">
+              <SelectSheetField
+                icon={{ ios: "mappin.and.ellipse", android: "location_on" }}
+                label={t("onboarding.location.provinceLabel")}
+                placeholder={t("onboarding.location.selectPlaceholder")}
+                sheetTitle={t("onboarding.location.provinceSheetTitle")}
+                items={step.provinces}
+                isLoading={step.isProvincesLoading}
+                searchable
+                value={step.provinceId}
+                onChange={step.selectProvince}
+                disabled={step.isBusy}
+              />
+            </AppCard>
           </View>
         ) : (
           <View className="mt-4 w-full gap-2">

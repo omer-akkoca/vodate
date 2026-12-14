@@ -1,54 +1,61 @@
-import { useRef, type ComponentRef, type ReactNode } from "react";
+import { SymbolView, type SymbolViewProps } from "expo-symbols";
+import { useRef, type ComponentRef } from "react";
 import {
   Controller,
   type Control,
   type FieldPathByValue,
   type FieldValues,
 } from "react-hook-form";
-import { Pressable, TextInput, View, type TextInputProps } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputProps,
+} from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
 
 import { Text } from "./Text";
 
-type SuffixProps =
-  | {
-      suffix?: ReactNode;
-      onSuffixPress?: undefined;
-      suffixAccessibilityLabel?: undefined;
-    }
-  | {
-      suffix: ReactNode;
-      onSuffixPress: () => void;
-      suffixAccessibilityLabel: string;
-    };
+const ICON_SIZE = 22;
+const SUFFIX_ICON_SIZE = 20;
 
-interface BaseTextFieldProps<TValues extends FieldValues> extends Omit<
+/** Trailing action (e.g. show/hide password); always pressable. */
+export interface TextFieldSuffix {
+  icon: SymbolViewProps["name"];
+  onPress: () => void;
+  accessibilityLabel: string;
+}
+
+export interface TextFieldProps<TValues extends FieldValues> extends Omit<
   TextInputProps,
   "value" | "defaultValue" | "onChangeText" | "onBlur" | "className"
 > {
   control: Control<TValues>;
   name: FieldPathByValue<TValues, string>;
+  /** Leading icon, decorative only (primary tint). */
+  icon?: SymbolViewProps["name"];
+  /** Not rendered; used as the input's accessibility label. */
   label?: string;
   formatError?: (message: string) => string | undefined;
-  prefix?: ReactNode;
+  suffix?: TextFieldSuffix;
+  /** Inset hairline under the row, for grouping fields in an `AppCard`. */
+  showDivider?: boolean;
   className?: string;
   inputClassName?: string;
 }
 
-export type TextFieldProps<TValues extends FieldValues> =
-  BaseTextFieldProps<TValues> & SuffixProps;
-
+/** A form row for use inside `AppCard`: icon, input and an optional action. */
 export function TextField<TValues extends FieldValues>({
   control,
   name,
+  icon,
   label,
   formatError,
-  prefix,
   suffix,
-  onSuffixPress,
-  suffixAccessibilityLabel,
+  showDivider = false,
   className,
   inputClassName,
   editable,
@@ -71,69 +78,86 @@ export function TextField<TValues extends FieldValues>({
         const isEditable = editable ?? !formState.isSubmitting;
 
         return (
-          <View className="gap-1.5">
-            {label ? <Text variant="label">{label}</Text> : null}
-            <Pressable
-              accessible={false}
-              disabled={!isEditable}
-              onPress={() => inputRef.current?.focus()}
-              className={cn(
-                "h-12 flex-row items-center gap-2 rounded-xl border border-input-border bg-input px-4",
-                error && "border-danger",
-                !isEditable && "opacity-50",
-                className,
-              )}
-            >
-              {prefix ? <View>{prefix}</View> : null}
-              <TextInput
-                ref={(node) => {
-                  inputRef.current = node;
-                  field.ref(node);
-                }}
-                value={typeof field.value === "string" ? field.value : ""}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                editable={isEditable}
-                accessibilityLabel={label}
-                placeholderTextColor={colors["input-placeholder"]}
-                cursorColor={colors.primary}
-                selectionColor={colors.primary}
-                selectionHandleColor={colors.primary}
-                className={cn(
-                  "m-0 h-full flex-1 p-0 font-sans text-[16px] text-foreground",
-                  inputClassName,
-                )}
-                {...inputProps}
-                style={[
-                  { includeFontPadding: false, textAlignVertical: "center" },
-                  inputProps.style,
-                ]}
+          <Pressable
+            accessible={false}
+            disabled={!isEditable}
+            onPress={() => inputRef.current?.focus()}
+            className={cn(
+              "flex-row items-center gap-4",
+              !isEditable && "opacity-50",
+              className,
+            )}
+          >
+            {icon ? (
+              <SymbolView
+                name={icon}
+                size={ICON_SIZE}
+                tintColor={colors.primary}
               />
-              {suffix ? (
-                onSuffixPress ? (
+            ) : null}
+            {/* Divider starts at the input's left edge (iOS inset separator). */}
+            <View
+              className={cn(
+                "min-h-14 flex-1 justify-center gap-1 py-2",
+                showDivider && "border-separator",
+              )}
+              style={showDivider ? styles.divider : undefined}
+            >
+              <View className="flex-row items-center gap-4">
+                <TextInput
+                  ref={(node) => {
+                    inputRef.current = node;
+                    field.ref(node);
+                  }}
+                  value={typeof field.value === "string" ? field.value : ""}
+                  onChangeText={field.onChange}
+                  onBlur={field.onBlur}
+                  editable={isEditable}
+                  accessibilityLabel={label}
+                  placeholderTextColor={colors["input-placeholder"]}
+                  cursorColor={colors.primary}
+                  selectionColor={colors.primary}
+                  selectionHandleColor={colors.primary}
+                  className={cn(
+                    "m-0 h-10 flex-1 p-0 font-sans text-[16px] text-foreground",
+                    inputClassName,
+                  )}
+                  {...inputProps}
+                  style={[
+                    { includeFontPadding: false, textAlignVertical: "center" },
+                    inputProps.style,
+                  ]}
+                />
+                {suffix ? (
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={suffixAccessibilityLabel}
+                    accessibilityLabel={suffix.accessibilityLabel}
                     disabled={!isEditable}
                     hitSlop={8}
-                    onPress={onSuffixPress}
+                    onPress={suffix.onPress}
                     className="active:opacity-60"
                   >
-                    {suffix}
+                    <SymbolView
+                      name={suffix.icon}
+                      size={SUFFIX_ICON_SIZE}
+                      tintColor={colors["foreground-secondary"]}
+                    />
                   </Pressable>
-                ) : (
-                  <View>{suffix}</View>
-                )
+                ) : null}
+              </View>
+              {error ? (
+                <Text variant="caption" tone="danger">
+                  {error}
+                </Text>
               ) : null}
-            </Pressable>
-            {error ? (
-              <Text variant="caption" tone="danger">
-                {error}
-              </Text>
-            ) : null}
-          </View>
+            </View>
+          </Pressable>
         );
       }}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  divider: { borderBottomWidth: StyleSheet.hairlineWidth },
+});

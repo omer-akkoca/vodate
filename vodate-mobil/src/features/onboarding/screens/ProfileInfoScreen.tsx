@@ -1,10 +1,8 @@
-import { SymbolView } from "expo-symbols";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { useColorScheme } from "@src/core/theme";
 import { DISPLAY_NAME_MAX } from "@src/features/profile";
-import { Avatar, TextField } from "@src/shared/ui";
+import { AppCard, Avatar, TextField } from "@src/shared/ui";
 
 import { OnboardingStep } from "../components/OnboardingStep";
 import { useProfileInfoForm } from "../hooks/useProfileInfoForm";
@@ -13,7 +11,6 @@ import { isProfileInfoValidationKey } from "../schemas/profileInfo.schema";
 export const ProfileInfoScreen = () => {
   const { t } = useTranslation();
   const { control, onNext, isChecking } = useProfileInfoForm();
-  const { colors } = useColorScheme();
 
   const translateError = (message: string) =>
     isProfileInfoValidationKey(message) ? t(message) : undefined;
@@ -33,41 +30,38 @@ export const ProfileInfoScreen = () => {
           disabled={isChecking}
         />
 
-        <TextField
-          control={control}
-          name="displayName"
-          label={t("onboarding.profileInfo.displayNameLabel")}
-          placeholder={t("onboarding.profileInfo.displayNamePlaceholder")}
-          formatError={translateError}
-          autoComplete="name"
-          textContentType="name"
-          maxLength={DISPLAY_NAME_MAX}
-          returnKeyType="next"
-          editable={!isChecking}
-        />
-
-        <TextField
-          control={control}
-          name="username"
-          label={t("onboarding.profileInfo.usernameLabel")}
-          placeholder={t("onboarding.profileInfo.usernamePlaceholder")}
-          formatError={translateError}
-          prefix={
-            <SymbolView
-              name={{ ios: "at", android: "alternate_email" }}
-              size={18}
-              tintColor={colors["foreground-secondary"]}
-            />
-          }
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="username-new"
-          textContentType="username"
-          maxLength={20}
-          returnKeyType="done"
-          onSubmitEditing={onNext}
-          editable={!isChecking}
-        />
+        <AppCard className="py-0">
+          <TextField
+            control={control}
+            name="displayName"
+            icon={{ ios: "person", android: "person" }}
+            showDivider
+            label={t("onboarding.profileInfo.displayNameLabel")}
+            placeholder={t("onboarding.profileInfo.displayNamePlaceholder")}
+            formatError={translateError}
+            autoComplete="name"
+            textContentType="name"
+            maxLength={DISPLAY_NAME_MAX}
+            returnKeyType="next"
+            editable={!isChecking}
+          />
+          <TextField
+            control={control}
+            name="username"
+            icon={{ ios: "at", android: "alternate_email" }}
+            label={t("onboarding.profileInfo.usernameLabel")}
+            placeholder={t("onboarding.profileInfo.usernamePlaceholder")}
+            formatError={translateError}
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="username-new"
+            textContentType="username"
+            maxLength={20}
+            returnKeyType="done"
+            onSubmitEditing={onNext}
+            editable={!isChecking}
+          />
+        </AppCard>
       </View>
     </OnboardingStep>
   );

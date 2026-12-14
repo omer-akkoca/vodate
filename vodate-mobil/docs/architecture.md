@@ -104,7 +104,6 @@ Klasörler ihtiyaç oldukça açılır; boş klasör oluşturulmaz.
 features/auth/
 ├── api/auth.api.ts                 # E-posta/şifre, Apple/Google idToken → Supabase, X OAuth (PKCE)
 ├── components/
-│   ├── AuthButton.tsx / OrDivider.tsx
 │   ├── EmailPasswordForm.tsx       # useLoginForm
 │   ├── SocialSignInButtons.tsx     # useSocialSignIn; Apple sadece iOS'ta
 │   └── AppleSignInButton.tsx

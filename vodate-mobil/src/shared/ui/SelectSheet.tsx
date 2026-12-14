@@ -7,6 +7,7 @@ import { useColorScheme } from "@src/core/theme";
 import { useSelectSheet } from "@src/shared/hooks/useSelectSheet";
 import type { SelectOption } from "@src/shared/lib/selectSheetStore";
 
+import { AppCard } from "./AppCard";
 import { Button } from "./Button";
 import { Text } from "./Text";
 import { TextField } from "./TextField";
@@ -55,22 +56,18 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
       <View className="gap-4 px-6 pt-6 pb-2">
         <Text variant="heading">{title}</Text>
         {searchable ? (
-          <TextField
-            control={sheet.control}
-            name="query"
-            placeholder={labels.search}
-            accessibilityLabel={labels.search}
-            autoCorrect={false}
-            autoCapitalize="none"
-            returnKeyType="search"
-            prefix={
-              <SymbolView
-                name={{ ios: "magnifyingglass", android: "search" }}
-                size={18}
-                tintColor={colors["input-placeholder"]}
-              />
-            }
-          />
+          <AppCard className="py-0">
+            <TextField
+              control={sheet.control}
+              name="query"
+              icon={{ ios: "magnifyingglass", android: "search" }}
+              label={labels.search}
+              placeholder={labels.search}
+              autoCorrect={false}
+              autoCapitalize="none"
+              returnKeyType="search"
+            />
+          </AppCard>
         ) : null}
       </View>
 

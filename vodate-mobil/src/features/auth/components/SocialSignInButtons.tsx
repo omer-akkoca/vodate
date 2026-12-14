@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { Text } from "@src/shared/ui";
+import { AppCard, Text } from "@src/shared/ui";
 
 import { AppleIcon, GoogleIcon, XIcon } from "@assets/vector/socialIcons";
 import { useSocialSignIn } from "../hooks/useSocialSignIn";
-import { SocialPillButton } from "./SocialPillButton";
+import { SocialSignInRow } from "./SocialSignInRow";
 
 export const SocialSignInButtons = () => {
   const { t } = useTranslation();
@@ -21,29 +21,33 @@ export const SocialSignInButtons = () => {
 
   return (
     <View className="gap-3">
-      {isAppleAvailable ? (
-        <SocialPillButton
-          provider={AppleIcon}
-          label={t("auth.signIn.apple")}
-          onPress={signInWithApple}
-          loading={pendingProvider === "apple"}
+      <AppCard className="py-0">
+        {isAppleAvailable ? (
+          <SocialSignInRow
+            provider={AppleIcon}
+            label={t("auth.signIn.apple")}
+            onPress={signInWithApple}
+            loading={pendingProvider === "apple"}
+            disabled={isBusy}
+            showDivider
+          />
+        ) : null}
+        <SocialSignInRow
+          provider={GoogleIcon}
+          label={t("auth.signIn.google")}
+          onPress={signInWithGoogle}
+          loading={pendingProvider === "google"}
+          disabled={isBusy}
+          showDivider
+        />
+        <SocialSignInRow
+          provider={XIcon}
+          label={t("auth.signIn.twitter")}
+          onPress={signInWithX}
+          loading={pendingProvider === "x"}
           disabled={isBusy}
         />
-      ) : null}
-      <SocialPillButton
-        provider={GoogleIcon}
-        label={t("auth.signIn.google")}
-        onPress={signInWithGoogle}
-        loading={pendingProvider === "google"}
-        disabled={isBusy}
-      />
-      <SocialPillButton
-        provider={XIcon}
-        label={t("auth.signIn.twitter")}
-        onPress={signInWithX}
-        loading={pendingProvider === "x"}
-        disabled={isBusy}
-      />
+      </AppCard>
       {errorKey ? (
         <Text
           accessibilityRole="alert"

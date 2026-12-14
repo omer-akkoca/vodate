@@ -3,6 +3,7 @@ import { storageKeys } from "@src/core/storage/keys";
 import { appStorage } from "@src/core/storage/mmkv";
 import { parseMatchFilters } from "@src/features/home";
 import { parseOnboardingState } from "@src/features/onboarding";
+import { parseThemeState } from "@src/features/profile";
 
 import type { RootState } from "./rootReducer";
 
@@ -29,6 +30,7 @@ export const persistedSlices: PersistedSlices = {
     key: storageKeys.onboardingDraft,
     parse: parseOnboardingState,
   },
+  theme: { key: storageKeys.theme, parse: parseThemeState },
 };
 
 const entries = (slices: PersistedSlices) =>

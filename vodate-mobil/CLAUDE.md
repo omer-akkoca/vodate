@@ -13,7 +13,7 @@ Kütüphanelerin tamamı `package.json`'da. Burada sadece koddan çıkarılamaya
 - Uygulama geneli istemci state'i Redux Toolkit ile. Kalıcılık `@src/store/persistence` üzerinden MMKV'ye; `redux-persist` kullanılmaz.
 - Stil NativeWind + tailwind-variants; className birleştirme `cn` ile. Tüm metinler `@src/shared/ui`'deki `Text` ile yazılır (`variant` + `tone`); react-native `Text` import'u lint'te yasaktır. Form input'ları `@src/shared/ui`'deki `TextField` ile yazılır (`control` + `name` alır, `Controller` içindedir). Listeler FlashList, görseller expo-image.
 - Auth: e-posta/şifre; Apple ve Google native idToken → Supabase; X için Supabase Twitter OAuth (PKCE, `vodatemobil://auth/callback`).
-- Tema: renkler `@src/core/theme/tokens.ts`'te; `ThemeProvider` bunları CSS değişkeni olarak verir, className'de `bg-background`, `text-foreground` vb. kullanılır. Sistem light/dark'ını takip eder.
+- Tema: renkler `@src/core/theme/tokens.ts`'te; `ThemeProvider` bunları CSS değişkeni olarak verir, className'de `bg-background`, `text-foreground` vb. kullanılır. Varsayılan olarak sistem light/dark'ını takip eder; profildeki karanlık mod anahtarı tercihi `profile` feature'ının `theme` slice'ına yazar (MMKV'de kalıcı, çıkışta sıfırlanmaz) ve `useApplyThemePreference` bunu NativeWind `colorScheme.set` ile uygular.
 - Varsayılan dil TR.
 
 ## Mimari

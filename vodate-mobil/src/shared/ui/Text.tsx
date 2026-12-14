@@ -8,10 +8,10 @@ const text = tv({
   base: "font-sans",
   variants: {
     variant: {
-      title: "text-3xl font-medium",
-      heading: "text-xl font-semibold",
+      title: "text-3xl font-semibold",
+      heading: "text-2xl font-semibold",
       body: "text-base",
-      button: "text-base font-medium",
+      button: "text-[16px] leading-[22px] font-semibold tracking-[-0.43px]",
       label: "text-sm font-medium",
       caption: "text-sm",
     },

@@ -3,6 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
+  AppCard,
   Avatar,
   Button,
   SelectSheetField,
@@ -55,44 +56,49 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
           disabled={form.isSaving}
         />
 
-        <TextField
-          control={form.control}
-          name="displayName"
-          label={t("profile.edit.displayNameLabel")}
-          placeholder={t("profile.edit.displayNamePlaceholder")}
-          formatError={translateError}
-          autoComplete="name"
-          textContentType="name"
-          maxLength={DISPLAY_NAME_MAX}
-          returnKeyType="next"
-          editable={!form.isSaving}
-        />
-
-        <TextField
-          control={form.control}
-          name="phone"
-          label={t("profile.edit.phoneLabel")}
-          placeholder={t("profile.edit.phonePlaceholder")}
-          formatError={translateError}
-          keyboardType="phone-pad"
-          autoComplete="tel"
-          textContentType="telephoneNumber"
-          maxLength={20}
-          returnKeyType="done"
-          editable={!form.isSaving}
-        />
-
-        <SelectSheetField
-          label={t("profile.edit.cityLabel")}
-          placeholder={t("profile.edit.cityPlaceholder")}
-          sheetTitle={t("profile.edit.cityPickerTitle")}
-          items={form.provinces}
-          isLoading={form.isProvincesLoading}
-          searchable
-          value={form.provinceId}
-          onChange={form.selectProvince}
-          disabled={form.isSaving}
-        />
+        <AppCard className="py-0">
+          <TextField
+            control={form.control}
+            name="displayName"
+            icon={{ ios: "person", android: "person" }}
+            showDivider
+            label={t("profile.edit.displayNameLabel")}
+            placeholder={t("profile.edit.displayNamePlaceholder")}
+            formatError={translateError}
+            autoComplete="name"
+            textContentType="name"
+            maxLength={DISPLAY_NAME_MAX}
+            returnKeyType="next"
+            editable={!form.isSaving}
+          />
+          <TextField
+            control={form.control}
+            name="phone"
+            icon={{ ios: "phone", android: "call" }}
+            showDivider
+            label={t("profile.edit.phoneLabel")}
+            placeholder={t("profile.edit.phonePlaceholder")}
+            formatError={translateError}
+            keyboardType="phone-pad"
+            autoComplete="tel"
+            textContentType="telephoneNumber"
+            maxLength={20}
+            returnKeyType="done"
+            editable={!form.isSaving}
+          />
+          <SelectSheetField
+            icon={{ ios: "mappin.and.ellipse", android: "location_on" }}
+            label={t("profile.edit.cityLabel")}
+            placeholder={t("profile.edit.cityPlaceholder")}
+            sheetTitle={t("profile.edit.cityPickerTitle")}
+            items={form.provinces}
+            isLoading={form.isProvincesLoading}
+            searchable
+            value={form.provinceId}
+            onChange={form.selectProvince}
+            disabled={form.isSaving}
+          />
+        </AppCard>
       </ScrollView>
 
       <View

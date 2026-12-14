@@ -43,9 +43,7 @@ export const SignUpScreen = () => {
           </View>
 
           <SignUpForm />
-
-          <OrDivider label={t("auth.login.divider")} className="my-6" />
-
+          <OrDivider label={t("auth.login.divider")} className="my-4" />
           <SocialSignInButtons />
 
           <AuthSwitchPrompt

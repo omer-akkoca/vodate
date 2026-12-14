@@ -161,6 +161,7 @@
     "avatarLabel": "Profil fotoğrafı",
     "menu": {
       "editProfile": "Profili düzenle",
+      "darkMode": "Karanlık mod",
       "privacyPolicy": "Gizlilik Politikası",
       "helpCenter": "Yardım Merkezi"
     },

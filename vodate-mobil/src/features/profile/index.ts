@@ -8,6 +8,8 @@ export {
   useLocateMe,
 } from "./hooks/useLocateMe";
 export { useSaveProvince } from "./hooks/useSaveProvince";
+export { useApplyThemePreference } from "./hooks/useThemePreference";
+export { parseThemeState, themeReducer } from "./store/theme.slice";
 export { useOnboardingStatus } from "./hooks/useOnboardingStatus";
 export { usePrivateProfile } from "./hooks/usePrivateProfile";
 export { useProfile } from "./hooks/useProfile";
@@ -18,4 +20,10 @@ export {
   DISPLAY_NAME_MAX,
   DISPLAY_NAME_MIN,
 } from "./schemas/editProfile.schema";
-export type { LocatedProvince, Place, Profile, Province } from "./types";
+export type {
+  LocatedProvince,
+  Place,
+  Profile,
+  Province,
+  ThemePreference,
+} from "./types";

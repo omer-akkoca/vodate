@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
-import { Avatar, Text } from "@src/shared/ui";
+import { AppCard, Avatar, Text } from "@src/shared/ui";
 
 import { ProfileMenuItem } from "../components/ProfileMenuItem";
 import { useProfileDetails } from "../hooks/useProfileDetails";
@@ -14,7 +14,7 @@ export const ProfileScreen = () => {
   const insets = useSafeAreaInsets();
   const { colors } = useColorScheme();
   const { details, isPending, isError, refetch } = useProfileDetails();
-  const menuItems = useProfileMenu();
+  const { items: menuItems, signOut } = useProfileMenu();
 
   if (isPending) {
     return (
@@ -45,24 +45,26 @@ export const ProfileScreen = () => {
       contentContainerClassName="flex-grow gap-8 px-6 pb-8"
       contentContainerStyle={{ paddingTop: insets.top + 32 }}
     >
-      <View className="items-center gap-1">
+      <View className="items-center gap-4">
         <Avatar
           uri={details.avatarUrl}
           accessibilityLabel={t("profile.avatarLabel")}
         />
-        {details.displayName ? (
-          <Text variant="heading" align="center" className="mt-3">
-            {details.displayName}
-          </Text>
-        ) : null}
-        {details.username ? (
-          <Text tone="secondary" align="center">
-            @{details.username}
-          </Text>
-        ) : null}
+        <View>
+          {details.displayName ? (
+            <Text variant="heading" align="center">
+              {details.displayName}
+            </Text>
+          ) : null}
+          {details.username ? (
+            <Text variant="body" tone="secondary" align="center">
+              @{details.username}
+            </Text>
+          ) : null}
+        </View>
       </View>
 
-      <View>
+      <AppCard className="py-0">
         {menuItems.map(({ key, ...item }, index) => (
           <ProfileMenuItem
             key={key}
@@ -70,7 +72,11 @@ export const ProfileScreen = () => {
             showDivider={index < menuItems.length - 1}
           />
         ))}
-      </View>
+      </AppCard>
+
+      <AppCard className="py-0">
+        <ProfileMenuItem {...signOut} />
+      </AppCard>
     </ScrollView>
   );
 };

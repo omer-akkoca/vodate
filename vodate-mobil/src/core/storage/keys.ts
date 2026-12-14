@@ -9,4 +9,5 @@ export const storageKeys = {
   supabaseSession: "supabase.session",
   matchFilters: "home.matchFilters",
   onboardingDraft: "onboarding.draft",
+  theme: "profile.theme",
 } as const;

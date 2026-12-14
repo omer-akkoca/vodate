@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import type { SymbolViewProps } from "expo-symbols";
 import { useEffect, useId } from "react";
 
 import {
@@ -14,6 +15,7 @@ import { SelectField } from "./SelectField";
  * reads this field's props, so a list that loads while it's open shows up.
  */
 export interface SelectSheetFieldProps {
+  icon: SymbolViewProps["name"];
   label: string;
   placeholder: string;
   sheetTitle: string;
@@ -24,6 +26,7 @@ export interface SelectSheetFieldProps {
   value: number | null;
   onChange: (id: number) => void;
   disabled?: boolean;
+  showDivider?: boolean;
 }
 
 export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
@@ -36,6 +39,8 @@ export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
   value,
   onChange,
   disabled = false,
+  icon,
+  showDivider = false,
 }) => {
   const id = useId();
 
@@ -54,11 +59,13 @@ export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
 
   return (
     <SelectField
+      icon={icon}
       label={label}
       placeholder={placeholder}
       value={items.find((item) => item.id === value)?.name ?? null}
       onPress={() => router.push({ pathname: "/select-sheet", params: { id } })}
       disabled={disabled}
+      showDivider={showDivider}
     />
   );
 };

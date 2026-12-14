@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { Button, Text, TextField } from "@src/shared/ui";
+import { AppCard, Button, Text, TextField } from "@src/shared/ui";
 
 import { useSignUpForm } from "../hooks/useSignUpForm";
 import { isAuthValidationKey } from "../schemas/auth.schema";
@@ -29,55 +29,60 @@ export const SignUpForm = () => {
 
   return (
     <View className="gap-4">
-      <TextField
-        control={control}
-        name="email"
-        label={t("auth.login.emailLabel")}
-        placeholder={t("auth.login.emailPlaceholder")}
-        formatError={translateFieldError}
-        autoCapitalize="none"
-        autoComplete="email"
-        autoCorrect={false}
-        keyboardType="email-address"
-        textContentType="emailAddress"
-        returnKeyType="next"
-        editable={!isSubmitting}
-      />
-      <PasswordField
-        control={control}
-        name="password"
-        label={t("auth.login.passwordLabel")}
-        placeholder={t("auth.signUp.passwordPlaceholder")}
-        formatError={translateFieldError}
-        autoComplete="new-password"
-        textContentType="newPassword"
-        returnKeyType="next"
-        editable={!isSubmitting}
-      />
-      <PasswordField
-        control={control}
-        name="passwordConfirm"
-        label={t("auth.signUp.passwordConfirmLabel")}
-        placeholder={t("auth.signUp.passwordConfirmPlaceholder")}
-        formatError={translateFieldError}
-        autoComplete="new-password"
-        textContentType="newPassword"
-        returnKeyType="go"
-        onSubmitEditing={onSubmit}
-        editable={!isSubmitting}
-      />
-      {errorKey ? (
-        <Text accessibilityRole="alert" variant="caption" tone="danger">
-          {t(errorKey)}
-        </Text>
-      ) : null}
-      <Button
-        label={t("auth.signUp.submit")}
-        onPress={onSubmit}
-        loading={isSubmitting}
-        className="mt-2"
-        variant="fill"
-      />
+      <AppCard className="py-0">
+        <TextField
+          control={control}
+          name="email"
+          showDivider
+          label={t("auth.login.emailLabel")}
+          placeholder={t("auth.login.emailPlaceholder")}
+          formatError={translateFieldError}
+          autoCapitalize="none"
+          autoComplete="email"
+          autoCorrect={false}
+          keyboardType="email-address"
+          textContentType="emailAddress"
+          returnKeyType="next"
+          editable={!isSubmitting}
+        />
+        <PasswordField
+          control={control}
+          name="password"
+          showDivider
+          label={t("auth.login.passwordLabel")}
+          placeholder={t("auth.signUp.passwordPlaceholder")}
+          formatError={translateFieldError}
+          autoComplete="new-password"
+          textContentType="newPassword"
+          returnKeyType="next"
+          editable={!isSubmitting}
+        />
+        <PasswordField
+          control={control}
+          name="passwordConfirm"
+          label={t("auth.signUp.passwordConfirmLabel")}
+          placeholder={t("auth.signUp.passwordConfirmPlaceholder")}
+          formatError={translateFieldError}
+          autoComplete="new-password"
+          textContentType="newPassword"
+          returnKeyType="go"
+          onSubmitEditing={onSubmit}
+          editable={!isSubmitting}
+        />
+        <View className="gap-2 pt-2 pb-4">
+          {errorKey ? (
+            <Text accessibilityRole="alert" variant="caption" tone="danger">
+              {t(errorKey)}
+            </Text>
+          ) : null}
+          <Button
+            label={t("auth.signUp.submit")}
+            onPress={onSubmit}
+            loading={isSubmitting}
+            variant="fill"
+          />
+        </View>
+      </AppCard>
     </View>
   );
 };

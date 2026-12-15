@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
-import { AppCard, Button, SelectSheetField, Text } from "@src/shared/ui";
+import { Button, SelectSheetField, Text } from "@src/shared/ui";
 
 import { OnboardingStep } from "../components/OnboardingStep";
 import { useLocationStep } from "../hooks/useLocationStep";
@@ -13,6 +13,8 @@ export const LocationScreen = () => {
   const { colors } = useColorScheme();
   const step = useLocationStep();
   const isManual = step.mode === "manual";
+  const isPrompt =
+    step.mode !== "checking" && step.mode !== "auto" && !isManual;
 
   return (
     <OnboardingStep
@@ -22,6 +24,13 @@ export const LocationScreen = () => {
             label={t("onboarding.location.continue")}
             onPress={step.continueWithProvince}
             disabled={!step.canContinue}
+            loading={step.isLocating}
+          />
+        ) : isPrompt ? (
+          <Button
+            label={t("onboarding.location.allow")}
+            onPress={step.locateMe}
+            disabled={step.isBusy}
             loading={step.isLocating}
           />
         ) : undefined
@@ -52,7 +61,7 @@ export const LocationScreen = () => {
         ) : isManual ? (
           <View className="mt-4 w-full gap-4">
             <Text align="center">{t("onboarding.location.manualHint")}</Text>
-            <AppCard className="py-0">
+            <View className="gap-4">
               <SelectSheetField
                 icon={{ ios: "mappin.and.ellipse", android: "location_on" }}
                 label={t("onboarding.location.provinceLabel")}
@@ -65,26 +74,18 @@ export const LocationScreen = () => {
                 onChange={step.selectProvince}
                 disabled={step.isBusy}
               />
-            </AppCard>
+            </View>
           </View>
         ) : (
-          <View className="mt-4 w-full gap-2">
-            <Button
-              label={t("onboarding.location.allow")}
-              onPress={step.locateMe}
-              disabled={step.isBusy}
-              loading={step.isLocating}
-            />
-            <Button
-              variant="text"
-              label={t("onboarding.location.skip")}
-              onPress={step.skip}
-              disabled={step.isBusy}
-              loading={step.isSkipping}
-              className="self-center"
-              fullWidth={false}
-            />
-          </View>
+          <Button
+            variant="text"
+            label={t("onboarding.location.skip")}
+            onPress={step.skip}
+            disabled={step.isBusy}
+            loading={step.isSkipping}
+            className="self-center"
+            fullWidth={false}
+          />
         )}
 
         {step.locateErrorCode ? (

@@ -24,6 +24,7 @@ const text = tv({
       primary: "text-primary",
       onPrimary: "text-primary-foreground",
       onCard: "text-card-foreground",
+      inputLabel: "text-input-label",
     },
     align: {
       left: "text-left",

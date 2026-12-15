@@ -1,6 +1,6 @@
 import type { SymbolViewProps } from "expo-symbols";
 import { SymbolView } from "expo-symbols";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
@@ -10,6 +10,8 @@ interface BaseProps {
   icon: SymbolViewProps["name"];
   label: string;
   showDivider?: boolean;
+  /** Destructive action (e.g. sign out): icon and label in `danger`. */
+  destructive?: boolean;
   testID?: string;
 }
 
@@ -39,6 +41,7 @@ export const ProfileMenuItem = ({
   loading = false,
   toggle,
   showDivider = false,
+  destructive = false,
   testID,
 }: ProfileMenuItemProps) => {
   const { colors } = useColorScheme();
@@ -50,12 +53,15 @@ export const ProfileMenuItem = ({
       accessibilityLabel={label}
     />
   ) : loading ? (
-    <ActivityIndicator size="small" color={colors.primary} />
+    <ActivityIndicator
+      size="small"
+      color={destructive ? colors.danger : colors.primary}
+    />
   ) : (
     <SymbolView
       name={{ ios: "chevron.right", android: "chevron_right" }}
       size={CHEVRON_SIZE}
-      tintColor={colors["foreground-tertiary"]}
+      tintColor={colors["foreground-secondary"]}
     />
   );
 
@@ -71,20 +77,22 @@ export const ProfileMenuItem = ({
       disabled={loading}
       onPress={toggle ? () => toggle.onValueChange(!toggle.value) : onPress}
       testID={testID}
-      className="flex-row items-center gap-4 active:opacity-60"
+      // Divider spans the card's full content width (inside its padding).
+      className={cn(
+        "min-h-14 flex-row items-center gap-4 py-2 active:opacity-60",
+        showDivider && "border-separator",
+      )}
+      style={showDivider ? styles.divider : undefined}
     >
-      <SymbolView name={icon} size={ICON_SIZE} tintColor={colors.primary} />
-      {/* Divider spans from the label's left edge to under the trailing control (iOS inset separator). */}
-      <View
-        className={cn(
-          "min-h-14 flex-1 flex-row items-center gap-4 py-2",
-          showDivider && "border-separator",
-        )}
-        style={showDivider ? styles.divider : undefined}
-      >
-        <Text className="flex-1">{label}</Text>
-        {trailing}
-      </View>
+      <SymbolView
+        name={icon}
+        size={ICON_SIZE}
+        tintColor={destructive ? colors.danger : colors.primary}
+      />
+      <Text tone={destructive ? "danger" : "default"} className="flex-1">
+        {label}
+      </Text>
+      {trailing}
     </Pressable>
   );
 };

@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
+import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { logger } from "@src/core/monitoring/logger";
@@ -14,8 +15,8 @@ type MenuItem = ProfileMenuItemProps & { key: string };
 
 interface ProfileMenu {
   items: MenuItem[];
-  /** Shown on its own, in a separate card. */
-  signOut: MenuItem;
+  /** Shown on its own, in a separate card; not part of a list, so no `key`. */
+  signOut: ProfileMenuItemProps;
 }
 
 const openLink = (url: string) => {
@@ -28,6 +29,21 @@ export const useProfileMenu = (): ProfileMenu => {
   const { t } = useTranslation();
   const signOut = useSignOut();
   const { isDark, setDark } = useDarkModeToggle();
+
+  const confirmSignOut = () => {
+    Alert.alert(
+      t("auth.signOut.confirmTitle"),
+      t("auth.signOut.confirmMessage"),
+      [
+        { text: t("common.actions.cancel"), style: "cancel" },
+        {
+          text: t("auth.signOut.label"),
+          style: "destructive",
+          onPress: () => signOut.mutate(),
+        },
+      ],
+    );
+  };
 
   const items: MenuItem[] = [
     {
@@ -63,11 +79,11 @@ export const useProfileMenu = (): ProfileMenu => {
   return {
     items,
     signOut: {
-      key: "sign-out",
       icon: { ios: "rectangle.portrait.and.arrow.right", android: "logout" },
       label: t("auth.signOut.label"),
-      onPress: () => signOut.mutate(),
+      onPress: confirmSignOut,
       loading: signOut.isPending,
+      destructive: true,
       testID: "profile-sign-out",
     },
   };

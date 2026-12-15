@@ -57,6 +57,7 @@ export const ExploreScreen = () => {
         refreshing={isRefreshing}
         onRefresh={refresh}
         contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={{ paddingHorizontal: 16 }}
         ListEmptyComponent={
           <Text tone="secondary" align="center" className="mt-10 px-6">
             {t("explore.empty")}

@@ -1,11 +1,6 @@
 import { View } from "react-native";
 
-import {
-  AppCard,
-  type SelectOption,
-  SelectSheetField,
-  Text,
-} from "@src/shared/ui";
+import { type SelectOption, SelectSheetField, Text } from "@src/shared/ui";
 
 interface ProvincePickerProps {
   hint: string;
@@ -26,12 +21,12 @@ export const ProvincePicker: React.FC<ProvincePickerProps> = ({
 }) => (
   <View className="w-full gap-4 px-6">
     <Text align="center">{hint}</Text>
-    <AppCard className="py-0">
+    <View className="gap-4">
       <SelectSheetField
         icon={{ ios: "mappin.and.ellipse", android: "location_on" }}
         searchable
         {...field}
       />
-    </AppCard>
+    </View>
   </View>
 );

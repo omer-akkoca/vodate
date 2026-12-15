@@ -26,7 +26,7 @@ export interface SelectSheetFieldProps {
   value: number | null;
   onChange: (id: number) => void;
   disabled?: boolean;
-  showDivider?: boolean;
+  hideLabel?: boolean;
 }
 
 export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
@@ -40,7 +40,7 @@ export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
   onChange,
   disabled = false,
   icon,
-  showDivider = false,
+  hideLabel = false,
 }) => {
   const id = useId();
 
@@ -65,7 +65,7 @@ export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
       value={items.find((item) => item.id === value)?.name ?? null}
       onPress={() => router.push({ pathname: "/select-sheet", params: { id } })}
       disabled={disabled}
-      showDivider={showDivider}
+      hideLabel={hideLabel}
     />
   );
 };

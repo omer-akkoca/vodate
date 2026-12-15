@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
 import { useSelectSheet } from "@src/shared/hooks/useSelectSheet";
+import { cn } from "@src/shared/lib/cn";
 import type { SelectOption } from "@src/shared/lib/selectSheetStore";
 
 import { AppCard } from "./AppCard";
@@ -56,18 +57,19 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
       <View className="gap-4 px-6 pt-6 pb-2">
         <Text variant="heading">{title}</Text>
         {searchable ? (
-          <AppCard className="py-0">
+          <View className="gap-4">
             <TextField
               control={sheet.control}
               name="query"
               icon={{ ios: "magnifyingglass", android: "search" }}
               label={labels.search}
+              hideLabel
               placeholder={labels.search}
               autoCorrect={false}
               autoCapitalize="none"
               returnKeyType="search"
             />
-          </AppCard>
+          </View>
         ) : null}
       </View>
 
@@ -93,9 +95,17 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
                 onPress={() => sheet.select(item.id)}
-                className="h-12 flex-row items-center justify-between px-6 active:opacity-60"
+                className={cn(
+                  "mx-4 h-12 flex-row items-center justify-between rounded-xl border-2 px-2 active:opacity-60",
+                  selected ? "border-primary" : "border-transparent",
+                )}
               >
-                <Text tone={selected ? "primary" : "default"}>{item.name}</Text>
+                <Text
+                  tone={selected ? "primary" : "default"}
+                  className={selected ? "font-medium" : undefined}
+                >
+                  {item.name}
+                </Text>
                 {selected ? (
                   <SymbolView
                     name={{ ios: "checkmark", android: "check" }}
@@ -109,16 +119,16 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
         />
       )}
 
-      <View
-        className="px-6 pt-2"
-        style={{ paddingBottom: Math.max(insets.bottom, 16) }}
+      <AppCard
+        className="rounded-none border-t border-border shadow-sm"
+        style={{ paddingBottom: insets.bottom + 16 }}
       >
         <Button
           label={labels.save}
           onPress={save}
           disabled={sheet.selectedId === null}
         />
-      </View>
+      </AppCard>
     </View>
   );
 };

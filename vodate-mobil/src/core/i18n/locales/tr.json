@@ -68,7 +68,9 @@
       "weakPassword": "Bu şifre çok zayıf, daha güçlü bir şifre seç."
     },
     "signOut": {
-      "label": "Çıkış yap"
+      "label": "Çıkış yap",
+      "confirmTitle": "Çıkış yapmak istiyor musun?",
+      "confirmMessage": "Tekrar giriş yapana kadar oylarını ve eşleşmelerini göremezsin."
     }
   },
   "home": {

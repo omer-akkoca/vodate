@@ -68,7 +68,9 @@
       "weakPassword": "This password is too weak, choose a stronger one."
     },
     "signOut": {
-      "label": "Sign out"
+      "label": "Sign out",
+      "confirmTitle": "Sign out?",
+      "confirmMessage": "You won't see your votes and matches until you sign in again."
     }
   },
   "home": {

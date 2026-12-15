@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button } from "@src/shared/ui";
+import { AppCard, Button } from "@src/shared/ui";
 
 const IOS_HEADER_HEIGHT = 44;
 
@@ -66,12 +66,12 @@ export const OnboardingStep: React.FC<OnboardingStepProps> = ({
         </ScrollView>
       </View>
       {footerContent ? (
-        <View
-          className="bg-background p-4 shadow-md"
+        <AppCard
+          className="rounded-none border-t border-border shadow-sm"
           style={{ paddingBottom: insets.bottom + 16 }}
         >
           {footerContent}
-        </View>
+        </AppCard>
       ) : null}
     </KeyboardAvoidingView>
   );

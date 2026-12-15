@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
 import { cn } from "@src/shared/lib/cn";
-import { Text } from "@src/shared/ui";
+import { AppCard, Text } from "@src/shared/ui";
 
 import { useTweetTime } from "../hooks/useTweetTime";
 import type { Tweet } from "../types";
@@ -33,9 +33,9 @@ export const TweetCard: React.FC<TweetCardProps> = ({
   const openTweet = () => onOpenLink(tweet.url);
 
   return (
-    <View
+    <AppCard
       className={cn(
-        "gap-3 rounded-2xl border border-border/30 bg-surface p-4",
+        "gap-3 rounded-[10px] border border-border",
         fill && "flex-1",
       )}
     >
@@ -68,6 +68,6 @@ export const TweetCard: React.FC<TweetCardProps> = ({
           </Text>
         </Pressable>
       </View>
-    </View>
+    </AppCard>
   );
 };

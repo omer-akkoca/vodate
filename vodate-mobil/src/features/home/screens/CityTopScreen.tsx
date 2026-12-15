@@ -6,24 +6,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
 import { usePrivateProfile } from "@src/features/profile";
-import { BackButton, Text } from "@src/shared/ui";
+import { Text } from "@src/shared/ui";
 
 import { CityProvinceSetup } from "../components/CityProvinceSetup";
+import { FloatingBackButton } from "../components/FloatingBackButton";
 import { TurkeyMap } from "../components/TurkeyMap";
 import { useCityChampions } from "../hooks/useCityChampions";
-
-const CityTopBackButton = () => {
-  const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
-
-  return (
-    <BackButton
-      accessibilityLabel={t("common.actions.back")}
-      className="absolute"
-      style={{ top: insets.top, left: 16 }}
-    />
-  );
-};
 
 export const CityTopScreen = () => {
   const { t } = useTranslation();
@@ -43,7 +31,7 @@ export const CityTopScreen = () => {
       ) : (
         <CityProvinceSetup />
       )}
-      <CityTopBackButton />
+      <FloatingBackButton />
     </View>
   );
 };
@@ -66,7 +54,7 @@ const CityTopMap = () => {
     });
   };
 
-  const backButton = <CityTopBackButton />;
+  const backButton = <FloatingBackButton />;
 
   if (isLoading || privateProfile.isLoading) {
     return (

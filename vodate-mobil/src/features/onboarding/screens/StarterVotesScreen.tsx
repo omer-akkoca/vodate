@@ -9,6 +9,7 @@ import { TweetCard, useOpenLink } from "@src/features/explore";
 import { formatNumber } from "@src/shared/lib/format";
 import { Button, Text } from "@src/shared/ui";
 
+import { OnboardingStep } from "../components/OnboardingStep";
 import { SideVoteButton } from "../components/SideVoteButton";
 import { useStarterVotes } from "../hooks/useStarterVotes";
 
@@ -59,30 +60,34 @@ export const StarterVotesScreen = () => {
 
   if (step.isError || step.isDone || !event) {
     return (
-      <View
-        className="flex-1 items-center justify-center gap-4 bg-background px-6"
-        style={{ paddingBottom: insets.bottom + 16 }}
+      <OnboardingStep
+        title={t("onboarding.starterVotes.title")}
+        onNext={step.isError ? undefined : step.goNext}
+        footer={
+          step.isError ? (
+            <Button
+              label={t("onboarding.starterVotes.retry")}
+              onPress={step.retry}
+            />
+          ) : undefined
+        }
       >
         {header}
-        <Text variant="title" align="center">
-          {t(
-            step.isError
-              ? "onboarding.starterVotes.loadFailed"
-              : "onboarding.starterVotes.doneTitle",
-          )}
-        </Text>
-        {step.isError ? null : (
-          <Text tone="secondary" align="center">
-            {t("onboarding.starterVotes.doneDescription")}
+        <View className="gap-4">
+          <Text variant="title" align="center">
+            {t(
+              step.isError
+                ? "onboarding.starterVotes.loadFailed"
+                : "onboarding.starterVotes.doneTitle",
+            )}
           </Text>
-        )}
-        <Button
-          label={t(
-            step.isError ? "onboarding.starterVotes.retry" : "onboarding.next",
+          {step.isError ? null : (
+            <Text tone="secondary" align="center">
+              {t("onboarding.starterVotes.doneDescription")}
+            </Text>
           )}
-          onPress={step.isError ? step.retry : step.goNext}
-        />
-      </View>
+        </View>
+      </OnboardingStep>
     );
   }
 

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { DISPLAY_NAME_MAX } from "@src/features/profile";
-import { AppCard, Avatar, TextField } from "@src/shared/ui";
+import { Avatar, TextField } from "@src/shared/ui";
 
 import { OnboardingStep } from "../components/OnboardingStep";
 import { useProfileInfoForm } from "../hooks/useProfileInfoForm";
@@ -30,12 +30,11 @@ export const ProfileInfoScreen = () => {
           disabled={isChecking}
         />
 
-        <AppCard className="py-0">
+        <View className="gap-4">
           <TextField
             control={control}
             name="displayName"
             icon={{ ios: "person", android: "person" }}
-            showDivider
             label={t("onboarding.profileInfo.displayNameLabel")}
             placeholder={t("onboarding.profileInfo.displayNamePlaceholder")}
             formatError={translateError}
@@ -61,7 +60,7 @@ export const ProfileInfoScreen = () => {
             onSubmitEditing={onNext}
             editable={!isChecking}
           />
-        </AppCard>
+        </View>
       </View>
     </OnboardingStep>
   );

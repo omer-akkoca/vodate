@@ -1,30 +1,29 @@
 import type { SocialIconProps } from "@assets/vector/socialIcons";
 import type { ComponentType } from "react";
-import { ActivityIndicator, Pressable, StyleSheet } from "react-native";
+import { ActivityIndicator, Pressable } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
-import { Text } from "@src/shared/ui";
 
-const ICON_SIZE = 22;
+const ICON_SIZE = 24;
 
-interface SocialSignInRowProps {
+interface SocialSignInButtonProps {
   provider: ComponentType<SocialIconProps>;
+  /** Not rendered (logo only); used as the button's accessibility label. */
   label: string;
   onPress: () => void;
   loading?: boolean;
   disabled?: boolean;
-  showDivider?: boolean;
 }
 
-export const SocialSignInRow = ({
+/** Round, logo-only sign-in button. */
+export const SocialSignInButton = ({
   provider: Provider,
   label,
   onPress,
   loading = false,
   disabled = false,
-  showDivider = false,
-}: SocialSignInRowProps) => {
+}: SocialSignInButtonProps) => {
   const { colors } = useColorScheme();
   const isDisabled = disabled || loading;
 
@@ -36,24 +35,15 @@ export const SocialSignInRow = ({
       disabled={isDisabled}
       onPress={onPress}
       className={cn(
-        "min-h-14 flex-row items-center justify-center gap-3 py-2 active:opacity-60",
+        "size-14 items-center justify-center rounded-full border border-border bg-app-card active:opacity-60",
         disabled && !loading && "opacity-50",
-        showDivider && "border-separator",
       )}
-      style={showDivider ? styles.divider : undefined}
     >
       {loading ? (
         <ActivityIndicator size="small" color={colors.primary} />
       ) : (
-        <>
-          <Provider size={ICON_SIZE} color={colors.foreground} />
-          <Text>{label}</Text>
-        </>
+        <Provider size={ICON_SIZE} color={colors.foreground} />
       )}
     </Pressable>
   );
 };
-
-const styles = StyleSheet.create({
-  divider: { borderBottomWidth: StyleSheet.hairlineWidth },
-});

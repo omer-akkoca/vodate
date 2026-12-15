@@ -1,3 +1,4 @@
+import { SymbolView } from "expo-symbols";
 import { useEffect } from "react";
 import { Pressable, View } from "react-native";
 import Animated, {
@@ -6,6 +7,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
+import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
 import { formatPercent } from "@src/shared/lib/format";
 import { Text } from "@src/shared/ui";
@@ -28,6 +30,7 @@ export const SideVoteOption: React.FC<SideVoteOptionProps> = ({
   disabled,
   onPress,
 }) => {
+  const { colors } = useColorScheme();
   const fill = useSharedValue(0);
   const percentage = result?.percentage ?? 0;
 
@@ -44,24 +47,43 @@ export const SideVoteOption: React.FC<SideVoteOptionProps> = ({
       accessibilityState={{ disabled, selected: isMyVote }}
       disabled={disabled}
       onPress={onPress}
-      className="h-12 w-full justify-center overflow-hidden rounded-xl border border-border active:opacity-70"
+      className={cn(
+        "min-h-12 w-full justify-center overflow-hidden rounded-[10px] border bg-background active:opacity-70",
+        isMyVote ? "border-primary" : "border-border",
+        disabled && !result && "opacity-50",
+      )}
     >
       {result ? (
         <Animated.View
-          className="absolute bottom-0 left-0 top-0 bg-primary"
+          className={cn(
+            "absolute bottom-0 left-0 top-0",
+            isMyVote ? "bg-primary/25" : "bg-foreground/10",
+          )}
           style={fillStyle}
         />
       ) : null}
-      <View className="flex-row items-center justify-between gap-3 px-4">
-        <Text
-          variant="label"
-          numberOfLines={1}
-          className={cn("shrink", isMyVote && "font-semibold")}
-        >
-          {name}
-        </Text>
+      <View className="flex-row items-center justify-between gap-3 px-4 py-3">
+        <View className="shrink flex-row items-center gap-2">
+          {isMyVote ? (
+            <SymbolView
+              name={{ ios: "checkmark.circle.fill", android: "check_circle" }}
+              size={18}
+              tintColor={colors.primary}
+            />
+          ) : null}
+          <Text
+            numberOfLines={2}
+            tone={isMyVote ? "primary" : "default"}
+            className={cn("shrink font-medium", isMyVote && "font-semibold")}
+          >
+            {name}
+          </Text>
+        </View>
         {result ? (
-          <Text variant="label" className={cn(isMyVote && "font-semibold")}>
+          <Text
+            tone={isMyVote ? "primary" : "secondary"}
+            className={cn("font-medium", isMyVote && "font-semibold")}
+          >
             {formatPercent(result.percentage)}
           </Text>
         ) : null}

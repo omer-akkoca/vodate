@@ -7,7 +7,7 @@ import { cn } from "@src/shared/lib/cn";
 import { Text, type TextTone } from "./Text";
 
 const button = tv({
-  base: "h-12 flex-row items-center justify-center rounded-full px-6 active:opacity-80",
+  base: "h-14 flex-row items-center justify-center rounded-full px-6 active:opacity-80",
   variants: {
     variant: {
       fill: "bg-primary",

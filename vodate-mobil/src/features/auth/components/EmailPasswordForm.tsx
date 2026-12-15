@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { AppCard, Button, Text, TextField } from "@src/shared/ui";
+import { Button, Text, TextField } from "@src/shared/ui";
 
 import { useLoginForm } from "../hooks/useLoginForm";
 import { isAuthValidationKey } from "../schemas/auth.schema";
@@ -16,11 +16,10 @@ export const EmailPasswordForm = () => {
 
   return (
     <View className="gap-4">
-      <AppCard className="py-0">
+      <View className="gap-4">
         <TextField
           control={control}
           name="email"
-          showDivider
           label={t("auth.login.emailLabel")}
           placeholder={t("auth.login.emailPlaceholder")}
           formatError={translateFieldError}
@@ -44,7 +43,7 @@ export const EmailPasswordForm = () => {
           onSubmitEditing={onSubmit}
           editable={!isSubmitting}
         />
-        <View className="gap-2 pt-2 pb-4">
+        <View className="gap-2 pt-2">
           {errorKey ? (
             <Text accessibilityRole="alert" variant="caption" tone="danger">
               {t(errorKey)}
@@ -57,7 +56,7 @@ export const EmailPasswordForm = () => {
             variant="fill"
           />
         </View>
-      </AppCard>
+      </View>
     </View>
   );
 };

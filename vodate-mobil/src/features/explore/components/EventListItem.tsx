@@ -1,6 +1,4 @@
-import { View } from "react-native";
-
-import { Text } from "@src/shared/ui";
+import { AppCard, Text } from "@src/shared/ui";
 
 import type { ExploreEvent } from "../types";
 import { EventVoteSides } from "./EventVoteSides";
@@ -15,7 +13,7 @@ export const EventListItem: React.FC<EventListItemProps> = ({
   event,
   onOpenLink,
 }) => (
-  <View className="gap-3 bg-surface p-4">
+  <AppCard className="gap-3 border border-border">
     {event.title ? (
       <Text variant="heading" accessibilityRole="header">
         {event.title}
@@ -23,5 +21,5 @@ export const EventListItem: React.FC<EventListItemProps> = ({
     ) : null}
     <EventVoteSides event={event} />
     <TweetCard tweet={event.tweet} onOpenLink={onOpenLink} />
-  </View>
+  </AppCard>
 );

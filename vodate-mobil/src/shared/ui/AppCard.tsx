@@ -8,7 +8,7 @@ export interface AppCardProps extends ViewProps {
 
 export const AppCard = ({ className, style, ...rest }: AppCardProps) => (
   <View
-    className={cn("rounded-[26px] bg-app-card p-4", className)}
+    className={cn("rounded-2xl bg-app-card p-4", className)}
     style={[styles.card, style]}
     {...rest}
   />

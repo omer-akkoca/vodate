@@ -5,72 +5,80 @@ import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
 import { Text } from "./Text";
 
-const ICON_SIZE = 22;
+const ICON_SIZE = 20;
 const CHEVRON_SIZE = 16;
 
-/** Read-only row that looks like a `TextField` and opens a picker on press. */
+/** Read-only boxed input that looks like a `TextField` and opens a picker. */
 export interface SelectFieldProps {
-  /** Leading icon, decorative only (primary tint). */
+  /** Leading icon, decorative only. */
   icon: SymbolViewProps["name"];
-  /** Not rendered; used as the row's accessibility label. */
+  /** Shown above the box and used as the row's accessibility label. */
   label: string;
+  /** Keeps `label` for accessibility but doesn't render it. */
+  hideLabel?: boolean;
   placeholder: string;
   value: string | null;
   onPress: () => void;
   disabled?: boolean;
-  /** Inset hairline under the row, for grouping fields in an `AppCard`. */
-  showDivider?: boolean;
 }
 
 export const SelectField: React.FC<SelectFieldProps> = ({
   icon,
   label,
+  hideLabel = false,
   placeholder,
   value,
   onPress,
   disabled = false,
-  showDivider = false,
 }) => {
   const { colors } = useColorScheme();
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityValue={{ text: value ?? placeholder }}
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      className={cn(
-        "flex-row items-center gap-4 active:opacity-60",
-        disabled && "opacity-50",
-      )}
-    >
-      <SymbolView name={icon} size={ICON_SIZE} tintColor={colors.primary} />
-      <View
-        className={cn(
-          "min-h-14 flex-1 flex-row items-center gap-4 py-2",
-          showDivider && "border-separator",
-        )}
-        style={showDivider ? styles.divider : undefined}
-      >
+    <View className={cn("gap-1.5", disabled && "opacity-50")}>
+      {hideLabel ? null : (
         <Text
-          tone={value ? "default" : "tertiary"}
+          variant="label"
+          tone="inputLabel"
+          importantForAccessibility="no"
+          accessibilityElementsHidden
+        >
+          {label}
+        </Text>
+      )}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityValue={{ text: value ?? placeholder }}
+        accessibilityState={{ disabled }}
+        disabled={disabled}
+        onPress={onPress}
+        className="h-14 flex-row items-center gap-3 rounded-[14px] border border-input-border bg-input-bg px-4 active:opacity-60"
+        style={styles.box}
+      >
+        <SymbolView
+          name={icon}
+          size={ICON_SIZE}
+          tintColor={colors["input-icon-prefix"]}
+        />
+        <Text
           numberOfLines={1}
-          className="flex-1"
+          className={cn(
+            "flex-1",
+            value ? "text-input-text" : "text-input-placeholder",
+          )}
         >
           {value ?? placeholder}
         </Text>
         <SymbolView
           name={{ ios: "chevron.down", android: "keyboard_arrow_down" }}
           size={CHEVRON_SIZE}
-          tintColor={colors["foreground-secondary"]}
+          tintColor={colors["input-icon-suffix"]}
         />
-      </View>
-    </Pressable>
+      </Pressable>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  divider: { borderBottomWidth: StyleSheet.hairlineWidth },
+  box: { borderCurve: "continuous" },
 });

@@ -43,7 +43,7 @@ export const ProfileScreen = () => {
     <ScrollView
       className="flex-1 bg-background"
       contentContainerClassName="flex-grow gap-8 px-6 pb-8"
-      contentContainerStyle={{ paddingTop: insets.top + 32 }}
+      contentContainerStyle={{ paddingTop: insets.top }}
     >
       <View className="items-center gap-4">
         <Avatar

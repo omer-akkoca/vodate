@@ -6,7 +6,8 @@ export type ColorToken =
   // Grouped list / card background (iOS secondarySystemGroupedBackground).
   | "app-card"
   | "foreground"
-  // Text hierarchy (iOS label levels): 60% / 30% / 18% opacity.
+  // Text hierarchy: label / label-secondary / label-tertiary are solid;
+  // quaternary keeps an alpha (18%).
   | "foreground-secondary"
   | "foreground-tertiary"
   | "foreground-quaternary"
@@ -16,8 +17,14 @@ export type ColorToken =
   | "primary"
   | "primary-foreground"
   | "danger"
-  // Text input placeholder (TextField); iOS placeholderText, alpha per scheme.
+  // Boxed inputs (TextField / SelectField).
+  | "input-bg"
+  | "input-border"
+  | "input-text"
   | "input-placeholder"
+  | "input-label"
+  | "input-icon-prefix"
+  | "input-icon-suffix"
   // Home cards, scheme-independent: mid-tone pastels with white labels.
   | "card-matches"
   | "card-monthly"
@@ -30,23 +37,41 @@ type CardToken = Extract<ColorToken, `card-${string}`>;
 type InputToken = Extract<ColorToken, `input${string}`>;
 type TextToken = Extract<ColorToken, `foreground${string}`>;
 
+// Neutral base per scheme; input tokens reuse these so shared values are
+// defined once.
+const neutralLight = {
+  background: "#F7F7F5",
+  surface: "#FFFFFF",
+  border: "#E7E5E4",
+  label: "#1C1917",
+  labelSecondary: "#57534E",
+  labelTertiary: "#736D68",
+};
+
+const neutralDark = {
+  background: "#0E0E10",
+  surface: "#18181B",
+  border: "#2A2A2E",
+  label: "#F5F5F4",
+  labelSecondary: "#A8A29E",
+  labelTertiary: "#8F8A85",
+};
+
 // 8-digit hex (#RRGGBBAA): alpha is used as-is in raw RN styles; className
 // alpha comes from tailwind.config.js.
 const textLight: Record<TextToken, string> = {
-  foreground: "#000000",
-  "foreground-secondary": "#3C3C4399",
-  "foreground-tertiary": "#3C3C434C",
+  foreground: neutralLight.label,
+  "foreground-secondary": neutralLight.labelSecondary,
+  "foreground-tertiary": neutralLight.labelTertiary,
   "foreground-quaternary": "#3C3C432E",
 };
 
 const textDark: Record<TextToken, string> = {
-  foreground: "#FFFFFF",
-  "foreground-secondary": "#EBEBF599",
-  "foreground-tertiary": "#EBEBF54C",
+  foreground: neutralDark.label,
+  "foreground-secondary": neutralDark.labelSecondary,
+  "foreground-tertiary": neutralDark.labelTertiary,
   "foreground-quaternary": "#EBEBF52E",
 };
-
-const LIGHT_BACKGROUND = "#F2F2F7";
 
 const card: Record<CardToken, string> = {
   "card-matches": "#9B8AE6",
@@ -56,19 +81,31 @@ const card: Record<CardToken, string> = {
 };
 
 const inputLight: Record<InputToken, string> = {
-  "input-placeholder": "#3C3C434C",
+  "input-bg": neutralLight.surface,
+  "input-border": neutralLight.border,
+  "input-text": neutralLight.label,
+  "input-placeholder": "#8A847F",
+  "input-label": neutralLight.labelSecondary,
+  "input-icon-prefix": neutralLight.labelTertiary,
+  "input-icon-suffix": neutralLight.labelSecondary,
 };
 
 const inputDark: Record<InputToken, string> = {
-  "input-placeholder": "#EBEBF54C",
+  "input-bg": neutralDark.surface,
+  "input-border": neutralDark.border,
+  "input-text": neutralDark.label,
+  "input-placeholder": "#78716C",
+  "input-label": neutralDark.labelSecondary,
+  "input-icon-prefix": neutralDark.labelTertiary,
+  "input-icon-suffix": neutralDark.labelSecondary,
 };
 
 export const colors: Record<ColorScheme, ColorPalette> = {
   light: {
-    background: LIGHT_BACKGROUND,
-    surface: "#FFFFFF",
-    "app-card": "#FFFFFF",
-    border: "#797979",
+    background: neutralLight.background,
+    surface: neutralLight.surface,
+    "app-card": neutralLight.surface,
+    border: neutralLight.border,
     separator: "#3C3C4349",
     primary: "#FF8142",
     "primary-foreground": "#FFFFFF",
@@ -78,10 +115,10 @@ export const colors: Record<ColorScheme, ColorPalette> = {
     ...card,
   },
   dark: {
-    background: "#000000",
-    surface: "#1C1C1E",
-    "app-card": "#1C1C1E",
-    border: "#8D8D93",
+    background: neutralDark.background,
+    surface: neutralDark.surface,
+    "app-card": neutralDark.surface,
+    border: neutralDark.border,
     separator: "#54545899",
     primary: "#FF8142",
     "primary-foreground": "#FFFFFF",

@@ -3,7 +3,6 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
-  AppCard,
   Avatar,
   Button,
   SelectSheetField,
@@ -56,12 +55,11 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
           disabled={form.isSaving}
         />
 
-        <AppCard className="py-0">
+        <View className="gap-4">
           <TextField
             control={form.control}
             name="displayName"
             icon={{ ios: "person", android: "person" }}
-            showDivider
             label={t("profile.edit.displayNameLabel")}
             placeholder={t("profile.edit.displayNamePlaceholder")}
             formatError={translateError}
@@ -75,7 +73,6 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
             control={form.control}
             name="phone"
             icon={{ ios: "phone", android: "call" }}
-            showDivider
             label={t("profile.edit.phoneLabel")}
             placeholder={t("profile.edit.phonePlaceholder")}
             formatError={translateError}
@@ -98,7 +95,7 @@ export const EditProfileForm: React.FC<EditProfileFormProps> = ({
             onChange={form.selectProvince}
             disabled={form.isSaving}
           />
-        </AppCard>
+        </View>
       </ScrollView>
 
       <View

@@ -3,7 +3,7 @@ import { Pressable } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
-import { Text } from "@src/shared/ui";
+import { AppCard, Text } from "@src/shared/ui";
 
 interface GenderOptionProps {
   label: string;
@@ -26,19 +26,25 @@ export const GenderOption: React.FC<GenderOptionProps> = ({
       accessibilityState={{ checked: selected }}
       accessibilityLabel={label}
       onPress={onPress}
-      className={cn(
-        "size-36 items-center justify-center gap-2 rounded-full active:opacity-80",
-        selected ? "bg-primary" : "border-2 border-border bg-background",
-      )}
+      className="rounded-full active:opacity-80"
     >
-      <SymbolView
-        name={icon}
-        size={48}
-        tintColor={selected ? colors["primary-foreground"] : colors.foreground}
-      />
-      <Text variant="button" tone={selected ? "onPrimary" : "default"}>
-        {label}
-      </Text>
+      <AppCard
+        className={cn(
+          "size-36 items-center justify-center gap-2 rounded-full border-2 p-0",
+          selected ? "border-primary bg-primary" : "border-border",
+        )}
+      >
+        <SymbolView
+          name={icon}
+          size={48}
+          tintColor={
+            selected ? colors["primary-foreground"] : colors.foreground
+          }
+        />
+        <Text variant="button" tone={selected ? "onPrimary" : "default"}>
+          {label}
+        </Text>
+      </AppCard>
     </Pressable>
   );
 };

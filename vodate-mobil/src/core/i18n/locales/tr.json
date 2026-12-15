@@ -88,7 +88,7 @@
     },
     "monthlyTop": {
       "title": "{{month}} Ayının Haklıları",
-      "rank": "{{rank}}.",
+      "subtitle": "Her ayın en haklısı Amazon'dan 500 TL'lik hediye çekinin sahibi oluyor!",
       "username": "@{{username}}",
       "points": "{{points}} puan",
       "avatarLabel": "{{username}} profil fotoğrafı",

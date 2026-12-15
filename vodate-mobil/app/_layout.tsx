@@ -70,7 +70,8 @@ function RootNavigator() {
               contentStyle: { backgroundColor: colors.surface },
             }}
           />
-          <Stack.Screen name="monthly-top" options={detailScreenOptions} />
+          {/* No native header: the screen draws its own floating back button. */}
+          <Stack.Screen name="monthly-top" />
           {/* No native header: the screen draws its own floating back button. */}
           <Stack.Screen name="city-top" />
           <Stack.Screen

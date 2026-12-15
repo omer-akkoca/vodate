@@ -88,7 +88,7 @@
     },
     "monthlyTop": {
       "title": "{{month}}'s Most Right",
-      "rank": "{{rank}}.",
+      "subtitle": "Each month's most right wins a 500 TL Amazon gift card!",
       "username": "@{{username}}",
       "points": "{{points}} pts",
       "avatarLabel": "{{username}}'s profile photo",

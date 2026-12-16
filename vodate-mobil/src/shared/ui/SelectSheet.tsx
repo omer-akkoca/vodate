@@ -1,15 +1,14 @@
 import { FlashList } from "@shopify/flash-list";
 import { SymbolView } from "expo-symbols";
 import { ActivityIndicator, Pressable, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
 import { useSelectSheet } from "@src/shared/hooks/useSelectSheet";
 import { cn } from "@src/shared/lib/cn";
 import type { SelectOption } from "@src/shared/lib/selectSheetStore";
 
-import { AppCard } from "./AppCard";
 import { Button } from "./Button";
+import { StickyFooter } from "./StickyFooter";
 import { Text } from "./Text";
 import { TextField } from "./TextField";
 
@@ -44,7 +43,6 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
   onSave,
 }) => {
   const { colors } = useColorScheme();
-  const insets = useSafeAreaInsets();
   const sheet = useSelectSheet(items, initialId);
 
   const save = () => {
@@ -119,16 +117,13 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
         />
       )}
 
-      <AppCard
-        className="rounded-none border-t border-border shadow-sm"
-        style={{ paddingBottom: insets.bottom + 16 }}
-      >
+      <StickyFooter>
         <Button
           label={labels.save}
           onPress={save}
           disabled={sheet.selectedId === null}
         />
-      </AppCard>
+      </StickyFooter>
     </View>
   );
 };

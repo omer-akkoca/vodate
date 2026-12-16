@@ -20,6 +20,8 @@ interface SideVoteOptionProps {
   name: string;
   /** Present once the user has voted. */
   result: SideResult | null;
+  /** Most-voted side; highlighted in primary once results are shown. */
+  isWinner: boolean;
   disabled: boolean;
   onPress: () => void;
 }
@@ -27,6 +29,7 @@ interface SideVoteOptionProps {
 export const SideVoteOption: React.FC<SideVoteOptionProps> = ({
   name,
   result,
+  isWinner,
   disabled,
   onPress,
 }) => {
@@ -40,6 +43,7 @@ export const SideVoteOption: React.FC<SideVoteOptionProps> = ({
 
   const fillStyle = useAnimatedStyle(() => ({ width: `${fill.value}%` }));
   const isMyVote = result?.isMyVote ?? false;
+  const isLeading = result !== null && isWinner;
 
   return (
     <Pressable
@@ -49,7 +53,7 @@ export const SideVoteOption: React.FC<SideVoteOptionProps> = ({
       onPress={onPress}
       className={cn(
         "min-h-12 w-full justify-center overflow-hidden rounded-[10px] border bg-background active:opacity-70",
-        isMyVote ? "border-primary" : "border-border",
+        isLeading ? "border-primary" : "border-border",
         disabled && !result && "opacity-50",
       )}
     >
@@ -57,7 +61,7 @@ export const SideVoteOption: React.FC<SideVoteOptionProps> = ({
         <Animated.View
           className={cn(
             "absolute bottom-0 left-0 top-0",
-            isMyVote ? "bg-primary/25" : "bg-foreground/10",
+            isLeading ? "bg-primary/25" : "bg-foreground/10",
           )}
           style={fillStyle}
         />
@@ -68,21 +72,21 @@ export const SideVoteOption: React.FC<SideVoteOptionProps> = ({
             <SymbolView
               name={{ ios: "checkmark.circle.fill", android: "check_circle" }}
               size={18}
-              tintColor={colors.primary}
+              tintColor={isLeading ? colors.primary : colors.foreground}
             />
           ) : null}
           <Text
             numberOfLines={2}
-            tone={isMyVote ? "primary" : "default"}
-            className={cn("shrink font-medium", isMyVote && "font-semibold")}
+            tone={isLeading ? "primary" : "default"}
+            className={cn("shrink font-medium", isLeading && "font-semibold")}
           >
             {name}
           </Text>
         </View>
         {result ? (
           <Text
-            tone={isMyVote ? "primary" : "secondary"}
-            className={cn("font-medium", isMyVote && "font-semibold")}
+            tone={isLeading ? "primary" : "secondary"}
+            className={cn("font-medium", isLeading && "font-semibold")}
           >
             {formatPercent(result.percentage)}
           </Text>

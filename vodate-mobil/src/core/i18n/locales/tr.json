@@ -74,6 +74,13 @@
     }
   },
   "home": {
+    "header": {
+      "brand": "vodate",
+      "notifications": "Bildirimler"
+    },
+    "notifications": {
+      "empty": "Henüz bildirimin yok."
+    },
     "welcome": "Hoş geldin, {{name}}",
     "welcomeNoName": "Hoş geldin",
     "cards": {
@@ -84,7 +91,8 @@
     "pages": {
       "matches": "Eşleşmelerim",
       "monthlyTop": "Ayın haklıları",
-      "cityTop": "Şehrin en haklıları"
+      "cityTop": "Şehrin en haklıları",
+      "notifications": "Bildirimler"
     },
     "monthlyTop": {
       "title": "{{month}} Ayının Haklıları",
@@ -132,8 +140,7 @@
       "gender": "Cinsiyet",
       "genders": {
         "female": "Kadın",
-        "male": "Erkek",
-        "other": "Diğer"
+        "male": "Erkek"
       },
       "ageRange": "Yaş aralığı",
       "ageMin": "En az",
@@ -141,6 +148,10 @@
       "agePlus": "{{age}}+",
       "reset": "Sıfırla",
       "apply": "Uygula",
+      "filterPrompt": {
+        "title": "Lütfen filtre seç",
+        "description": "Eşleşmeler kategori uyumuna göre bulunur. Seninle aynı düşünenleri görmek için en az bir kategori seç."
+      },
       "pickFilter": "Filtre seç",
       "overall": "genel uyum",
       "common_one": "{{formatted}} ortak oy",
@@ -148,7 +159,10 @@
       "username": "@{{username}}",
       "avatarLabel": "@{{username}} profil fotoğrafı",
       "rowLabel": "@{{username}}, {{overall}} genel uyum, {{common}}",
-      "empty": "Bu filtrelere uyan kimse yok.",
+      "empty": {
+        "title": "Uyan kimse bulunamadı",
+        "description": "Bu filtrelere uyan kimse yok. Eşikleri düşürmeyi ya da yaş aralığını genişletmeyi dene."
+      },
       "errors": {
         "thresholdsEmpty": "En az bir kategori için eşik seçmelisin",
         "gendersEmpty": "En az bir cinsiyet seçmelisin",
@@ -240,7 +254,10 @@
     "next": "İleri"
   },
   "explore": {
-    "empty": "Henüz yayınlanmış bir tartışma yok",
+    "empty": {
+      "title": "Hepsini oyladın!",
+      "description": "Şu an gündemdeki tüm tartışmalarda tarafını seçtin."
+    },
     "error": "Tartışmalar yüklenemedi",
     "tweet": {
       "edited": "Düzenlendi",
@@ -254,6 +271,8 @@
       }
     },
     "vote": {
+      "prompt": "Haklı bulduğun tarafı seç",
+      "saved": "Oyun kaydedildi",
       "total_one": "{{value}} oy",
       "total_other": "{{value}} oy",
       "closed": "Oylama kapandı",

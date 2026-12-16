@@ -4,6 +4,7 @@ import {
   defaultMatchFilters,
   getNextMatchesPage,
   hasThreshold,
+  isMatchGender,
   MATCHES_PAGE_SIZE,
   toFindMatchesParams,
   toThreshold,
@@ -58,10 +59,10 @@ describe("toFindMatchesParams", () => {
 
   it("keeps the server's gender order", () => {
     const params = toFindMatchesParams(
-      filters({ genders: ["other", "female"] }),
+      filters({ genders: ["male", "female"] }),
       0,
     );
-    expect(params.p_genders).toEqual(["female", "other"]);
+    expect(params.p_genders).toEqual(["female", "male"]);
   });
 
   it("maps the slider's top stop to the server maximum", () => {
@@ -88,5 +89,16 @@ describe("getNextMatchesPage", () => {
     const pages = [page(MATCHES_PAGE_SIZE), page(4)];
     expect(getNextMatchesPage(pages[1], pages)).toBeUndefined();
     expect(getNextMatchesPage(page(0), [page(0)])).toBeUndefined();
+  });
+});
+
+describe("isMatchGender", () => {
+  it.each([
+    ["female", true],
+    ["male", true],
+    ["other", false],
+    ["x", false],
+  ])("%p → %p", (value, expected) => {
+    expect(isMatchGender(value)).toBe(expected);
   });
 });

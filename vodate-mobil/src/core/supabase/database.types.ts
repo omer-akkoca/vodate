@@ -63,8 +63,9 @@ export type Database = {
           updated_at: string
           voting_closed_at: string | null
           voting_open: boolean
+          total_votes: number | null
         }
-        ComputedFields: never
+        ComputedFields: "total_votes"
         Insert: {
           category_id?: number | null
           created_at?: string
@@ -498,6 +499,15 @@ export type Database = {
           p_title: string
         }
         Returns: undefined
+      }
+      total_votes: {
+        Args: {
+          e: Omit<
+            Database["public"]["Tables"]["events"]["Row"],
+            Database["public"]["Tables"]["events"]["ComputedFields"]
+          >
+        }
+        Returns: number
       }
     }
     Enums: {

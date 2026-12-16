@@ -15,11 +15,13 @@ import type {
 
 const TWEET_MEDIA_BUCKET = "tweet-media";
 
-// Event → its sides and its tweet → the tweet's media; everything a card needs.
+// Event → its category, total vote count (computed field), its sides and its
+// tweet → the tweet's media; everything a card needs.
 // `!inner` keeps only events that have a tweet. FK hint: `votes` links both
 // `events` and `sides`, which would otherwise make the `sides` embed ambiguous.
 const EVENT_CARD_SELECT = `
-  id, title, summary, created_at, voting_open,
+  id, title, summary, created_at, voting_open, total_votes,
+  category:categories(name, emoji),
   sides!sides_event_id_fkey(id, name, position),
   tweets!inner(
     id, url, text, tweeted_at,

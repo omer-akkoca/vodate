@@ -14,12 +14,19 @@ export const EventListItem: React.FC<EventListItemProps> = ({
   onOpenLink,
 }) => (
   <AppCard className="gap-3 border border-border">
+    {event.category ? (
+      <Text variant="label" tone="secondary" numberOfLines={1}>
+        {event.category.emoji
+          ? `${event.category.emoji} ${event.category.name}`
+          : event.category.name}
+      </Text>
+    ) : null}
     {event.title ? (
       <Text variant="heading" accessibilityRole="header">
         {event.title}
       </Text>
     ) : null}
-    <EventVoteSides event={event} />
     <TweetCard tweet={event.tweet} onOpenLink={onOpenLink} />
+    <EventVoteSides event={event} />
   </AppCard>
 );

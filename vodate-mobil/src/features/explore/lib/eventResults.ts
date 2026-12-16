@@ -1,4 +1,4 @@
-import type { EventResults, SideResultRow } from "../types";
+import type { EventResults, SideResult, SideResultRow } from "../types";
 
 /** Card-ready vote results ordered by `position`, with the total vote count. */
 export const toEventResults = (
@@ -20,4 +20,25 @@ export const toEventResults = (
     sides,
     totalVotes: sides.reduce((sum, side) => sum + side.voteCount, 0),
   };
+};
+
+/**
+ * The side with the most votes. `null` when nobody has voted or the lead is
+ * shared.
+ */
+export const getWinningSideId = (
+  sides: readonly Pick<SideResult, "sideId" | "voteCount">[],
+): string | null => {
+  let winner: Pick<SideResult, "sideId" | "voteCount"> | null = null;
+  let isTie = false;
+  for (const side of sides) {
+    if (!winner || side.voteCount > winner.voteCount) {
+      winner = side;
+      isTie = false;
+    } else if (side.voteCount === winner.voteCount) {
+      isTie = true;
+    }
+  }
+  if (!winner || winner.voteCount === 0 || isTie) return null;
+  return winner.sideId;
 };

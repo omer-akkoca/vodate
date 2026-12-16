@@ -74,6 +74,13 @@
     }
   },
   "home": {
+    "header": {
+      "brand": "vodate",
+      "notifications": "Notifications"
+    },
+    "notifications": {
+      "empty": "You have no notifications yet."
+    },
     "welcome": "Welcome, {{name}}",
     "welcomeNoName": "Welcome",
     "cards": {
@@ -84,7 +91,8 @@
     "pages": {
       "matches": "My matches",
       "monthlyTop": "This month's most right",
-      "cityTop": "Your city's most right"
+      "cityTop": "Your city's most right",
+      "notifications": "Notifications"
     },
     "monthlyTop": {
       "title": "{{month}}'s Most Right",
@@ -132,8 +140,7 @@
       "gender": "Gender",
       "genders": {
         "female": "Female",
-        "male": "Male",
-        "other": "Other"
+        "male": "Male"
       },
       "ageRange": "Age range",
       "ageMin": "Minimum",
@@ -141,6 +148,10 @@
       "agePlus": "{{age}}+",
       "reset": "Reset",
       "apply": "Apply",
+      "filterPrompt": {
+        "title": "Please choose a filter",
+        "description": "Matches are based on category agreement. Pick at least one category to see people who think like you."
+      },
       "pickFilter": "Choose filters",
       "overall": "overall",
       "common_one": "{{formatted}} shared vote",
@@ -148,7 +159,10 @@
       "username": "@{{username}}",
       "avatarLabel": "@{{username}}'s profile photo",
       "rowLabel": "@{{username}}, {{overall}} overall, {{common}}",
-      "empty": "No one matches these filters.",
+      "empty": {
+        "title": "No matches found",
+        "description": "No one matches these filters. Try lowering the thresholds or widening the age range."
+      },
       "errors": {
         "thresholdsEmpty": "Set a threshold for at least one category",
         "gendersEmpty": "Select at least one gender",
@@ -240,7 +254,10 @@
     "next": "Next"
   },
   "explore": {
-    "empty": "No published debates yet",
+    "empty": {
+      "title": "You're all caught up!",
+      "description": "You've picked a side in every debate that's trending right now."
+    },
     "error": "Couldn't load debates",
     "tweet": {
       "edited": "Edited",
@@ -254,6 +271,8 @@
       }
     },
     "vote": {
+      "prompt": "Pick the side you think is right",
+      "saved": "Your vote was saved",
       "total_one": "{{value}} vote",
       "total_other": "{{value}} votes",
       "closed": "Voting closed",

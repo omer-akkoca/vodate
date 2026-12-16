@@ -12,6 +12,8 @@ const makeEvent = (id: string): ExploreEvent => ({
   id,
   title: null,
   summary: null,
+  category: null,
+  totalVotes: 0,
   sides: [],
   votingOpen: true,
   tweet: {

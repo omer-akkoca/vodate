@@ -47,7 +47,8 @@ export interface Leaderboard {
   me: LeaderboardEntry | null;
 }
 
-export type Gender = Enums<"gender">;
+/** Genders the match filter offers; "other" can't be chosen in the app. */
+export type Gender = Exclude<Enums<"gender">, "other">;
 
 /** A category users can set a match threshold for. */
 export type Category = Pick<Tables<"categories">, "slug" | "name" | "emoji">;

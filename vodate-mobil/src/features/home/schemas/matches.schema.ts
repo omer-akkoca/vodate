@@ -5,6 +5,7 @@ import { Constants } from "@src/core/supabase/database.types";
 import {
   AGE_SLIDER_MAX,
   AGE_SLIDER_MIN,
+  isMatchGender,
   THRESHOLD_MAX,
 } from "../lib/matchFilters";
 
@@ -44,7 +45,12 @@ export const matchFiltersSchema = z
       z.string(),
       z.number().int().min(1).max(THRESHOLD_MAX),
     ),
-    genders: z.array(z.enum(Constants.public.Enums.gender)).min(1),
+    // Older saves may still hold "other"; drop it, and the whole save if
+    // nothing is left.
+    genders: z
+      .array(z.enum(Constants.public.Enums.gender))
+      .transform((genders) => genders.filter(isMatchGender))
+      .refine((genders) => genders.length > 0),
     minAge: ageSchema,
     maxAge: ageSchema,
   })

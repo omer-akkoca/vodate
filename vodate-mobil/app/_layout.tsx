@@ -70,9 +70,8 @@ function RootNavigator() {
               contentStyle: { backgroundColor: colors.surface },
             }}
           />
-          {/* No native header: the screen draws its own floating back button. */}
-          <Stack.Screen name="monthly-top" />
-          {/* No native header: the screen draws its own floating back button. */}
+          <Stack.Screen name="monthly-top" options={detailScreenOptions} />
+          {/* No native header: the screen draws its own back button. */}
           <Stack.Screen name="city-top" />
           <Stack.Screen
             name="city-champion"
@@ -84,6 +83,7 @@ function RootNavigator() {
             }}
           />
           <Stack.Screen name="profile/edit" options={detailScreenOptions} />
+          <Stack.Screen name="notifications" options={detailScreenOptions} />
         </Stack.Protected>
         <Stack.Protected guard={isReady && needsOnboarding}>
           <Stack.Screen name="onboarding" />

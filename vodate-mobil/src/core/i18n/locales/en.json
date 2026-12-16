@@ -132,8 +132,7 @@
       "gender": "Gender",
       "genders": {
         "female": "Female",
-        "male": "Male",
-        "other": "Other"
+        "male": "Male"
       },
       "ageRange": "Age range",
       "ageMin": "Minimum",

@@ -132,8 +132,7 @@
       "gender": "Cinsiyet",
       "genders": {
         "female": "Kadın",
-        "male": "Erkek",
-        "other": "Diğer"
+        "male": "Erkek"
       },
       "ageRange": "Yaş aralığı",
       "ageMin": "En az",

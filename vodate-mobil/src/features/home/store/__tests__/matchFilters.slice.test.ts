@@ -37,8 +37,8 @@ describe("matchFilters slice", () => {
     expect(state.genders).toEqual(["female"]);
     state = reducer(state, actions.genderToggled("female"));
     expect(state.genders).toEqual(["female"]);
-    state = reducer(state, actions.genderToggled("other"));
-    expect(state.genders).toEqual(["female", "other"]);
+    state = reducer(state, actions.genderToggled("male"));
+    expect(state.genders).toEqual(["female", "male"]);
   });
 
   it("clamps and orders the age range", () => {
@@ -75,7 +75,15 @@ describe("parseMatchFilters", () => {
     expect(parseMatchFilters(filters)).toEqual(filters);
   });
 
+  it('drops the retired "other" gender', () => {
+    expect(
+      parseMatchFilters({ ...defaultMatchFilters, genders: ["other", "male"] })
+        ?.genders,
+    ).toEqual(["male"]);
+  });
+
   it.each([
+    ['only "other"', { ...defaultMatchFilters, genders: ["other"] }],
     ["min above max", { ...defaultMatchFilters, minAge: 40, maxAge: 30 }],
     ["no genders", { ...defaultMatchFilters, genders: [] }],
     ["unknown gender", { ...defaultMatchFilters, genders: ["x"] }],

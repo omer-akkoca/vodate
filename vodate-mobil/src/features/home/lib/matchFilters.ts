@@ -9,7 +9,11 @@ export const AGE_SERVER_MAX = 120;
 /** `find_matches` returns this many rows per page. */
 export const MATCHES_PAGE_SIZE = 10;
 
-export const ALL_GENDERS: readonly Gender[] = ["female", "male", "other"];
+/** Genders the match filter offers, in the server's enum order. */
+export const ALL_GENDERS: readonly Gender[] = ["female", "male"];
+
+export const isMatchGender = (value: string): value is Gender =>
+  (ALL_GENDERS as readonly string[]).includes(value);
 
 export const defaultMatchFilters: MatchFilters = {
   thresholds: {},

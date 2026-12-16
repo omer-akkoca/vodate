@@ -15,6 +15,10 @@ export const toExploreEvent = (
     id: row.id,
     title: row.title,
     summary: row.summary,
+    category: row.category
+      ? { name: row.category.name, emoji: row.category.emoji }
+      : null,
+    totalVotes: row.total_votes ?? 0,
     sides: toEventSides(row.sides),
     votingOpen: row.voting_open,
     tweet: {

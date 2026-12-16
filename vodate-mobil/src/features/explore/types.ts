@@ -39,10 +39,14 @@ export type TweetRow = Pick<
 
 export type SideRow = Pick<Tables<"sides">, "id" | "name" | "position">;
 
+export type CategoryRow = Pick<Tables<"categories">, "name" | "emoji">;
+
 export type ExploreEventRow = Pick<
   Tables<"events">,
-  "id" | "title" | "summary" | "created_at" | "voting_open"
+  "id" | "title" | "summary" | "created_at" | "voting_open" | "total_votes"
 > & {
+  /** `null` when the event has no category or it is inactive (RLS). */
+  category: CategoryRow | null;
   sides: SideRow[];
   tweets: TweetRow[];
 };
@@ -83,10 +87,18 @@ export interface EventSide {
   name: string;
 }
 
+export interface EventCategory {
+  name: string;
+  emoji: string | null;
+}
+
 export interface ExploreEvent {
   id: string;
   title: string | null;
   summary: string | null;
+  category: EventCategory | null;
+  /** Total votes at fetch time; visible before the user votes. */
+  totalVotes: number;
   /** Ordered by `position`. */
   sides: EventSide[];
   votingOpen: boolean;

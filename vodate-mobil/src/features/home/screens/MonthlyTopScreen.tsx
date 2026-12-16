@@ -5,7 +5,6 @@ import { ActivityIndicator, View } from "react-native";
 import { useColorScheme } from "@src/core/theme";
 import { Text } from "@src/shared/ui";
 
-import { FloatingBackButton } from "../components/FloatingBackButton";
 import { LeaderboardRow } from "../components/LeaderboardRow";
 import { MonthlyChampionCard } from "../components/MonthlyChampionCard";
 import { useMonthlyLeaderboard } from "../hooks/useMonthlyLeaderboard";
@@ -20,7 +19,7 @@ export const MonthlyTopScreen = () => {
   const [champion, ...rest] = top;
 
   const header = (
-    <View className="mb-4 gap-6 pt-14">
+    <View className="mb-4 gap-6">
       {monthName ? (
         <View className="gap-2">
           <Text variant="title" className="text-center">
@@ -39,7 +38,6 @@ export const MonthlyTopScreen = () => {
     return (
       <View className="flex-1 items-center justify-center bg-background">
         <ActivityIndicator color={colors.primary} />
-        <FloatingBackButton />
       </View>
     );
   }
@@ -50,7 +48,6 @@ export const MonthlyTopScreen = () => {
         <Text tone="secondary" align="center">
           {t("home.monthlyTop.error")}
         </Text>
-        <FloatingBackButton />
       </View>
     );
   }
@@ -85,7 +82,6 @@ export const MonthlyTopScreen = () => {
           ) : null
         }
       />
-      <FloatingBackButton />
     </View>
   );
 };

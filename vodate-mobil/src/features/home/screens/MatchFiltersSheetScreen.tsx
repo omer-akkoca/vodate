@@ -31,16 +31,10 @@ export const MatchFiltersSheetScreen = () => {
 
   return (
     <View className="flex-1 bg-surface">
-      {/*
-        iOS formSheet resizes a ScrollView it finds natively (react-native-screens),
-        ignoring Yoga. The non-collapsable wrapper keeps the ScrollView from being a
-        direct child of the sheet container; the empty spacer keeps it off the
-        first-subview path. Together they turn that resize off, so the layout below
-        is used as-is. Don't remove either.
-      */}
       <View collapsable={false} />
       <View collapsable={false} className="flex-1">
         <ScrollView
+          nestedScrollEnabled
           className="flex-1"
           contentContainerClassName="gap-8 px-6 pt-8 pb-10"
         >

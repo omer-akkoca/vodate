@@ -1,6 +1,7 @@
 import { FlashList } from "@shopify/flash-list";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Platform, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
 import { Text } from "@src/shared/ui";
@@ -16,6 +17,9 @@ export const ExploreScreen = () => {
   const { t } = useTranslation();
   const { colors } = useColorScheme();
   const openLink = useOpenLink();
+  const insets = useSafeAreaInsets();
+  // iOS applies the top inset via contentInsetAdjustmentBehavior; Android has no equivalent.
+  const topInset = Platform.OS === "android" ? insets.top : 0;
   const {
     events,
     isLoading,
@@ -72,7 +76,10 @@ export const ExploreScreen = () => {
         refreshing={isRefreshing}
         onRefresh={refresh}
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ paddingHorizontal: 16 }}
+        contentContainerStyle={{
+          paddingHorizontal: 16,
+          paddingTop: topInset + 16,
+        }}
         ListFooterComponent={
           isFetchingNextPage ? (
             <ActivityIndicator className="my-6" color={colors.primary} />

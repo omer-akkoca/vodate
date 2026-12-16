@@ -240,7 +240,10 @@
     "next": "Next"
   },
   "explore": {
-    "empty": "No published debates yet",
+    "empty": {
+      "title": "You're all caught up!",
+      "description": "You've picked a side in every debate that's trending right now."
+    },
     "error": "Couldn't load debates",
     "tweet": {
       "edited": "Edited",

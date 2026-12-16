@@ -6,6 +6,7 @@ import { useColorScheme } from "@src/core/theme";
 import { Text } from "@src/shared/ui";
 
 import { EventListItem } from "../components/EventListItem";
+import { ExploreEmptyState } from "../components/ExploreEmptyState";
 import { useOpenLink } from "../hooks/useOpenLink";
 import { usePublishedEvents } from "../hooks/usePublishedEvents";
 
@@ -43,6 +44,20 @@ export const ExploreScreen = () => {
     );
   }
 
+  if (events.length === 0) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        <ExploreEmptyState
+          title={t("explore.empty.title")}
+          description={t("explore.empty.description")}
+          actionLabel={t("common.actions.retry")}
+          onAction={refresh}
+          isLoading={isRefreshing}
+        />
+      </View>
+    );
+  }
+
   return (
     <View className="flex-1 bg-background">
       <FlashList
@@ -58,11 +73,6 @@ export const ExploreScreen = () => {
         onRefresh={refresh}
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ paddingHorizontal: 16 }}
-        ListEmptyComponent={
-          <Text tone="secondary" align="center" className="mt-10 px-6">
-            {t("explore.empty")}
-          </Text>
-        }
         ListFooterComponent={
           isFetchingNextPage ? (
             <ActivityIndicator className="my-6" color={colors.primary} />

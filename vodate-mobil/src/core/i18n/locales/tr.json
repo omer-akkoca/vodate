@@ -240,7 +240,10 @@
     "next": "İleri"
   },
   "explore": {
-    "empty": "Henüz yayınlanmış bir tartışma yok",
+    "empty": {
+      "title": "Hepsini oyladın!",
+      "description": "Şu an gündemdeki tüm tartışmalarda tarafını seçtin."
+    },
     "error": "Tartışmalar yüklenemedi",
     "tweet": {
       "edited": "Düzenlendi",

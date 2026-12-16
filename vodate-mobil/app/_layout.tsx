@@ -84,6 +84,7 @@ function RootNavigator() {
             }}
           />
           <Stack.Screen name="profile/edit" options={detailScreenOptions} />
+          <Stack.Screen name="notifications" options={detailScreenOptions} />
         </Stack.Protected>
         <Stack.Protected guard={isReady && needsOnboarding}>
           <Stack.Screen name="onboarding" />

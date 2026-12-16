@@ -74,6 +74,13 @@
     }
   },
   "home": {
+    "header": {
+      "brand": "vodate",
+      "notifications": "Notifications"
+    },
+    "notifications": {
+      "empty": "You have no notifications yet."
+    },
     "welcome": "Welcome, {{name}}",
     "welcomeNoName": "Welcome",
     "cards": {
@@ -84,7 +91,8 @@
     "pages": {
       "matches": "My matches",
       "monthlyTop": "This month's most right",
-      "cityTop": "Your city's most right"
+      "cityTop": "Your city's most right",
+      "notifications": "Notifications"
     },
     "monthlyTop": {
       "title": "{{month}}'s Most Right",

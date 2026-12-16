@@ -74,6 +74,13 @@
     }
   },
   "home": {
+    "header": {
+      "brand": "vodate",
+      "notifications": "Bildirimler"
+    },
+    "notifications": {
+      "empty": "Henüz bildirimin yok."
+    },
     "welcome": "Hoş geldin, {{name}}",
     "welcomeNoName": "Hoş geldin",
     "cards": {
@@ -84,7 +91,8 @@
     "pages": {
       "matches": "Eşleşmelerim",
       "monthlyTop": "Ayın haklıları",
-      "cityTop": "Şehrin en haklıları"
+      "cityTop": "Şehrin en haklıları",
+      "notifications": "Bildirimler"
     },
     "monthlyTop": {
       "title": "{{month}} Ayının Haklıları",

@@ -1,12 +1,14 @@
 import { FlashList } from "@shopify/flash-list";
 import { router, Stack } from "expo-router";
+import { SymbolView } from "expo-symbols";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
-import { Button, Text } from "@src/shared/ui";
+import { Button, EmptyState, Text } from "@src/shared/ui";
 
+import { MatchesFilterPrompt } from "../components/MatchesFilterPrompt";
 import { MatchRow } from "../components/MatchRow";
 import { useCategories } from "../hooks/useCategories";
 import { useMatches } from "../hooks/useMatches";
@@ -37,15 +39,25 @@ export const MatchesScreen = () => {
   const header = (
     <Stack.Screen
       options={{
-        headerRight: () => (
-          <Button
-            label={t("home.matches.filter")}
-            variant="text"
-            fullWidth={false}
+        title: t("home.pages.matches"),
+        headerRight: ({ tintColor }) => (
+          <Pressable
             onPress={openFilters}
-            className="h-10 px-2"
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={t("home.matches.filter")}
             testID="matches-filter"
-          />
+          >
+            <SymbolView
+              name={{
+                ios: "line.3.horizontal.decrease",
+                android: "filter_list",
+              }}
+              size={20}
+              weight="semibold"
+              tintColor={tintColor ?? colors.foreground}
+            />
+          </Pressable>
         ),
       }}
     />
@@ -53,19 +65,9 @@ export const MatchesScreen = () => {
 
   if (needsThreshold) {
     return (
-      <View className="flex-1 items-center justify-center gap-4 bg-background px-6">
+      <View className="flex-1 items-center justify-center bg-background">
         {header}
-        <Text variant="heading" align="center">
-          {t("home.pages.matches")}
-        </Text>
-        <Text tone="danger" align="center">
-          {t("home.matches.errors.thresholdsEmpty")}
-        </Text>
-        <Button
-          label={t("home.matches.pickFilter")}
-          fullWidth={false}
-          onPress={openFilters}
-        />
+        <MatchesFilterPrompt onPickFilter={openFilters} />
       </View>
     );
   }
@@ -75,6 +77,20 @@ export const MatchesScreen = () => {
       <View className="flex-1 items-center justify-center bg-background">
         {header}
         <ActivityIndicator color={colors.primary} />
+      </View>
+    );
+  }
+
+  if (matches.length === 0 && !errorKey) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        {header}
+        <EmptyState
+          icon={{ ios: "person.2.slash", android: "group_off" }}
+          title={t("home.matches.empty.title")}
+          description={t("home.matches.empty.description")}
+          testID="matches-empty"
+        />
       </View>
     );
   }
@@ -108,19 +124,12 @@ export const MatchesScreen = () => {
         refreshing={isRefreshing}
         onRefresh={refresh}
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 40 }}
-        ListHeaderComponent={
-          <Text variant="title" className="mb-6">
-            {t("home.pages.matches")}
-          </Text>
-        }
-        ListEmptyComponent={
-          error ?? (
-            <Text tone="secondary" align="center" className="mt-10">
-              {t("home.matches.empty")}
-            </Text>
-          )
-        }
+        contentContainerStyle={{
+          paddingHorizontal: 24,
+          paddingTop: 16,
+          paddingBottom: 40,
+        }}
+        ListEmptyComponent={error}
         ListFooterComponent={
           isFetchingNextPage ? (
             <ActivityIndicator

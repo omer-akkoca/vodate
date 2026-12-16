@@ -148,6 +148,10 @@
       "agePlus": "{{age}}+",
       "reset": "Sıfırla",
       "apply": "Uygula",
+      "filterPrompt": {
+        "title": "Lütfen filtre seç",
+        "description": "Eşleşmeler kategori uyumuna göre bulunur. Seninle aynı düşünenleri görmek için en az bir kategori seç."
+      },
       "pickFilter": "Filtre seç",
       "overall": "genel uyum",
       "common_one": "{{formatted}} ortak oy",
@@ -155,7 +159,10 @@
       "username": "@{{username}}",
       "avatarLabel": "@{{username}} profil fotoğrafı",
       "rowLabel": "@{{username}}, {{overall}} genel uyum, {{common}}",
-      "empty": "Bu filtrelere uyan kimse yok.",
+      "empty": {
+        "title": "Uyan kimse bulunamadı",
+        "description": "Bu filtrelere uyan kimse yok. Eşikleri düşürmeyi ya da yaş aralığını genişletmeyi dene."
+      },
       "errors": {
         "thresholdsEmpty": "En az bir kategori için eşik seçmelisin",
         "gendersEmpty": "En az bir cinsiyet seçmelisin",
@@ -264,6 +271,8 @@
       }
     },
     "vote": {
+      "prompt": "Haklı bulduğun tarafı seç",
+      "saved": "Oyun kaydedildi",
       "total_one": "{{value}} oy",
       "total_other": "{{value}} oy",
       "closed": "Oylama kapandı",
@@ -275,5 +284,3 @@
     }
   }
 }
-      "prompt": "Haklı bulduğun tarafı seç",
-      "saved": "Oyun kaydedildi",

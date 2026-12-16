@@ -148,6 +148,10 @@
       "agePlus": "{{age}}+",
       "reset": "Reset",
       "apply": "Apply",
+      "filterPrompt": {
+        "title": "Please choose a filter",
+        "description": "Matches are based on category agreement. Pick at least one category to see people who think like you."
+      },
       "pickFilter": "Choose filters",
       "overall": "overall",
       "common_one": "{{formatted}} shared vote",
@@ -155,7 +159,10 @@
       "username": "@{{username}}",
       "avatarLabel": "@{{username}}'s profile photo",
       "rowLabel": "@{{username}}, {{overall}} overall, {{common}}",
-      "empty": "No one matches these filters.",
+      "empty": {
+        "title": "No matches found",
+        "description": "No one matches these filters. Try lowering the thresholds or widening the age range."
+      },
       "errors": {
         "thresholdsEmpty": "Set a threshold for at least one category",
         "gendersEmpty": "Select at least one gender",
@@ -264,6 +271,8 @@
       }
     },
     "vote": {
+      "prompt": "Pick the side you think is right",
+      "saved": "Your vote was saved",
       "total_one": "{{value}} vote",
       "total_other": "{{value}} votes",
       "closed": "Voting closed",
@@ -275,5 +284,3 @@
     }
   }
 }
-      "prompt": "Pick the side you think is right",
-      "saved": "Your vote was saved",

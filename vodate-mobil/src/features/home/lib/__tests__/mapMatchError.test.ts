@@ -8,6 +8,7 @@ describe("mapMatchError", () => {
     ["match_threshold_invalid", "home.matches.errors.thresholdInvalid"],
     ["onboarding_required", "home.matches.errors.onboardingRequired"],
     ["not_authenticated", "home.matches.errors.notAuthenticated"],
+    ["matching_disabled", "home.matches.errors.matchingDisabled"],
   ])("maps %s to %s", (message, key) => {
     expect(mapMatchError({ message, code: "P0001" })).toBe(key);
   });

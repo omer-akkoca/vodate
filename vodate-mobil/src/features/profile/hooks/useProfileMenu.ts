@@ -8,6 +8,7 @@ import { useSignOut } from "@src/features/auth";
 import { HELP_CENTER_URL, PRIVACY_POLICY_URL } from "@src/shared/constants";
 
 import type { ProfileMenuItemProps } from "../components/ProfileMenuItem";
+import { useMatchingToggle } from "./useMatchingToggle";
 import { useDarkModeToggle } from "./useThemePreference";
 
 // `showDivider` is decided by the screen from the item's position.
@@ -29,6 +30,7 @@ export const useProfileMenu = (): ProfileMenu => {
   const { t } = useTranslation();
   const signOut = useSignOut();
   const { isDark, setDark } = useDarkModeToggle();
+  const matching = useMatchingToggle();
 
   const confirmSignOut = () => {
     Alert.alert(
@@ -59,6 +61,17 @@ export const useProfileMenu = (): ProfileMenu => {
       label: t("profile.menu.darkMode"),
       toggle: { value: isDark, onValueChange: setDark },
       testID: "profile-dark-mode",
+    },
+    {
+      key: "matching",
+      icon: { ios: "person.2", android: "group" },
+      label: t("profile.menu.matching"),
+      toggle: {
+        value: matching.isEnabled,
+        onValueChange: matching.setEnabled,
+        disabled: !matching.isReady,
+      },
+      testID: "profile-matching",
     },
     {
       key: "privacy-policy",

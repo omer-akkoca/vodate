@@ -163,13 +163,20 @@
         "title": "No matches found",
         "description": "No one matches these filters. Try lowering the thresholds or widening the age range."
       },
+      "disabledAlert": {
+        "title": "Matching is off",
+        "message": "Turn on matching to see your matches. While it's off, nobody sees you in theirs either.",
+        "close": "Close",
+        "enable": "Turn on matching"
+      },
       "errors": {
         "thresholdsEmpty": "Set a threshold for at least one category",
         "gendersEmpty": "Select at least one gender",
         "ageRangeInvalid": "Invalid age range",
         "thresholdInvalid": "Invalid threshold values",
         "onboardingRequired": "Complete your profile first",
-        "notAuthenticated": "Your session has expired"
+        "notAuthenticated": "Your session has expired",
+        "matchingDisabled": "Matching is off. You can turn it on in your profile."
       }
     }
   },
@@ -178,8 +185,12 @@
     "menu": {
       "editProfile": "Edit profile",
       "darkMode": "Dark mode",
+      "matching": "Open to matches",
       "privacyPolicy": "Privacy Policy",
       "helpCenter": "Help Center"
+    },
+    "matching": {
+      "saveFailed": "Couldn't save the setting. Check your connection and try again."
     },
     "edit": {
       "title": "Edit profile",

@@ -163,13 +163,20 @@
         "title": "Uyan kimse bulunamadı",
         "description": "Bu filtrelere uyan kimse yok. Eşikleri düşürmeyi ya da yaş aralığını genişletmeyi dene."
       },
+      "disabledAlert": {
+        "title": "Eşleşmeye kapalısın",
+        "message": "Eşleşmelerini görmek için eşleşmeyi açman gerekiyor. Kapalıyken kimse de seni eşleşmelerinde görmez.",
+        "close": "Kapat",
+        "enable": "Eşleşmeyi aç"
+      },
       "errors": {
         "thresholdsEmpty": "En az bir kategori için eşik seçmelisin",
         "gendersEmpty": "En az bir cinsiyet seçmelisin",
         "ageRangeInvalid": "Yaş aralığı geçersiz",
         "thresholdInvalid": "Eşik değerleri geçersiz",
         "onboardingRequired": "Önce profilini tamamlamalısın",
-        "notAuthenticated": "Oturum süresi doldu"
+        "notAuthenticated": "Oturum süresi doldu",
+        "matchingDisabled": "Eşleşmeye kapalısın. Profilinden açabilirsin."
       }
     }
   },
@@ -178,8 +185,12 @@
     "menu": {
       "editProfile": "Profili düzenle",
       "darkMode": "Karanlık mod",
+      "matching": "Eşleşmeye açık",
       "privacyPolicy": "Gizlilik Politikası",
       "helpCenter": "Yardım Merkezi"
+    },
+    "matching": {
+      "saveFailed": "Ayar kaydedilemedi. Bağlantını kontrol edip tekrar dene."
     },
     "edit": {
       "title": "Profili düzenle",

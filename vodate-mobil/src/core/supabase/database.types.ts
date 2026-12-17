@@ -105,6 +105,7 @@ export type Database = {
           birth_date: string | null
           created_at: string
           id: string
+          matching_enabled: boolean
           phone: string | null
           province_id: number | null
           updated_at: string
@@ -114,6 +115,7 @@ export type Database = {
           birth_date?: string | null
           created_at?: string
           id: string
+          matching_enabled?: boolean
           phone?: string | null
           province_id?: number | null
           updated_at?: string
@@ -122,6 +124,7 @@ export type Database = {
           birth_date?: string | null
           created_at?: string
           id?: string
+          matching_enabled?: boolean
           phone?: string | null
           province_id?: number | null
           updated_at?: string

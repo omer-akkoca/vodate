@@ -1,6 +1,6 @@
 import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
 import { SymbolView, type SymbolViewProps } from "expo-symbols";
-import { useRef, type ComponentRef } from "react";
+import { useRef, useState, type ComponentRef } from "react";
 import {
   Controller,
   type Control,
@@ -17,6 +17,7 @@ import {
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
+import { getPillInputHeight } from "@src/shared/lib/getPillInputHeight";
 
 import { Text } from "./Text";
 
@@ -75,6 +76,10 @@ export function TextField<TValues extends FieldValues>({
   const isPill = variant === "pill";
   const hasGlass = isPill && HAS_LIQUID_GLASS;
   const inputRef = useRef<ComponentRef<typeof TextInput> | null>(null);
+  // iOS keeps a multiline input at its old height when its value is cleared
+  // from code, so a growing pill sets its height itself.
+  const sizesItself = isPill && inputProps.multiline === true;
+  const [contentHeight, setContentHeight] = useState<number | null>(null);
 
   return (
     <Controller
@@ -88,6 +93,7 @@ export function TextField<TValues extends FieldValues>({
             : message
           : undefined;
         const isEditable = editable ?? !formState.isSubmitting;
+        const value = typeof field.value === "string" ? field.value : "";
         const boxClassName = cn(
           "flex-row items-center gap-3 rounded-[14px] border bg-input-bg px-4",
           // Multiline boxes grow with the text, then scroll.
@@ -108,7 +114,7 @@ export function TextField<TValues extends FieldValues>({
                 inputRef.current = node;
                 field.ref(node);
               }}
-              value={typeof field.value === "string" ? field.value : ""}
+              value={value}
               onChangeText={field.onChange}
               onBlur={field.onBlur}
               editable={isEditable}
@@ -123,9 +129,23 @@ export function TextField<TValues extends FieldValues>({
                 inputClassName,
               )}
               {...inputProps}
+              onContentSizeChange={(event) => {
+                if (sizesItself) {
+                  setContentHeight(event.nativeEvent.contentSize.height);
+                }
+                inputProps.onContentSizeChange?.(event);
+              }}
               style={[
                 { includeFontPadding: false, textAlignVertical: "center" },
                 isPill && styles.pillInput,
+                sizesItself && {
+                  height: getPillInputHeight(
+                    value,
+                    contentHeight,
+                    PILL_LINE_HEIGHT,
+                    PILL_MAX_LINES,
+                  ),
+                },
                 inputProps.style,
               ]}
             />
@@ -182,7 +202,7 @@ export function TextField<TValues extends FieldValues>({
               ) : isPill ? (
                 <View
                   className={cn(
-                    "flex-row items-center gap-3 border bg-app-card px-4 py-2.5",
+                    "flex-row items-center gap-3 border bg-app-card px-4 py-2.5 shadow-sm",
                     error ? "border-danger" : "border-border",
                   )}
                   style={styles.pill}

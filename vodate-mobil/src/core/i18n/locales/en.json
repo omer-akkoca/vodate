@@ -328,13 +328,14 @@
     "thread": {
       "menu": "Conversation menu",
       "notFoundTitle": "User not found",
-      "notFoundDescription": "This account may no longer exist."
+      "notFoundDescription": "This account may no longer exist.",
+      "firstMessageTitle": "Send a message request",
+      "firstMessageDescription": "Your first message is sent as a request. You can't send another until it's accepted."
     },
     "composer": {
       "label": "Message",
       "placeholder": "Write a message",
-      "send": "Send",
-      "requestHint": "Your first message is sent as a request. You can't send another until it's accepted."
+      "send": "Send"
     },
     "request": {
       "sent": "Message request sent",

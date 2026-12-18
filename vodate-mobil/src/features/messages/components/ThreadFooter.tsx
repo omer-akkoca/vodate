@@ -26,7 +26,7 @@ export const ThreadFooter = ({ thread, onSend }: ThreadFooterProps) => {
 
   return (
     <View
-      className="border-t border-border bg-background px-4 pt-3"
+      className="border-t border-border bg-app-card px-4 pt-3"
       // The keyboard already covers the home indicator area.
       style={{
         paddingBottom: (isKeyboardVisible ? 0 : insets.bottom) + SPACING,
@@ -89,11 +89,5 @@ const FooterContent = ({ thread, onSend }: ThreadFooterProps) => {
     );
   }
 
-  return (
-    <MessageComposer
-      userId={userId}
-      hint={conversationId ? undefined : t("messages.composer.requestHint")}
-      onSend={onSend}
-    />
-  );
+  return <MessageComposer userId={userId} onSend={onSend} />;
 };

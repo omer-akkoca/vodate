@@ -328,13 +328,14 @@
     "thread": {
       "menu": "Sohbet menüsü",
       "notFoundTitle": "Kullanıcı bulunamadı",
-      "notFoundDescription": "Bu hesap artık kullanılmıyor olabilir."
+      "notFoundDescription": "Bu hesap artık kullanılmıyor olabilir.",
+      "firstMessageTitle": "Mesaj isteği gönder",
+      "firstMessageDescription": "İlk mesajın istek olarak gider. Kabul edilene kadar başka mesaj gönderemezsin."
     },
     "composer": {
       "label": "Mesaj",
       "placeholder": "Mesaj yaz",
-      "send": "Gönder",
-      "requestHint": "İlk mesajın istek olarak gider. Kabul edilene kadar başka mesaj gönderemezsin."
+      "send": "Gönder"
     },
     "request": {
       "sent": "Mesaj isteği gönderildi",

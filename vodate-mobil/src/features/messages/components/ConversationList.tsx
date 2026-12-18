@@ -1,6 +1,12 @@
 import { FlashList } from "@shopify/flash-list";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Platform, View } from "react-native";
+import {
+  ActivityIndicator,
+  Platform,
+  RefreshControl,
+  ScrollView,
+  View,
+} from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { EmptyState } from "@src/shared/ui";
@@ -58,6 +64,44 @@ export const ConversationList = ({ kind }: ConversationListProps) => {
     );
   }
 
+  // Rendered outside FlashList so the message sits in the middle of the
+  // visible area; the ScrollView keeps pull-to-refresh.
+  if (conversations.length === 0) {
+    return (
+      <ScrollView
+        className="flex-1 bg-background"
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: "center",
+          paddingBottom: BOTTOM_PADDING,
+        }}
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={refresh}
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        }
+      >
+        {isError ? (
+          <LoadError onRetry={refresh} />
+        ) : (
+          <EmptyState
+            icon={
+              kind === "chats"
+                ? { ios: "bubble.left.and.bubble.right", android: "forum" }
+                : { ios: "tray", android: "inbox" }
+            }
+            title={t(`messages.empty.${kind}.title`)}
+            description={t(`messages.empty.${kind}.description`)}
+            testID={`messages-empty-${kind}`}
+          />
+        )}
+      </ScrollView>
+    );
+  }
+
   return (
     <View className="flex-1 bg-background">
       <FlashList
@@ -80,31 +124,13 @@ export const ConversationList = ({ kind }: ConversationListProps) => {
           paddingTop: 16,
           paddingBottom: BOTTOM_PADDING,
         }}
-        ListEmptyComponent={
-          isError ? (
-            <LoadError onRetry={refresh} />
-          ) : (
-            <View className="pt-16">
-              <EmptyState
-                icon={
-                  kind === "chats"
-                    ? { ios: "bubble.left.and.bubble.right", android: "forum" }
-                    : { ios: "tray", android: "inbox" }
-                }
-                title={t(`messages.empty.${kind}.title`)}
-                description={t(`messages.empty.${kind}.description`)}
-                testID={`messages-empty-${kind}`}
-              />
-            </View>
-          )
-        }
         ListFooterComponent={
           isFetchingNextPage ? (
             <ActivityIndicator
               color={colors.primary}
               style={{ marginTop: 16 }}
             />
-          ) : isError && conversations.length > 0 ? (
+          ) : isError ? (
             <LoadError onRetry={refresh} />
           ) : null
         }

@@ -128,6 +128,15 @@ const ThreadView = ({ thread }: { thread: Thread }) => {
           <View className="flex-1 items-center justify-center">
             <LoadError onRetry={messages.retry} />
           </View>
+        ) : viewerState === "new" && messages.items.length === 0 ? (
+          <View className="flex-1 items-center justify-center">
+            <EmptyState
+              icon={{ ios: "paperplane", android: "send" }}
+              title={t("messages.thread.firstMessageTitle")}
+              description={t("messages.thread.firstMessageDescription")}
+              testID="thread-first-message"
+            />
+          </View>
         ) : (
           <FlashList
             ref={list}

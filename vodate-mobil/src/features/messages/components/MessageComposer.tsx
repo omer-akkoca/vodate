@@ -8,16 +8,10 @@ import { MESSAGE_MAX } from "../schemas/messages.schema";
 
 interface MessageComposerProps {
   userId: string;
-  /** Shown above the box, e.g. that the first message is a request. */
-  hint?: string;
   onSend: () => void;
 }
 
-export const MessageComposer = ({
-  userId,
-  hint,
-  onSend,
-}: MessageComposerProps) => {
+export const MessageComposer = ({ userId, onSend }: MessageComposerProps) => {
   const { t } = useTranslation();
   const { control, canSend, errorKey, submit } = useMessageComposer(
     userId,
@@ -29,10 +23,6 @@ export const MessageComposer = ({
       {errorKey ? (
         <Text accessibilityRole="alert" variant="caption" tone="danger">
           {t(errorKey)}
-        </Text>
-      ) : hint ? (
-        <Text variant="caption" tone="secondary">
-          {hint}
         </Text>
       ) : null}
       <View className="flex-row items-end gap-3">

@@ -41,6 +41,7 @@ export const MessageComposer = ({
           name="body"
           label={t("messages.composer.label")}
           hideLabel
+          variant="pill"
           placeholder={t("messages.composer.placeholder")}
           multiline
           maxLength={MESSAGE_MAX}
@@ -54,7 +55,6 @@ export const MessageComposer = ({
           accessibilityLabel={t("messages.composer.send")}
           disabled={!canSend}
           onPress={submit}
-          className="mb-1.5"
           testID="message-send"
         />
       </View>

@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  StyleSheet,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -91,6 +92,14 @@ const ThreadView = ({ thread }: { thread: Thread }) => {
     >
       <Stack.Screen
         options={{
+          headerStyle: { backgroundColor: colors["app-card"] },
+          // headerStyle can't draw a bottom border, so the background does.
+          headerBackground: () => (
+            <View
+              className="flex-1 border-border bg-app-card"
+              style={styles.headerBackground}
+            />
+          ),
           headerTitle: () => <ThreadTitle thread={thread} />,
           headerRight: ({ tintColor }) => (
             <Pressable
@@ -159,3 +168,7 @@ const ThreadView = ({ thread }: { thread: Thread }) => {
     </KeyboardAvoidingView>
   );
 };
+
+const styles = StyleSheet.create({
+  headerBackground: { borderBottomWidth: StyleSheet.hairlineWidth },
+});

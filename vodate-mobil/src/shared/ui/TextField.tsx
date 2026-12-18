@@ -97,7 +97,9 @@ export function TextField<TValues extends FieldValues>({
               disabled={!isEditable}
               onPress={() => inputRef.current?.focus()}
               className={cn(
-                "h-14 flex-row items-center gap-3 rounded-[14px] border bg-input-bg px-4",
+                "flex-row items-center gap-3 rounded-[14px] border bg-input-bg px-4",
+                // Multiline boxes grow with the text, then scroll.
+                inputProps.multiline ? "max-h-32 min-h-14 py-2" : "h-14",
                 error ? "border-danger" : "border-input-border",
               )}
               style={styles.box}
@@ -124,7 +126,8 @@ export function TextField<TValues extends FieldValues>({
                 selectionColor={colors.primary}
                 selectionHandleColor={colors.primary}
                 className={cn(
-                  "m-0 h-10 flex-1 p-0 font-sans text-[16px] text-input-text",
+                  "m-0 flex-1 p-0 font-sans text-[16px] text-input-text",
+                  inputProps.multiline ? "max-h-28" : "h-10",
                   inputClassName,
                 )}
                 {...inputProps}

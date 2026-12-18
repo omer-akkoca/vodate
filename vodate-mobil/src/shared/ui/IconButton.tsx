@@ -20,6 +20,8 @@ export interface IconButtonProps {
   icon: SymbolViewProps["name"];
   onPress: () => void;
   accessibilityLabel: string;
+  /** "primary": solid primary circle for a row's main action. */
+  variant?: "default" | "primary";
   disabled?: boolean;
   className?: string;
   style?: StyleProp<ViewStyle>;
@@ -30,19 +32,22 @@ export const IconButton = ({
   icon,
   onPress,
   accessibilityLabel,
+  variant = "default",
   disabled = false,
   className,
   style,
   testID,
 }: IconButtonProps) => {
   const { scheme, colors } = useColorScheme();
+  const isPrimary = variant === "primary";
+  const hasGlass = HAS_LIQUID_GLASS && !isPrimary;
 
   const symbol = (
     <SymbolView
       name={icon}
       size={ICON_SIZE}
       weight="semibold"
-      tintColor={colors.foreground}
+      tintColor={colors[isPrimary ? "primary-foreground" : "foreground"]}
     />
   );
 
@@ -56,13 +61,13 @@ export const IconButton = ({
       testID={testID}
       className={cn(
         "rounded-full",
-        !HAS_LIQUID_GLASS && "active:opacity-80",
+        !hasGlass && "active:opacity-80",
         disabled && "opacity-50",
         className,
       )}
       style={style}
     >
-      {HAS_LIQUID_GLASS ? (
+      {hasGlass ? (
         <GlassView
           isInteractive
           glassEffectStyle="regular"
@@ -73,7 +78,11 @@ export const IconButton = ({
         </GlassView>
       ) : (
         <View
-          className="border border-border bg-app-card shadow-sm"
+          className={
+            isPrimary
+              ? "bg-primary"
+              : "border border-border bg-app-card shadow-sm"
+          }
           style={styles.circle}
         >
           {symbol}

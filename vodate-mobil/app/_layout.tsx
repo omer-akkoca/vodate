@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AppProviders } from "@src/core/providers/AppProviders";
 import { useColorScheme } from "@src/core/theme";
 import { AuthProvider, useSession } from "@src/features/auth";
+import { useMessagesRealtime } from "@src/features/messages";
 import {
   useApplyThemePreference,
   useOnboardingStatus,
@@ -17,6 +18,7 @@ void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
   useApplyThemePreference();
+  useMessagesRealtime();
   const { isLoading: isSessionLoading, isAuthenticated } = useSession();
   const { isLoading: isOnboardingLoading, needsOnboarding } =
     useOnboardingStatus();
@@ -84,6 +86,19 @@ function RootNavigator() {
           />
           <Stack.Screen name="profile/edit" options={detailScreenOptions} />
           <Stack.Screen name="notifications" options={detailScreenOptions} />
+          <Stack.Screen
+            name="messages/[userId]"
+            options={detailScreenOptions}
+          />
+          <Stack.Screen name="blocked-users" options={detailScreenOptions} />
+          <Stack.Screen
+            name="report-user"
+            options={{
+              presentation: "formSheet",
+              sheetAllowedDetents: [0.75],
+              sheetGrabberVisible: true,
+            }}
+          />
         </Stack.Protected>
         <Stack.Protected guard={isReady && needsOnboarding}>
           <Stack.Screen name="onboarding" />

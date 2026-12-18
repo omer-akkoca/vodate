@@ -51,6 +51,55 @@ export type Database = {
         }
         Relationships: []
       }
+      conversations: {
+        Row: {
+          created_at: string
+          id: string
+          last_message_at: string
+          recipient_id: string
+          recipient_last_read_at: string
+          requester_id: string
+          requester_last_read_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          last_message_at: string
+          recipient_id: string
+          recipient_last_read_at?: string
+          requester_id: string
+          requester_last_read_at: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          recipient_id?: string
+          recipient_last_read_at?: string
+          requester_id?: string
+          requester_last_read_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           category_id: number | null
@@ -96,6 +145,46 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -376,6 +465,90 @@ export type Database = {
           },
         ]
       }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_blocks_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_blocks_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_reports: {
+        Row: {
+          conversation_id: string | null
+          created_at: string
+          id: string
+          reason: string
+          reported_id: string
+          reporter_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id?: string | null
+          created_at?: string
+          id?: string
+          reason: string
+          reported_id: string
+          reporter_id: string
+        }
+        Update: {
+          conversation_id?: string | null
+          created_at?: string
+          id?: string
+          reason?: string
+          reported_id?: string
+          reporter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_reports_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_reports_reported_id_fkey"
+            columns: ["reported_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       votes: {
         Row: {
           created_at: string
@@ -421,6 +594,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      block_user: { Args: { p_user_id: string }; Returns: undefined }
       cast_vote: {
         Args: { p_event_id: string; p_side_id: string }
         Returns: {
@@ -476,7 +650,39 @@ export type Database = {
           username: string
         }[]
       }
+      get_blocked_users: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avatar_url: string
+          user_id: string
+          username: string
+        }[]
+      }
       get_city_champions: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_conversation_with: {
+        Args: { p_user_id: string }
+        Returns: {
+          avatar_url: string
+          conversation_id: string
+          user_id: string
+          username: string
+          viewer_state: string
+        }[]
+      }
+      get_conversations: {
+        Args: { p_before?: string; p_before_id?: string; p_kind: string }
+        Returns: {
+          avatar_url: string
+          conversation_id: string
+          is_pending: boolean
+          last_message: string
+          last_message_at: string
+          last_message_is_mine: boolean
+          unread_count: number
+          user_id: string
+          username: string
+        }[]
+      }
       get_event_results: {
         Args: { p_event_id: string }
         Returns: {
@@ -488,11 +694,44 @@ export type Database = {
           vote_count: number
         }[]
       }
+      get_messages: {
+        Args: {
+          p_before?: string
+          p_before_id?: string
+          p_conversation_id: string
+        }
+        Returns: {
+          body: string
+          created_at: string
+          id: string
+          is_mine: boolean
+        }[]
+      }
       get_monthly_leaderboard: {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_unread_count: { Args: Record<PropertyKey, never>; Returns: number }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_blocked_pair: { Args: { a: string; b: string }; Returns: boolean }
+      lock_user_pair: { Args: { a: string; b: string }; Returns: undefined }
+      mark_conversation_read: {
+        Args: { p_conversation_id: string; p_read_until: string }
+        Returns: undefined
+      }
+      messaging_uid: { Args: Record<PropertyKey, never>; Returns: string }
+      notify_conversation: {
+        Args: { p_conversation_id: string; p_other: string; p_to: string }
+        Returns: undefined
+      }
+      report_user: {
+        Args: { p_reason: string; p_user_id: string }
+        Returns: undefined
+      }
+      respond_message_request: {
+        Args: { p_accept: boolean; p_conversation_id: string }
+        Returns: undefined
+      }
       save_event_draft: {
         Args: {
           p_category_id?: number
@@ -503,6 +742,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      send_message: {
+        Args: { p_body: string; p_message_id: string; p_recipient_id: string }
+        Returns: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          is_mine: boolean
+        }[]
+      }
       total_votes: {
         Args: {
           e: Omit<
@@ -512,6 +761,7 @@ export type Database = {
         }
         Returns: number
       }
+      unblock_user: { Args: { p_user_id: string }; Returns: undefined }
     }
     Enums: {
       gender: "female" | "male" | "other"

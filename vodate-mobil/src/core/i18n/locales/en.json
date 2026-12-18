@@ -16,7 +16,8 @@
     "tabs": {
       "home": "Home",
       "explore": "Explore",
-      "profile": "Profile"
+      "profile": "Profile",
+      "messages": "Messages"
     },
     "selectSheet": {
       "search": "Search",
@@ -153,7 +154,7 @@
         "description": "Matches are based on category agreement. Pick at least one category to see people who think like you."
       },
       "pickFilter": "Choose filters",
-      "overall": "overall",
+      "overall": "Overall",
       "common_one": "{{formatted}} shared vote",
       "common_other": "{{formatted}} shared votes",
       "username": "@{{username}}",
@@ -177,7 +178,8 @@
         "onboardingRequired": "Complete your profile first",
         "notAuthenticated": "Your session has expired",
         "matchingDisabled": "Matching is off. You can turn it on in your profile."
-      }
+      },
+      "message": "Message @{{username}}"
     }
   },
   "profile": {
@@ -187,7 +189,8 @@
       "darkMode": "Dark mode",
       "matching": "Open to matches",
       "privacyPolicy": "Privacy Policy",
-      "helpCenter": "Help Center"
+      "helpCenter": "Help Center",
+      "blockedUsers": "Blocked users"
     },
     "matching": {
       "saveFailed": "Couldn't save the setting. Check your connection and try again."
@@ -292,6 +295,91 @@
         "onboardingRequired": "Complete your profile to vote",
         "unknown": "Couldn't save your vote, try again"
       }
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "username": "@{{username}}",
+    "avatarLabel": "@{{username}}'s profile photo",
+    "tabs": {
+      "chats": "My messages",
+      "requests": "Requests",
+      "requestsCount": "Requests ({{formatted}})"
+    },
+    "list": {
+      "mine": "You: {{message}}",
+      "unread_one": "{{count}} unread message",
+      "unread_other": "{{count}} unread messages"
+    },
+    "day": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "empty": {
+      "chats": {
+        "title": "No messages yet",
+        "description": "Start a conversation by messaging someone from your matches."
+      },
+      "requests": {
+        "title": "No message requests",
+        "description": "People who want to message you will show up here."
+      }
+    },
+    "thread": {
+      "menu": "Conversation menu",
+      "notFoundTitle": "User not found",
+      "notFoundDescription": "This account may no longer exist."
+    },
+    "composer": {
+      "label": "Message",
+      "placeholder": "Write a message",
+      "send": "Send",
+      "requestHint": "Your first message is sent as a request. You can't send another until it's accepted."
+    },
+    "request": {
+      "sent": "Message request sent",
+      "sentDescription": "You can keep chatting once @{{username}} accepts your request.",
+      "received": "@{{username}} wants to message you.",
+      "accept": "Accept",
+      "acceptLabel": "Accept @{{username}}'s message request",
+      "decline": "Delete",
+      "declineLabel": "Delete @{{username}}'s message request",
+      "declineTitle": "Delete this request?",
+      "declineMessage": "It will be removed from your list. The sender won't be notified."
+    },
+    "block": {
+      "title": "Block @{{username}}?",
+      "message": "You won't be able to message each other or see each other in matches. They won't be told.",
+      "confirm": "Block",
+      "blocked": "You blocked this person.",
+      "unblock": "Unblock",
+      "unblockLabel": "Unblock @{{username}}",
+      "listTitle": "Blocked users",
+      "emptyTitle": "You haven't blocked anyone",
+      "emptyDescription": "People you block will show up here."
+    },
+    "report": {
+      "action": "Report",
+      "title": "Why are you reporting?",
+      "submit": "Submit",
+      "reasons": {
+        "spam": "Spam or ads",
+        "harassment": "Harassment or threats",
+        "inappropriate": "Inappropriate content",
+        "fake": "Fake account",
+        "other": "Other"
+      },
+      "doneTitle": "Report received",
+      "doneMessage": "Would you like to block this person too?",
+      "close": "Close"
+    },
+    "errors": {
+      "requestPending": "You can't send another message until your request is accepted.",
+      "requestNotAccepted": "Accept the request before writing.",
+      "notAllowed": "You can't message this person.",
+      "notMatched": "You no longer match with this person.",
+      "matchingDisabled": "You're not open to matches. Turn it on in your profile to send new message requests.",
+      "invalid": "Couldn't send the message. Please check it."
     }
   }
 }

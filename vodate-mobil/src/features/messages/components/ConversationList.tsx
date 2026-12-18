@@ -1,0 +1,114 @@
+import { FlashList } from "@shopify/flash-list";
+import { useTranslation } from "react-i18next";
+import { ActivityIndicator, Platform, View } from "react-native";
+
+import { useColorScheme } from "@src/core/theme";
+import { EmptyState } from "@src/shared/ui";
+
+import { useConversations } from "../hooks/useConversations";
+import { useRespondToRequest } from "../hooks/useRespondToRequest";
+import type { Conversation, ConversationKind } from "../types";
+import { ConversationRow } from "./ConversationRow";
+import { LoadError } from "./LoadError";
+import { RequestActions } from "./RequestActions";
+
+// On iOS the list runs under the translucent tab bar.
+const BOTTOM_PADDING = Platform.OS === "ios" ? 110 : 24;
+
+const RowSeparator = () => <View className="h-3" />;
+
+const RequestRow = ({ conversation }: { conversation: Conversation }) => {
+  const { accept, decline, isPending } = useRespondToRequest();
+
+  return (
+    <ConversationRow conversation={conversation}>
+      <RequestActions
+        username={conversation.username}
+        disabled={isPending}
+        onAccept={() => accept(conversation.id)}
+        onDecline={() => decline(conversation.id)}
+      />
+    </ConversationRow>
+  );
+};
+
+interface ConversationListProps {
+  kind: ConversationKind;
+}
+
+/** One tab of the messages screen. */
+export const ConversationList = ({ kind }: ConversationListProps) => {
+  const { t } = useTranslation();
+  const { colors } = useColorScheme();
+  const {
+    conversations,
+    isLoading,
+    isError,
+    isFetchingNextPage,
+    isRefreshing,
+    refresh,
+    loadMore,
+  } = useConversations(kind);
+
+  if (isLoading) {
+    return (
+      <View className="flex-1 items-center justify-center bg-background">
+        <ActivityIndicator color={colors.primary} />
+      </View>
+    );
+  }
+
+  return (
+    <View className="flex-1 bg-background">
+      <FlashList
+        data={conversations}
+        keyExtractor={(conversation) => conversation.id}
+        renderItem={({ item }) =>
+          kind === "requests" ? (
+            <RequestRow key={item.id} conversation={item} />
+          ) : (
+            <ConversationRow conversation={item} />
+          )
+        }
+        ItemSeparatorComponent={RowSeparator}
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.5}
+        refreshing={isRefreshing}
+        onRefresh={refresh}
+        contentContainerStyle={{
+          paddingHorizontal: 16,
+          paddingTop: 16,
+          paddingBottom: BOTTOM_PADDING,
+        }}
+        ListEmptyComponent={
+          isError ? (
+            <LoadError onRetry={refresh} />
+          ) : (
+            <View className="pt-16">
+              <EmptyState
+                icon={
+                  kind === "chats"
+                    ? { ios: "bubble.left.and.bubble.right", android: "forum" }
+                    : { ios: "tray", android: "inbox" }
+                }
+                title={t(`messages.empty.${kind}.title`)}
+                description={t(`messages.empty.${kind}.description`)}
+                testID={`messages-empty-${kind}`}
+              />
+            </View>
+          )
+        }
+        ListFooterComponent={
+          isFetchingNextPage ? (
+            <ActivityIndicator
+              color={colors.primary}
+              style={{ marginTop: 16 }}
+            />
+          ) : isError && conversations.length > 0 ? (
+            <LoadError onRetry={refresh} />
+          ) : null
+        }
+      />
+    </View>
+  );
+};

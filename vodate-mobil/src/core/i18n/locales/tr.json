@@ -16,7 +16,8 @@
     "tabs": {
       "home": "Anasayfa",
       "explore": "Keşfet",
-      "profile": "Profil"
+      "profile": "Profil",
+      "messages": "Mesajlar"
     },
     "selectSheet": {
       "search": "Ara",
@@ -153,7 +154,7 @@
         "description": "Eşleşmeler kategori uyumuna göre bulunur. Seninle aynı düşünenleri görmek için en az bir kategori seç."
       },
       "pickFilter": "Filtre seç",
-      "overall": "genel uyum",
+      "overall": "Genel uyum",
       "common_one": "{{formatted}} ortak oy",
       "common_other": "{{formatted}} ortak oy",
       "username": "@{{username}}",
@@ -177,7 +178,8 @@
         "onboardingRequired": "Önce profilini tamamlamalısın",
         "notAuthenticated": "Oturum süresi doldu",
         "matchingDisabled": "Eşleşmeye kapalısın. Profilinden açabilirsin."
-      }
+      },
+      "message": "@{{username}} kişisine mesaj gönder"
     }
   },
   "profile": {
@@ -187,7 +189,8 @@
       "darkMode": "Karanlık mod",
       "matching": "Eşleşmeye açık",
       "privacyPolicy": "Gizlilik Politikası",
-      "helpCenter": "Yardım Merkezi"
+      "helpCenter": "Yardım Merkezi",
+      "blockedUsers": "Engellenen kullanıcılar"
     },
     "matching": {
       "saveFailed": "Ayar kaydedilemedi. Bağlantını kontrol edip tekrar dene."
@@ -292,6 +295,91 @@
         "onboardingRequired": "Oy vermek için profilini tamamla",
         "unknown": "Oyun kaydedilemedi, tekrar dene"
       }
+    }
+  },
+  "messages": {
+    "title": "Mesajlar",
+    "username": "@{{username}}",
+    "avatarLabel": "@{{username}} profil fotoğrafı",
+    "tabs": {
+      "chats": "Mesajlarım",
+      "requests": "İstekler",
+      "requestsCount": "İstekler ({{formatted}})"
+    },
+    "list": {
+      "mine": "Sen: {{message}}",
+      "unread_one": "{{count}} okunmamış mesaj",
+      "unread_other": "{{count}} okunmamış mesaj"
+    },
+    "day": {
+      "today": "Bugün",
+      "yesterday": "Dün"
+    },
+    "empty": {
+      "chats": {
+        "title": "Henüz mesajın yok",
+        "description": "Eşleşmelerim ekranından birine mesaj göndererek sohbet başlatabilirsin."
+      },
+      "requests": {
+        "title": "Mesaj isteğin yok",
+        "description": "Sana mesaj göndermek isteyenler burada görünür."
+      }
+    },
+    "thread": {
+      "menu": "Sohbet menüsü",
+      "notFoundTitle": "Kullanıcı bulunamadı",
+      "notFoundDescription": "Bu hesap artık kullanılmıyor olabilir."
+    },
+    "composer": {
+      "label": "Mesaj",
+      "placeholder": "Mesaj yaz",
+      "send": "Gönder",
+      "requestHint": "İlk mesajın istek olarak gider. Kabul edilene kadar başka mesaj gönderemezsin."
+    },
+    "request": {
+      "sent": "Mesaj isteği gönderildi",
+      "sentDescription": "@{{username}} isteğini kabul ederse mesajlaşmaya devam edebilirsin.",
+      "received": "@{{username}} sana mesaj göndermek istiyor.",
+      "accept": "Kabul et",
+      "acceptLabel": "@{{username}} mesaj isteğini kabul et",
+      "decline": "Sil",
+      "declineLabel": "@{{username}} mesaj isteğini sil",
+      "declineTitle": "İstek silinsin mi?",
+      "declineMessage": "İstek listenden kalkar. Gönderen kişiye haber verilmez."
+    },
+    "block": {
+      "title": "@{{username}} engellensin mi?",
+      "message": "Birbirinize mesaj gönderemez ve eşleşmelerde birbirinizi göremezsiniz. Engellediğin kendisine bildirilmez.",
+      "confirm": "Engelle",
+      "blocked": "Bu kişiyi engelledin.",
+      "unblock": "Engeli kaldır",
+      "unblockLabel": "@{{username}} için engeli kaldır",
+      "listTitle": "Engellenen kullanıcılar",
+      "emptyTitle": "Engellediğin kimse yok",
+      "emptyDescription": "Engellediğin kişiler burada görünür."
+    },
+    "report": {
+      "action": "Şikayet et",
+      "title": "Neden şikayet ediyorsun?",
+      "submit": "Gönder",
+      "reasons": {
+        "spam": "Spam ya da reklam",
+        "harassment": "Taciz ya da tehdit",
+        "inappropriate": "Uygunsuz içerik",
+        "fake": "Sahte hesap",
+        "other": "Diğer"
+      },
+      "doneTitle": "Şikayetin alındı",
+      "doneMessage": "Bu kişiyi engellemek de ister misin?",
+      "close": "Kapat"
+    },
+    "errors": {
+      "requestPending": "İsteğin kabul edilene kadar başka mesaj gönderemezsin.",
+      "requestNotAccepted": "Yazabilmek için önce isteği kabul etmelisin.",
+      "notAllowed": "Bu kişiye mesaj gönderemezsin.",
+      "notMatched": "Bu kişiyle artık eşleşmiyorsun.",
+      "matchingDisabled": "Eşleşmeye kapalısın. Yeni mesaj isteği göndermek için profilinden aç.",
+      "invalid": "Mesaj gönderilemedi. Mesajını kontrol et."
     }
   }
 }

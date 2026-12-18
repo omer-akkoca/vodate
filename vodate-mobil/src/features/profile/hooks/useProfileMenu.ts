@@ -74,6 +74,13 @@ export const useProfileMenu = (): ProfileMenu => {
       testID: "profile-matching",
     },
     {
+      key: "blocked-users",
+      icon: { ios: "hand.raised", android: "block" },
+      label: t("profile.menu.blockedUsers"),
+      onPress: () => router.push("/blocked-users"),
+      testID: "profile-blocked-users",
+    },
+    {
       key: "privacy-policy",
       icon: { ios: "lock.shield", android: "privacy_tip" },
       label: t("profile.menu.privacyPolicy"),

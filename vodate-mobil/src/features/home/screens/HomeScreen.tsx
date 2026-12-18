@@ -5,11 +5,13 @@ import { View } from "react-native";
 import { HomeCard } from "../components/HomeCard";
 import { TabContent } from "../components/TabContent";
 import { WelcomeHeader } from "../components/WelcomeHeader";
+import { useOpenMatches } from "../hooks/useOpenMatches";
 import { useWelcomeName } from "../hooks/useWelcomeName";
 
 export const HomeScreen = () => {
   const { t } = useTranslation();
   const name = useWelcomeName();
+  const openMatches = useOpenMatches();
 
   return (
     <View className="flex-1 bg-background">
@@ -21,7 +23,7 @@ export const HomeScreen = () => {
           <HomeCard
             label={t("home.cards.matches")}
             className="bg-card-matches"
-            onPress={() => router.push("/matches")}
+            onPress={openMatches}
             testID="home-card-matches"
           />
           <View className="flex-1 flex-row gap-4">

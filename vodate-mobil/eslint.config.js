@@ -12,6 +12,7 @@ const FEATURE_DEPENDENCIES = {
   onboarding: ["auth", "profile", "explore"],
   home: ["auth", "profile"],
   explore: [],
+  messages: ["auth"],
 };
 
 const featureIndex = (names) => ({

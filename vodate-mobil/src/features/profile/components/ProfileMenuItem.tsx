@@ -24,7 +24,12 @@ interface LinkProps extends BaseProps {
 
 /** On/off setting: a toggle on the right; tapping the row flips it too. */
 interface ToggleRowProps extends BaseProps {
-  toggle: { value: boolean; onValueChange: (value: boolean) => void };
+  toggle: {
+    value: boolean;
+    onValueChange: (value: boolean) => void;
+    /** E.g. while the saved value is still loading. */
+    disabled?: boolean;
+  };
   onPress?: never;
   loading?: never;
 }
@@ -50,6 +55,7 @@ export const ProfileMenuItem = ({
     <Toggle
       value={toggle.value}
       onValueChange={toggle.onValueChange}
+      disabled={toggle.disabled}
       accessibilityLabel={label}
     />
   ) : loading ? (
@@ -71,10 +77,10 @@ export const ProfileMenuItem = ({
       accessibilityLabel={label}
       accessibilityState={
         toggle
-          ? { checked: toggle.value }
+          ? { checked: toggle.value, disabled: toggle.disabled }
           : { busy: loading, disabled: loading }
       }
-      disabled={loading}
+      disabled={loading || toggle?.disabled}
       onPress={toggle ? () => toggle.onValueChange(!toggle.value) : onPress}
       testID={testID}
       // Divider spans the card's full content width (inside its padding).

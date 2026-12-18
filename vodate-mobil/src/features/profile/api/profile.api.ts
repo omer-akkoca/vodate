@@ -19,7 +19,7 @@ export const getPrivateProfile = async (
 ): Promise<PrivateProfile | null> => {
   const { data, error } = await supabase
     .from("profile_private")
-    .select("phone, province_id")
+    .select("phone, province_id, matching_enabled")
     .eq("id", userId)
     .maybeSingle();
   if (error) throw error;
@@ -44,7 +44,7 @@ export const updateProfile = async (
 
 export type PrivateProfileUpdate = Pick<
   TablesUpdate<"profile_private">,
-  "phone" | "province_id"
+  "phone" | "province_id" | "matching_enabled"
 >;
 
 export const updatePrivateProfile = async (

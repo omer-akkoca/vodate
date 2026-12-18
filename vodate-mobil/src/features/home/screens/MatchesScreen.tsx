@@ -17,6 +17,9 @@ const RowSeparator = () => <View className="h-3" />;
 
 const openFilters = () => router.push("/match-filters");
 
+const openThread = (userId: string) =>
+  router.push({ pathname: "/messages/[userId]", params: { userId } });
+
 export const MatchesScreen = () => {
   const { t } = useTranslation();
   const { colors } = useColorScheme();
@@ -116,7 +119,11 @@ export const MatchesScreen = () => {
         data={matches}
         keyExtractor={(match) => match.userId}
         renderItem={({ item }) => (
-          <MatchRow match={item} categories={categoriesBySlug} />
+          <MatchRow
+            match={item}
+            categories={categoriesBySlug}
+            onMessage={openThread}
+          />
         )}
         ItemSeparatorComponent={RowSeparator}
         onEndReached={loadMore}

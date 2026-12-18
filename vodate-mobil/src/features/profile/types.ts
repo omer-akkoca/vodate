@@ -5,10 +5,10 @@ export type Profile = Pick<
   "id" | "username" | "display_name" | "avatar_url" | "onboarding_completed_at"
 >;
 
-/** Owner-only fields of `profile_private` shown on the edit screen. */
+/** Owner-only fields of `profile_private`: edit screen and matching setting. */
 export type PrivateProfile = Pick<
   Tables<"profile_private">,
-  "phone" | "province_id"
+  "phone" | "province_id" | "matching_enabled"
 >;
 
 export interface ProfileDetails {

@@ -5,6 +5,7 @@ export type MatchErrorKey =
   | "home.matches.errors.thresholdInvalid"
   | "home.matches.errors.onboardingRequired"
   | "home.matches.errors.notAuthenticated"
+  | "home.matches.errors.matchingDisabled"
   | "common.errors.generic";
 
 const byCode: ReadonlyMap<string, MatchErrorKey> = new Map([
@@ -14,6 +15,7 @@ const byCode: ReadonlyMap<string, MatchErrorKey> = new Map([
   ["match_threshold_invalid", "home.matches.errors.thresholdInvalid"],
   ["onboarding_required", "home.matches.errors.onboardingRequired"],
   ["not_authenticated", "home.matches.errors.notAuthenticated"],
+  ["matching_disabled", "home.matches.errors.matchingDisabled"],
 ]);
 
 /** `find_matches` error (code in `message`) → i18n key. */

@@ -7,6 +7,8 @@ export const profileKeys = {
   update: () => [...profileKeys.all, "update"] as const,
   locate: () => [...profileKeys.all, "locate"] as const,
   saveProvince: () => [...profileKeys.all, "saveProvince"] as const,
+  saveMatchingEnabled: () =>
+    [...profileKeys.all, "saveMatchingEnabled"] as const,
 };
 
 /** Province reference data; outside `profileKeys.all` so profile invalidation never refetches it. */

@@ -76,8 +76,7 @@ export function TextField<TValues extends FieldValues>({
   const isPill = variant === "pill";
   const hasGlass = isPill && HAS_LIQUID_GLASS;
   const inputRef = useRef<ComponentRef<typeof TextInput> | null>(null);
-  // iOS keeps a multiline input at its old height when its value is cleared
-  // from code, so a growing pill sets its height itself.
+
   const sizesItself = isPill && inputProps.multiline === true;
   const [contentHeight, setContentHeight] = useState<number | null>(null);
 
@@ -100,6 +99,43 @@ export function TextField<TValues extends FieldValues>({
           inputProps.multiline ? "max-h-32 min-h-14 py-2" : "h-14",
           error ? "border-danger" : "border-input-border",
         );
+        const input = (
+          <TextInput
+            ref={(node) => {
+              inputRef.current = node;
+              field.ref(node);
+            }}
+            value={value}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            editable={isEditable}
+            accessibilityLabel={label}
+            placeholderTextColor={colors["input-placeholder"]}
+            cursorColor={colors.primary}
+            selectionColor={colors.primary}
+            selectionHandleColor={colors.primary}
+            className={cn(
+              "m-0 p-0 font-sans text-[16px] text-input-text",
+              sizesItself ? "w-full" : "flex-1",
+              !isPill && (inputProps.multiline ? "max-h-28" : "h-10"),
+              inputClassName,
+            )}
+            {...inputProps}
+            style={[
+              { includeFontPadding: false, textAlignVertical: "center" },
+              isPill && styles.pillInput,
+              sizesItself && {
+                height: getPillInputHeight(
+                  value,
+                  contentHeight,
+                  PILL_LINE_HEIGHT,
+                  PILL_MAX_LINES,
+                ),
+              },
+              inputProps.style,
+            ]}
+          />
+        );
         const content = (
           <>
             {icon ? (
@@ -109,46 +145,27 @@ export function TextField<TValues extends FieldValues>({
                 tintColor={colors["input-icon-prefix"]}
               />
             ) : null}
-            <TextInput
-              ref={(node) => {
-                inputRef.current = node;
-                field.ref(node);
-              }}
-              value={value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              editable={isEditable}
-              accessibilityLabel={label}
-              placeholderTextColor={colors["input-placeholder"]}
-              cursorColor={colors.primary}
-              selectionColor={colors.primary}
-              selectionHandleColor={colors.primary}
-              className={cn(
-                "m-0 flex-1 p-0 font-sans text-[16px] text-input-text",
-                !isPill && (inputProps.multiline ? "max-h-28" : "h-10"),
-                inputClassName,
-              )}
-              {...inputProps}
-              onContentSizeChange={(event) => {
-                if (sizesItself) {
-                  setContentHeight(event.nativeEvent.contentSize.height);
-                }
-                inputProps.onContentSizeChange?.(event);
-              }}
-              style={[
-                { includeFontPadding: false, textAlignVertical: "center" },
-                isPill && styles.pillInput,
-                sizesItself && {
-                  height: getPillInputHeight(
-                    value,
-                    contentHeight,
-                    PILL_LINE_HEIGHT,
-                    PILL_MAX_LINES,
-                  ),
-                },
-                inputProps.style,
-              ]}
-            />
+            {sizesItself ? (
+              <View className="flex-1">
+                <Text
+                  aria-hidden
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                  pointerEvents="none"
+                  onLayout={(event) =>
+                    setContentHeight(event.nativeEvent.layout.height)
+                  }
+                  className="absolute left-0 right-0 top-0 text-[16px] opacity-0"
+                  style={styles.pillMirror}
+                >
+                  {/* A trailing newline only adds a line when text follows it. */}
+                  {`${value}\u200B`}
+                </Text>
+                {input}
+              </View>
+            ) : (
+              input
+            )}
             {suffix ? (
               <Pressable
                 accessibilityRole="button"
@@ -244,4 +261,5 @@ const styles = StyleSheet.create({
     lineHeight: PILL_LINE_HEIGHT,
     maxHeight: PILL_LINE_HEIGHT * PILL_MAX_LINES,
   },
+  pillMirror: { lineHeight: PILL_LINE_HEIGHT },
 });

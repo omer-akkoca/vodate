@@ -326,7 +326,6 @@
       }
     },
     "thread": {
-      "menu": "Conversation menu",
       "notFoundTitle": "User not found",
       "notFoundDescription": "This account may no longer exist.",
       "firstMessageTitle": "Send a message request",

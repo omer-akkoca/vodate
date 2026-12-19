@@ -1,14 +1,11 @@
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
-import { router, Stack, useLocalSearchParams } from "expo-router";
-import { SymbolView } from "expo-symbols";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   StyleSheet,
   View,
 } from "react-native";
@@ -22,7 +19,6 @@ import { LoadError } from "../components/LoadError";
 import { MessageBubble } from "../components/MessageBubble";
 import { ThreadFooter } from "../components/ThreadFooter";
 import { ThreadTitle } from "../components/ThreadTitle";
-import { useBlockUser } from "../hooks/useBlockUser";
 import { useMarkRead } from "../hooks/useMarkRead";
 import { useMessages } from "../hooks/useMessages";
 import { useThread } from "../hooks/useThread";
@@ -59,30 +55,10 @@ const ThreadView = ({ thread }: { thread: Thread }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { colors } = useColorScheme();
-  const { userId, username, viewerState } = thread;
+  const { userId, viewerState } = thread;
   const list = useRef<FlashListRef<ThreadItem>>(null);
-  const { confirmBlock } = useBlockUser();
   const messages = useMessages(userId, thread.conversationId);
   useMarkRead(thread, messages.lastReceivedAt);
-
-  const openMenu = () =>
-    Alert.alert(t("messages.username", { username }), undefined, [
-      {
-        text: t("messages.report.action"),
-        onPress: () =>
-          router.push({ pathname: "/report-user", params: { userId } }),
-      },
-      ...(viewerState === "blocked"
-        ? []
-        : [
-            {
-              text: t("messages.block.confirm"),
-              style: "destructive" as const,
-              onPress: () => confirmBlock(userId, username),
-            },
-          ]),
-      { text: t("common.actions.cancel"), style: "cancel" as const },
-    ]);
 
   return (
     <KeyboardAvoidingView
@@ -93,7 +69,6 @@ const ThreadView = ({ thread }: { thread: Thread }) => {
       <Stack.Screen
         options={{
           headerStyle: { backgroundColor: colors["app-card"] },
-          // headerStyle can't draw a bottom border, so the background does.
           headerBackground: () => (
             <View
               className="flex-1 border-border bg-app-card"
@@ -101,22 +76,6 @@ const ThreadView = ({ thread }: { thread: Thread }) => {
             />
           ),
           headerTitle: () => <ThreadTitle thread={thread} />,
-          headerRight: ({ tintColor }) => (
-            <Pressable
-              onPress={openMenu}
-              hitSlop={8}
-              accessibilityRole="button"
-              accessibilityLabel={t("messages.thread.menu")}
-              testID="thread-menu"
-            >
-              <SymbolView
-                name={{ ios: "ellipsis", android: "more_vert" }}
-                size={22}
-                weight="semibold"
-                tintColor={tintColor ?? colors.foreground}
-              />
-            </Pressable>
-          ),
         }}
       />
       <View className="flex-1">

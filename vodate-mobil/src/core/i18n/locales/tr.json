@@ -326,7 +326,6 @@
       }
     },
     "thread": {
-      "menu": "Sohbet menüsü",
       "notFoundTitle": "Kullanıcı bulunamadı",
       "notFoundDescription": "Bu hesap artık kullanılmıyor olabilir.",
       "firstMessageTitle": "Mesaj isteği gönder",

@@ -1,13 +1,20 @@
 import { supabase } from "@src/core/supabase/client";
 
-import { toConversation, toMessage, toThread } from "../lib/mappers";
 import {
+  toConversation,
+  toConversationDetails,
+  toMessage,
+  toThread,
+} from "../lib/mappers";
+import {
+  conversationDetailsRowSchema,
   conversationRowSchema,
   messageRowSchema,
   threadRowSchema,
 } from "../schemas/messages.schema";
 import type {
   Conversation,
+  ConversationDetails,
   ConversationKind,
   Message,
   PageCursor,
@@ -38,6 +45,21 @@ export const getThread = async (userId: string): Promise<Thread | null> => {
   if (error) throw error;
   const [row] = threadRowSchema.array().parse(data);
   return row ? toThread(row) : null;
+};
+
+/**
+ * The other user with the signed-in user's agreement per category, or `null`
+ * if there is no such user (or they can't be seen).
+ */
+export const getConversationDetails = async (
+  userId: string,
+): Promise<ConversationDetails | null> => {
+  const { data, error } = await supabase.rpc("get_conversation_details", {
+    p_user_id: userId,
+  });
+  if (error) throw error;
+  const [row] = conversationDetailsRowSchema.array().parse(data);
+  return row ? toConversationDetails(row) : null;
 };
 
 /** One page of messages, newest first. */
@@ -84,6 +106,16 @@ export const respondToRequest = async (
   const { error } = await supabase.rpc("respond_message_request", {
     p_conversation_id: conversationId,
     p_accept: accept,
+  });
+  if (error) throw error;
+};
+
+/** Deletes every message the signed-in user sent in the conversation. */
+export const deleteMyMessages = async (
+  conversationId: string,
+): Promise<void> => {
+  const { error } = await supabase.rpc("delete_my_messages", {
+    p_conversation_id: conversationId,
   });
   if (error) throw error;
 };

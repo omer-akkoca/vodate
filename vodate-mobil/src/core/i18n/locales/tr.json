@@ -381,6 +381,22 @@
       "notMatched": "Bu kişiyle artık eşleşmiyorsun.",
       "matchingDisabled": "Eşleşmeye kapalısın. Yeni mesaj isteği göndermek için profilinden aç.",
       "invalid": "Mesaj gönderilemedi. Mesajını kontrol et."
+    },
+    "details": {
+      "title": "Kişi bilgileri",
+      "open": "@{{username}} bilgilerini aç",
+      "overall": "Genel eşleşme oranı",
+      "overallLabel": "Genel eşleşme oranı {{value}}, {{common}}",
+      "categories": "Kategorilere göre eşleşme",
+      "categoryLabel": "{{name}} eşleşme oranı {{value}}",
+      "common_one": "{{formatted}} ortak oylama",
+      "common_other": "{{formatted}} ortak oylama",
+      "noCommon": "Henüz ortak oylamanız yok",
+      "noValue": "—",
+      "clear": "Sohbeti temizle",
+      "clearTitle": "Sohbet temizlensin mi?",
+      "clearMessage": "Bu sohbette gönderdiğin tüm mesajlar iki taraf için de silinir. Bu işlem geri alınamaz.",
+      "clearConfirm": "Temizle"
     }
   }
 }

@@ -633,6 +633,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      delete_my_messages: {
+        Args: { p_conversation_id: string }
+        Returns: undefined
+      }
       find_matches: {
         Args: {
           p_genders: Database["public"]["Enums"]["gender"][]
@@ -659,6 +663,18 @@ export type Database = {
         }[]
       }
       get_city_champions: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_conversation_details: {
+        Args: { p_user_id: string }
+        Returns: {
+          avatar_url: string
+          category_stats: Json
+          display_name: string
+          overall_pct: number
+          total_common: number
+          user_id: string
+          username: string
+        }[]
+      }
       get_conversation_with: {
         Args: { p_user_id: string }
         Returns: {

@@ -4,7 +4,9 @@ import { ActivityIndicator, Pressable, StyleSheet } from "react-native";
 
 import { useColorScheme } from "@src/core/theme";
 import { cn } from "@src/shared/lib/cn";
-import { Text, Toggle } from "@src/shared/ui";
+
+import { Text } from "./Text";
+import { Toggle } from "./Toggle";
 
 interface BaseProps {
   icon: SymbolViewProps["name"];
@@ -34,12 +36,12 @@ interface ToggleRowProps extends BaseProps {
   loading?: never;
 }
 
-export type ProfileMenuItemProps = LinkProps | ToggleRowProps;
+export type MenuItemProps = LinkProps | ToggleRowProps;
 
 const ICON_SIZE = 22;
 const CHEVRON_SIZE = 16;
 
-export const ProfileMenuItem = ({
+export const MenuItem = ({
   icon,
   label,
   onPress,
@@ -48,7 +50,7 @@ export const ProfileMenuItem = ({
   showDivider = false,
   destructive = false,
   testID,
-}: ProfileMenuItemProps) => {
+}: MenuItemProps) => {
   const { colors } = useColorScheme();
 
   const trailing = toggle ? (

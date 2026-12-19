@@ -3,9 +3,8 @@ import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useColorScheme } from "@src/core/theme";
-import { AppCard, Avatar, Text } from "@src/shared/ui";
+import { AppCard, Avatar, MenuItem, Text } from "@src/shared/ui";
 
-import { ProfileMenuItem } from "../components/ProfileMenuItem";
 import { useProfileDetails } from "../hooks/useProfileDetails";
 import { useProfileMenu } from "../hooks/useProfileMenu";
 
@@ -66,7 +65,7 @@ export const ProfileScreen = () => {
 
       <AppCard className="py-0">
         {menuItems.map(({ key, ...item }, index) => (
-          <ProfileMenuItem
+          <MenuItem
             key={key}
             {...item}
             showDivider={index < menuItems.length - 1}
@@ -75,7 +74,7 @@ export const ProfileScreen = () => {
       </AppCard>
 
       <AppCard className="py-0">
-        <ProfileMenuItem {...signOut} />
+        <MenuItem {...signOut} />
       </AppCard>
     </ScrollView>
   );

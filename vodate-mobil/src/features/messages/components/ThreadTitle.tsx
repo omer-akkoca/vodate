@@ -1,5 +1,6 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
+import { Pressable } from "react-native";
 
 import { Avatar, Text } from "@src/shared/ui";
 
@@ -11,13 +12,22 @@ interface ThreadTitleProps {
   thread: Thread;
 }
 
-/** Header title of a thread: avatar and username. */
+/** Header title of a thread: avatar and username; opens the details page. */
 export const ThreadTitle = ({ thread }: ThreadTitleProps) => {
   const { t } = useTranslation();
-  const { username, avatarUrl } = thread;
+  const { userId, username, avatarUrl } = thread;
 
   return (
-    <View className="flex-row items-center gap-2">
+    <Pressable
+      onPress={() =>
+        router.push({ pathname: "/conversation-details", params: { userId } })
+      }
+      hitSlop={8}
+      accessibilityRole="button"
+      accessibilityLabel={t("messages.details.open", { username })}
+      testID="thread-title"
+      className="flex-row items-center gap-2 active:opacity-60"
+    >
       <Avatar
         uri={avatarUrl}
         size={AVATAR_SIZE}
@@ -26,6 +36,6 @@ export const ThreadTitle = ({ thread }: ThreadTitleProps) => {
       <Text variant="button" numberOfLines={1}>
         {t("messages.username", { username })}
       </Text>
-    </View>
+    </Pressable>
   );
 };

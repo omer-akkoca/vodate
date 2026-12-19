@@ -48,6 +48,27 @@ export const blockedUserRowSchema = z.object({
   avatar_url: z.string().nullable(),
 });
 
+/** One entry of `get_conversation_details().category_stats`. */
+export const categoryMatchSchema = z.object({
+  slug: z.string(),
+  name: z.string(),
+  emoji: z.string().nullable(),
+  common: z.coerce.number(),
+  same: z.coerce.number(),
+  pct: z.coerce.number().nullable(),
+});
+
+/** The row of `get_conversation_details()`. `numeric` may arrive as a string. */
+export const conversationDetailsRowSchema = z.object({
+  user_id: z.string(),
+  username: z.string(),
+  display_name: z.string().nullable(),
+  avatar_url: z.string().nullable(),
+  overall_pct: z.coerce.number().nullable(),
+  total_common: z.coerce.number(),
+  category_stats: z.array(categoryMatchSchema),
+});
+
 /** The message box; an empty message disables "send" instead of an error. */
 export const messageDraftSchema = z.object({
   body: z.string().trim().min(1).max(MESSAGE_MAX),

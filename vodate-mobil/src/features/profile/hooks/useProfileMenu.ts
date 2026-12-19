@@ -6,18 +6,18 @@ import { useTranslation } from "react-i18next";
 import { logger } from "@src/core/monitoring/logger";
 import { useSignOut } from "@src/features/auth";
 import { HELP_CENTER_URL, PRIVACY_POLICY_URL } from "@src/shared/constants";
+import type { MenuItemProps } from "@src/shared/ui";
 
-import type { ProfileMenuItemProps } from "../components/ProfileMenuItem";
 import { useMatchingToggle } from "./useMatchingToggle";
 import { useDarkModeToggle } from "./useThemePreference";
 
 // `showDivider` is decided by the screen from the item's position.
-type MenuItem = ProfileMenuItemProps & { key: string };
+type MenuItem = MenuItemProps & { key: string };
 
 interface ProfileMenu {
   items: MenuItem[];
   /** Shown on its own, in a separate card; not part of a list, so no `key`. */
-  signOut: ProfileMenuItemProps;
+  signOut: MenuItemProps;
 }
 
 const openLink = (url: string) => {

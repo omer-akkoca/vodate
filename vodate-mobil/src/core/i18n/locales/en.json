@@ -381,6 +381,22 @@
       "notMatched": "You no longer match with this person.",
       "matchingDisabled": "You're not open to matches. Turn it on in your profile to send new message requests.",
       "invalid": "Couldn't send the message. Please check it."
+    },
+    "details": {
+      "title": "Contact info",
+      "open": "Open @{{username}}'s info",
+      "overall": "Overall match",
+      "overallLabel": "Overall match {{value}}, {{common}}",
+      "categories": "Match by category",
+      "categoryLabel": "{{name}} match {{value}}",
+      "common_one": "{{formatted}} common vote",
+      "common_other": "{{formatted}} common votes",
+      "noCommon": "No common votes yet",
+      "noValue": "—",
+      "clear": "Clear chat",
+      "clearTitle": "Clear this chat?",
+      "clearMessage": "All messages you sent in this chat will be deleted for both of you. This can't be undone.",
+      "clearConfirm": "Clear"
     }
   }
 }

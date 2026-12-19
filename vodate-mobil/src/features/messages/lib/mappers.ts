@@ -2,11 +2,18 @@ import type { z } from "zod";
 
 import type {
   blockedUserRowSchema,
+  conversationDetailsRowSchema,
   conversationRowSchema,
   messageRowSchema,
   threadRowSchema,
 } from "../schemas/messages.schema";
-import type { BlockedUser, Conversation, Message, Thread } from "../types";
+import type {
+  BlockedUser,
+  Conversation,
+  ConversationDetails,
+  Message,
+  Thread,
+} from "../types";
 
 export const toConversation = (
   row: z.infer<typeof conversationRowSchema>,
@@ -43,4 +50,16 @@ export const toBlockedUser = (
   userId: row.user_id,
   username: row.username,
   avatarUrl: row.avatar_url,
+});
+
+export const toConversationDetails = (
+  row: z.infer<typeof conversationDetailsRowSchema>,
+): ConversationDetails => ({
+  userId: row.user_id,
+  username: row.username,
+  displayName: row.display_name,
+  avatarUrl: row.avatar_url,
+  overallPct: row.overall_pct,
+  totalCommon: row.total_common,
+  categories: row.category_stats,
 });

@@ -16,6 +16,7 @@ export { Avatar, type AvatarProps } from "./Avatar";
 export { BackButton, type BackButtonProps } from "./BackButton";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { IconButton, type IconButtonProps } from "./IconButton";
+export { MenuItem, type MenuItemProps } from "./MenuItem";
 export { NativeSlider, type NativeSliderProps } from "./NativeSlider";
 export { StickyFooter, type StickyFooterProps } from "./StickyFooter";
 export { Toggle, type ToggleProps } from "./Toggle";

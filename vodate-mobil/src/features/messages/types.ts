@@ -58,6 +58,33 @@ export interface BlockedUser {
   avatarUrl: string | null;
 }
 
+/** Agreement with the other user in one category. */
+export interface CategoryMatch {
+  slug: string;
+  name: string;
+  emoji: string | null;
+  /** Events both users voted on. */
+  common: number;
+  /** Of those, how many on the same side. */
+  same: number;
+  /** 0–100; `null` without common votes. */
+  pct: number | null;
+}
+
+/** The other user of a thread, for the details page. */
+export interface ConversationDetails {
+  userId: string;
+  username: string;
+  /** `null` when the user hasn't set one. */
+  displayName: string | null;
+  avatarUrl: string | null;
+  /** 0–100; `null` without common votes. */
+  overallPct: number | null;
+  totalCommon: number;
+  /** Every active category, in admin-defined order. */
+  categories: CategoryMatch[];
+}
+
 export type ThreadItem =
   | { type: "day"; key: string; date: Date }
   | { type: "message"; key: string; message: Message; date: Date };

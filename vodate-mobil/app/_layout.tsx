@@ -90,6 +90,10 @@ function RootNavigator() {
             name="messages/[userId]"
             options={detailScreenOptions}
           />
+          <Stack.Screen
+            name="conversation-details"
+            options={detailScreenOptions}
+          />
           <Stack.Screen name="blocked-users" options={detailScreenOptions} />
           <Stack.Screen
             name="report-user"

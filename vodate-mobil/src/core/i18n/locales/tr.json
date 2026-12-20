@@ -66,7 +66,8 @@
       "invalidCredentials": "E-posta veya şifre hatalı.",
       "emailNotConfirmed": "Giriş yapmadan önce e-posta adresini doğrulaman gerekiyor.",
       "emailTaken": "Bu e-posta adresiyle zaten bir hesap var.",
-      "weakPassword": "Bu şifre çok zayıf, daha güçlü bir şifre seç."
+      "weakPassword": "Bu şifre çok zayıf, daha güçlü bir şifre seç.",
+      "accountDeleted": "Bu hesap silinmiş. Geri açmak için destekle iletişime geç."
     },
     "signOut": {
       "label": "Çıkış yap",
@@ -77,10 +78,9 @@
   "home": {
     "header": {
       "brand": "vodate",
-      "notifications": "Bildirimler"
-    },
-    "notifications": {
-      "empty": "Henüz bildirimin yok."
+      "notifications": "Bildirimler",
+      "notificationsUnread_one": "{{count}} okunmamış bildirim",
+      "notificationsUnread_other": "{{count}} okunmamış bildirim"
     },
     "welcome": "Hoş geldin, {{name}}",
     "welcomeNoName": "Hoş geldin",
@@ -92,8 +92,7 @@
     "pages": {
       "matches": "Eşleşmelerim",
       "monthlyTop": "Ayın haklıları",
-      "cityTop": "Şehrin en haklıları",
-      "notifications": "Bildirimler"
+      "cityTop": "Şehrin en haklıları"
     },
     "monthlyTop": {
       "title": "{{month}} Ayının Haklıları",
@@ -186,14 +185,48 @@
     "avatarLabel": "Profil fotoğrafı",
     "menu": {
       "editProfile": "Profili düzenle",
-      "darkMode": "Karanlık mod",
+      "settings": "Ayarlar",
       "matching": "Eşleşmeye açık",
       "privacyPolicy": "Gizlilik Politikası",
+      "termsOfUse": "Kullanım Koşulları",
       "helpCenter": "Yardım Merkezi",
       "blockedUsers": "Engellenen kullanıcılar"
     },
     "matching": {
       "saveFailed": "Ayar kaydedilemedi. Bağlantını kontrol edip tekrar dene."
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "notifications": "Bildirim ayarları",
+      "theme": "Tema",
+      "language": "Dil",
+      "deleteAccount": "Hesabımı sil",
+      "themeOptions": {
+        "system": "Sistem",
+        "light": "Açık",
+        "dark": "Koyu"
+      },
+      "languageOptions": {
+        "system": "Sistem",
+        "tr": "Türkçe",
+        "en": "English"
+      }
+    },
+    "notificationSettings": {
+      "title": "Bildirim ayarları",
+      "saveFailed": "Ayar kaydedilemedi. Tekrar dene.",
+      "systemOff": "Bildirimler kapalı",
+      "turnOn": "Aç",
+      "messages": "Mesajlar ve istekler",
+      "preview": "Mesaj önizlemesi",
+      "newEvents": "Yeni tartışmalar",
+      "footnote": "Mesaj önizlemesi kapalıyken bildirimde sadece kimden geldiği görünür. Yeni tartışma bildirimleri günde en fazla iki kez gelir."
+    },
+    "deleteAccount": {
+      "confirmTitle": "Hesabın silinsin mi?",
+      "confirmMessage": "Profilin, eşleşmelerin ve sohbetlerin kimseye görünmeyecek ve bu hesapla bir daha giriş yapamayacaksın. Hesabını geri açmak istersen destekle iletişime geçebilirsin.",
+      "confirm": "Hesabımı sil",
+      "failed": "Hesabın silinemedi. Bağlantını kontrol edip tekrar dene."
     },
     "edit": {
       "title": "Profili düzenle",
@@ -396,6 +429,35 @@
       "clearTitle": "Sohbet temizlensin mi?",
       "clearMessage": "Bu sohbette gönderdiğin tüm mesajlar iki taraf için de silinir. Bu işlem geri alınamaz.",
       "clearConfirm": "Temizle"
+    }
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "someone": "Biri",
+    "relative": {
+      "second": "{{count}}sn",
+      "minute": "{{count}}dk",
+      "hour": "{{count}}s"
+    },
+    "list": {
+      "message_request": "@{{username}} sana mesaj isteği gönderdi.",
+      "request_accepted": "@{{username}} mesaj isteğini kabul etti. Artık mesajlaşabilirsiniz.",
+      "newEvent": "Gündemde yeni bir tartışma var. Sence kim haklı?",
+      "newEventTitled": "Yeni tartışma: {{title}}"
+    },
+    "empty": {
+      "title": "Henüz bildirimin yok",
+      "description": "Mesaj istekleri ve yeni tartışmalar burada görünecek."
+    },
+    "channels": {
+      "messages": "Mesajlar",
+      "events": "Yeni tartışmalar"
+    },
+    "prompt": {
+      "title": "Bildirimleri açalım mı?",
+      "message": "Yeni bir mesaj ya da mesaj isteği geldiğinde, uygulama kapalıyken de haberin olsun.",
+      "later": "Şimdi değil",
+      "allow": "Bildirimleri aç"
     }
   }
 }

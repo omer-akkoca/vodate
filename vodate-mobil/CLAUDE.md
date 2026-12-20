@@ -13,8 +13,9 @@ Kütüphanelerin tamamı `package.json`'da. Burada sadece koddan çıkarılamaya
 - Uygulama geneli istemci state'i Redux Toolkit ile. Kalıcılık `@src/store/persistence` üzerinden MMKV'ye; `redux-persist` kullanılmaz.
 - Stil NativeWind + tailwind-variants; className birleştirme `cn` ile. Tüm metinler `@src/shared/ui`'deki `Text` ile yazılır (`variant` + `tone`); react-native `Text` import'u lint'te yasaktır. Form input'ları `@src/shared/ui`'deki `TextField` ile yazılır (`control` + `name` alır, `Controller` içindedir). Listeler FlashList, görseller expo-image.
 - Auth: e-posta/şifre; Apple ve Google native idToken → Supabase; X için Supabase Twitter OAuth (PKCE, `vodatemobil://auth/callback`).
-- Tema: renkler `@src/core/theme/tokens.ts`'te; `ThemeProvider` bunları CSS değişkeni olarak verir, className'de `bg-background`, `text-foreground` vb. kullanılır. Varsayılan olarak sistem light/dark'ını takip eder; profildeki karanlık mod anahtarı tercihi `profile` feature'ının `theme` slice'ına yazar (MMKV'de kalıcı, çıkışta sıfırlanmaz) ve `useApplyThemePreference` bunu NativeWind `colorScheme.set` ile uygular.
-- Varsayılan dil TR.
+- Tema: renkler `@src/core/theme/tokens.ts`'te; `ThemeProvider` bunları CSS değişkeni olarak verir, className'de `bg-background`, `text-foreground` vb. kullanılır. Varsayılan olarak sistem light/dark'ını takip eder; Ayarlar'daki tema seçimi (Sistem/Açık/Koyu) `profile` feature'ının `theme` slice'ına yazar (MMKV'de kalıcı, çıkışta sıfırlanmaz) ve `useApplyThemePreference` bunu NativeWind `colorScheme.set` ile uygular.
+- Varsayılan dil TR. Ayarlar'daki dil seçimi (Sistem/Türkçe/English) `profile` feature'ının `language` slice'ına yazar (tema gibi kalıcı, çıkışta sıfırlanmaz); `useApplyLanguagePreference` i18next'e uygular.
+- Hesap silme soft delete'tir: `delete_my_account` RPC'si `profiles.deleted_at` yazar ve auth kullanıcısını banlar; veri silinmez, hesap destek talebiyle elle geri açılır. Başka kullanıcıları listeleyen her security definer fonksiyon `deleted_at is null` filtrelemelidir.
 
 ## Mimari
 
@@ -25,7 +26,7 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 - `src/core/`: altyapı (config, i18n, monitoring, providers, query, storage, supabase, theme). İş mantığı içermez; feature ve store import etmez.
 - `src/shared/`: domain bilmeyen ortak parçalar. Bir şey ancak en az iki feature kullanınca buraya taşınır. Feature ve store import etmez.
 - `src/features/<ad>/`: domain kodu. Dışarıya sadece `index.ts` ile açılır; başka bir feature'ın iç dosyası import edilmez.
-  - `auth` hiçbir feature'a bağımlı değildir; `profile` ve `onboarding` auth'a, `onboarding` ayrıca `profile`'a (`profile` onboarding'e bağımlı olamaz) ve tweet kartı ile oy verme için `explore`'a bağımlı olabilir (`explore` onboarding'e bağımlı olamaz). `home` auth'a ve `profile`'a bağımlı olabilir (`profile` home'a bağımlı olamaz). `messages` sadece auth'a bağımlıdır; diğer feature'lar sohbeti import ederek değil `/messages/[userId]` rotasına giderek açar.
+  - `auth` hiçbir feature'a bağımlı değildir; `profile` ve `onboarding` auth'a, `onboarding` ayrıca `profile`'a (`profile` onboarding'e bağımlı olamaz) ve tweet kartı ile oy verme için `explore`'a bağımlı olabilir (`explore` onboarding'e bağımlı olamaz). `home` auth'a ve `profile`'a bağımlı olabilir (`profile` home'a bağımlı olamaz). `messages` sadece auth'a bağımlıdır; diğer feature'lar sohbeti import ederek değil `/messages/[userId]` rotasına giderek açar. `notifications` sadece auth'a bağımlıdır; `home` (zil rozeti) ve `profile` (bildirim ayarları, çıkışta token silme) ona bağımlı olabilir.
     Dosya düzeyindeki yapı: `docs/architecture.md`.
     Bu sınırları eslint-plugin-boundaries denetler; lint'teki bir boundaries hatası mimari ihlal demektir, kuralı gevşeterek değil kodu taşıyarak çöz.
 

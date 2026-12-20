@@ -21,6 +21,8 @@ interface BaseProps {
 interface LinkProps extends BaseProps {
   onPress: () => void;
   loading?: boolean;
+  /** Current choice shown before the chevron (e.g. "System"). */
+  value?: string;
   toggle?: never;
 }
 
@@ -34,6 +36,7 @@ interface ToggleRowProps extends BaseProps {
   };
   onPress?: never;
   loading?: never;
+  value?: never;
 }
 
 export type MenuItemProps = LinkProps | ToggleRowProps;
@@ -46,6 +49,7 @@ export const MenuItem = ({
   label,
   onPress,
   loading = false,
+  value,
   toggle,
   showDivider = false,
   destructive = false,
@@ -66,17 +70,24 @@ export const MenuItem = ({
       color={destructive ? colors.danger : colors.primary}
     />
   ) : (
-    <SymbolView
-      name={{ ios: "chevron.right", android: "chevron_right" }}
-      size={CHEVRON_SIZE}
-      tintColor={colors["foreground-secondary"]}
-    />
+    <>
+      {value ? (
+        <Text tone="secondary" numberOfLines={1}>
+          {value}
+        </Text>
+      ) : null}
+      <SymbolView
+        name={{ ios: "chevron.right", android: "chevron_right" }}
+        size={CHEVRON_SIZE}
+        tintColor={colors["foreground-secondary"]}
+      />
+    </>
   );
 
   return (
     <Pressable
       accessibilityRole={toggle ? "switch" : "button"}
-      accessibilityLabel={label}
+      accessibilityLabel={value ? `${label}, ${value}` : label}
       accessibilityState={
         toggle
           ? { checked: toggle.value, disabled: toggle.disabled }

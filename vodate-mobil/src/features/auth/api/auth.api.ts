@@ -13,7 +13,7 @@ import { Platform } from "react-native";
 import { env } from "@src/core/config/env";
 import { supabase } from "@src/core/supabase/client";
 
-import { AuthCancelledError } from "../lib/errors";
+import { AccountDeletedError, AuthCancelledError } from "../lib/errors";
 import { parseOAuthCallback } from "../lib/parseOAuthCallback";
 import type { PasswordCredentials } from "../types";
 
@@ -129,7 +129,10 @@ export const signInWithX = async (): Promise<Session> => {
   if (result.type !== "success") throw new AuthCancelledError();
 
   const callback = parseOAuthCallback(result.url);
-  if (callback.type === "error") throw new Error(callback.error);
+  if (callback.type === "error") {
+    if (callback.errorCode === "user_banned") throw new AccountDeletedError();
+    throw new Error(callback.error);
+  }
   if (callback.type === "invalid") {
     throw new Error("OAuth callback did not contain a code");
   }

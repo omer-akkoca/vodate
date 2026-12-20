@@ -8,11 +8,12 @@ const prettierConfig = require("eslint-config-prettier/flat");
 // Mirrors the "Mimari" section of CLAUDE.md; change both together.
 const FEATURE_DEPENDENCIES = {
   auth: [],
-  profile: ["auth"],
+  profile: ["auth", "notifications"],
   onboarding: ["auth", "profile", "explore"],
-  home: ["auth", "profile"],
+  home: ["auth", "profile", "notifications"],
   explore: [],
   messages: ["auth"],
+  notifications: ["auth"],
 };
 
 const featureIndex = (names) => ({

@@ -28,6 +28,11 @@ export interface SelectSheetProps {
   isLoading: boolean;
   /** Shows a search box above the list. Default `false`. */
   searchable?: boolean;
+  /**
+   * Sizes to its content instead of filling the sheet: rows are laid out
+   * without a scrolling list. Only for short lists. Default `false`.
+   */
+  fitContent?: boolean;
   initialId: number | null;
   labels: SelectSheetLabels;
   onSave: (id: number) => void;
@@ -38,6 +43,7 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
   items,
   isLoading,
   searchable = false,
+  fitContent = false,
   initialId,
   labels,
   onSave,
@@ -51,7 +57,7 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
   };
 
   return (
-    <View className="flex-1 bg-background">
+    <View className={cn("bg-background", !fitContent && "flex-1")}>
       <View className="gap-4 px-6 pt-6 pb-2">
         <Text variant="heading">{title}</Text>
         {searchable ? (
@@ -73,6 +79,17 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
 
       {isLoading ? (
         <ActivityIndicator className="mt-6" color={colors.primary} />
+      ) : fitContent ? (
+        <View className="pb-4">
+          {sheet.items.map((item) => (
+            <SelectSheetRow
+              key={item.id}
+              item={item}
+              selected={item.id === sheet.selectedId}
+              onPress={() => sheet.select(item.id)}
+            />
+          ))}
+        </View>
       ) : (
         <FlashList
           data={sheet.items}
@@ -86,38 +103,17 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
               {labels.empty}
             </Text>
           }
-          renderItem={({ item }) => {
-            const selected = item.id === sheet.selectedId;
-            return (
-              <Pressable
-                accessibilityRole="radio"
-                accessibilityState={{ selected }}
-                onPress={() => sheet.select(item.id)}
-                className={cn(
-                  "mx-4 h-12 flex-row items-center justify-between rounded-xl border-2 px-2 active:opacity-60",
-                  selected ? "border-primary" : "border-transparent",
-                )}
-              >
-                <Text
-                  tone={selected ? "primary" : "default"}
-                  className={selected ? "font-medium" : undefined}
-                >
-                  {item.name}
-                </Text>
-                {selected ? (
-                  <SymbolView
-                    name={{ ios: "checkmark", android: "check" }}
-                    size={18}
-                    tintColor={colors.primary}
-                  />
-                ) : null}
-              </Pressable>
-            );
-          }}
+          renderItem={({ item }) => (
+            <SelectSheetRow
+              item={item}
+              selected={item.id === sheet.selectedId}
+              onPress={() => sheet.select(item.id)}
+            />
+          )}
         />
       )}
 
-      <StickyFooter>
+      <StickyFooter atBottomEdge={!fitContent}>
         <Button
           label={labels.save}
           onPress={save}
@@ -125,5 +121,45 @@ export const SelectSheet: React.FC<SelectSheetProps> = ({
         />
       </StickyFooter>
     </View>
+  );
+};
+
+interface SelectSheetRowProps {
+  item: SelectOption;
+  selected: boolean;
+  onPress: () => void;
+}
+
+const SelectSheetRow: React.FC<SelectSheetRowProps> = ({
+  item,
+  selected,
+  onPress,
+}) => {
+  const { colors } = useColorScheme();
+
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      className={cn(
+        "mx-4 h-12 flex-row items-center justify-between rounded-xl border-2 px-2 active:opacity-60",
+        selected ? "border-primary" : "border-transparent",
+      )}
+    >
+      <Text
+        tone={selected ? "primary" : "default"}
+        className={selected ? "font-medium" : undefined}
+      >
+        {item.name}
+      </Text>
+      {selected ? (
+        <SymbolView
+          name={{ ios: "checkmark", android: "check" }}
+          size={18}
+          tintColor={colors.primary}
+        />
+      ) : null}
+    </Pressable>
   );
 };

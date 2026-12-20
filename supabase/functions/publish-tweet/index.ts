@@ -116,6 +116,9 @@ Deno.serve(async (req) => {
   const { data: event } = await admin.from('events').select('id, status').eq('id', body.eventId).maybeSingle()
   if (!event) return fail(404, 'event_not_found', 'Olay bulunamadı.')
   if (event.status === 'published') return json({ alreadyPublished: true, eventId: event.id })
+  if (event.status === 'fetched') {
+    return fail(400, 'not_saved', 'Yayına almadan önce taslağı kaydetmelisin.')
+  }
 
   const { count: sideCount } = await admin
     .from('sides')
@@ -161,5 +164,10 @@ Deno.serve(async (req) => {
     return fail(400, 'publish_rejected', publishError.message)
   }
 
-  return json({ alreadyPublished: false, event: published, uploadedMedia: uploaded })
+  // 6. Kullanıcılara duyur (bildirim listesi + günlük sınırla push).
+  // Hata yayını geri almaz; olay yayında kalır.
+  const { data: pushed, error: fanoutError } = await admin.rpc('fanout_new_event', { p_event_id: event.id })
+  if (fanoutError) console.error('fanout_new_event', fanoutError.message)
+
+  return json({ alreadyPublished: false, event: published, uploadedMedia: uploaded, pushedUsers: pushed ?? 0 })
 })

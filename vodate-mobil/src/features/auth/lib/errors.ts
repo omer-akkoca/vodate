@@ -5,3 +5,14 @@ export class AuthCancelledError extends Error {
     this.name = "AuthCancelledError";
   }
 }
+
+/**
+ * Thrown by `api/` when an OAuth redirect says the user is banned, which is
+ * how a deleted account is locked out.
+ */
+export class AccountDeletedError extends Error {
+  constructor() {
+    super("Account is deleted");
+    this.name = "AccountDeletedError";
+  }
+}

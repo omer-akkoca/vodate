@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       categories: {
@@ -189,12 +214,71 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          event_id: string | null
+          id: string
+          pushed_at: string | null
+          read_at: string | null
+          type: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          event_id?: string | null
+          id?: string
+          pushed_at?: string | null
+          read_at?: string | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          event_id?: string | null
+          id?: string
+          pushed_at?: string | null
+          read_at?: string | null
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profile_private: {
         Row: {
           birth_date: string | null
           created_at: string
           id: string
           matching_enabled: boolean
+          notify_message_preview: boolean
+          notify_messages: boolean
+          notify_new_events: boolean
           phone: string | null
           province_id: number | null
           updated_at: string
@@ -205,6 +289,9 @@ export type Database = {
           created_at?: string
           id: string
           matching_enabled?: boolean
+          notify_message_preview?: boolean
+          notify_messages?: boolean
+          notify_new_events?: boolean
           phone?: string | null
           province_id?: number | null
           updated_at?: string
@@ -214,6 +301,9 @@ export type Database = {
           created_at?: string
           id?: string
           matching_enabled?: boolean
+          notify_message_preview?: boolean
+          notify_messages?: boolean
+          notify_new_events?: boolean
           phone?: string | null
           province_id?: number | null
           updated_at?: string
@@ -239,6 +329,7 @@ export type Database = {
         Row: {
           avatar_url: string | null
           created_at: string
+          deleted_at: string | null
           display_name: string | null
           gender: Database["public"]["Enums"]["gender"] | null
           id: string
@@ -250,6 +341,7 @@ export type Database = {
         Insert: {
           avatar_url?: string | null
           created_at?: string
+          deleted_at?: string | null
           display_name?: string | null
           gender?: Database["public"]["Enums"]["gender"] | null
           id: string
@@ -260,6 +352,7 @@ export type Database = {
         Update: {
           avatar_url?: string | null
           created_at?: string
+          deleted_at?: string | null
           display_name?: string | null
           gender?: Database["public"]["Enums"]["gender"] | null
           id?: string
@@ -284,6 +377,39 @@ export type Database = {
           name?: string
         }
         Relationships: []
+      }
+      push_tokens: {
+        Row: {
+          locale: string
+          platform: string
+          token: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          locale: string
+          platform: string
+          token: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          locale?: string
+          platform?: string
+          token?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_tokens_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sides: {
         Row: {
@@ -595,6 +721,7 @@ export type Database = {
     }
     Functions: {
       block_user: { Args: { p_user_id: string }; Returns: undefined }
+      can_notify: { Args: { p_actor: string; p_to: string }; Returns: boolean }
       cast_vote: {
         Args: { p_event_id: string; p_side_id: string }
         Returns: {
@@ -619,6 +746,7 @@ export type Database = {
         Returns: {
           avatar_url: string | null
           created_at: string
+          deleted_at: string | null
           display_name: string | null
           gender: Database["public"]["Enums"]["gender"] | null
           id: string
@@ -633,10 +761,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       delete_my_messages: {
         Args: { p_conversation_id: string }
         Returns: undefined
       }
+      fanout_new_event: { Args: { p_event_id: string }; Returns: number }
       find_matches: {
         Args: {
           p_genders: Database["public"]["Enums"]["gender"][]
@@ -727,7 +860,25 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_notifications: {
+        Args: { p_before?: string; p_before_id?: string }
+        Returns: {
+          actor_avatar_url: string
+          actor_id: string
+          actor_username: string
+          created_at: string
+          event_id: string
+          event_title: string
+          id: string
+          is_read: boolean
+          type: string
+        }[]
+      }
       get_unread_count: { Args: Record<PropertyKey, never>; Returns: number }
+      get_unread_notification_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_blocked_pair: { Args: { a: string; b: string }; Returns: boolean }
       lock_user_pair: { Args: { a: string; b: string }; Returns: undefined }
@@ -735,15 +886,24 @@ export type Database = {
         Args: { p_conversation_id: string; p_read_until: string }
         Returns: undefined
       }
+      mark_notifications_read: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       messaging_uid: { Args: Record<PropertyKey, never>; Returns: string }
       notify_conversation: {
         Args: { p_conversation_id: string; p_other: string; p_to: string }
+        Returns: undefined
+      }
+      register_push_token: {
+        Args: { p_locale: string; p_platform: string; p_token: string }
         Returns: undefined
       }
       report_user: {
         Args: { p_reason: string; p_user_id: string }
         Returns: undefined
       }
+      request_push: { Args: { p_payload: Json }; Returns: undefined }
       respond_message_request: {
         Args: { p_accept: boolean; p_conversation_id: string }
         Returns: undefined
@@ -778,6 +938,7 @@ export type Database = {
         Returns: number
       }
       unblock_user: { Args: { p_user_id: string }; Returns: undefined }
+      unregister_push_token: { Args: { p_token: string }; Returns: undefined }
     }
     Enums: {
       gender: "female" | "male" | "other"
@@ -906,6 +1067,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {
       gender: ["female", "male", "other"],

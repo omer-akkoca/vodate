@@ -2,8 +2,9 @@ import { logger } from "@src/core/monitoring/logger";
 import { storageKeys } from "@src/core/storage/keys";
 import { appStorage } from "@src/core/storage/mmkv";
 import { parseMatchFilters } from "@src/features/home";
+import { parsePushPromptState } from "@src/features/notifications";
 import { parseOnboardingState } from "@src/features/onboarding";
-import { parseThemeState } from "@src/features/profile";
+import { parseLanguageState, parseThemeState } from "@src/features/profile";
 
 import type { RootState } from "./rootReducer";
 
@@ -31,6 +32,8 @@ export const persistedSlices: PersistedSlices = {
     parse: parseOnboardingState,
   },
   theme: { key: storageKeys.theme, parse: parseThemeState },
+  language: { key: storageKeys.language, parse: parseLanguageState },
+  pushPrompt: { key: storageKeys.pushPrompt, parse: parsePushPromptState },
 };
 
 const entries = (slices: PersistedSlices) =>

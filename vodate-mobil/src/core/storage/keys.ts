@@ -10,4 +10,6 @@ export const storageKeys = {
   matchFilters: "home.matchFilters",
   onboardingDraft: "onboarding.draft",
   theme: "profile.theme",
+  language: "profile.language",
+  pushPrompt: "notifications.pushPrompt",
 } as const;

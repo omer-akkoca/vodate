@@ -9,6 +9,9 @@ export const profileKeys = {
   saveProvince: () => [...profileKeys.all, "saveProvince"] as const,
   saveMatchingEnabled: () =>
     [...profileKeys.all, "saveMatchingEnabled"] as const,
+  saveNotificationPreference: (field: string) =>
+    [...profileKeys.all, "saveNotificationPreference", field] as const,
+  deleteAccount: () => [...profileKeys.all, "deleteAccount"] as const,
 };
 
 /** Province reference data; outside `profileKeys.all` so profile invalidation never refetches it. */

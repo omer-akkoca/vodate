@@ -412,3 +412,7 @@ verify_jwt = false
 
 [functions.publish-tweet]
 verify_jwt = false
+
+# Called by the database (pg_net) with x-push-secret, not a user JWT.
+[functions.send-push]
+verify_jwt = false

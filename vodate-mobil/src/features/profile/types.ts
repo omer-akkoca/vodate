@@ -5,11 +5,20 @@ export type Profile = Pick<
   "id" | "username" | "display_name" | "avatar_url" | "onboarding_completed_at"
 >;
 
-/** Owner-only fields of `profile_private`: edit screen and matching setting. */
+/** Owner-only fields of `profile_private`: edit screen and settings. */
 export type PrivateProfile = Pick<
   Tables<"profile_private">,
-  "phone" | "province_id" | "matching_enabled"
+  | "phone"
+  | "province_id"
+  | "matching_enabled"
+  | "notify_messages"
+  | "notify_message_preview"
+  | "notify_new_events"
 >;
+
+/** Notification switches stored in `profile_private`. */
+export type NotificationPreference =
+  "notify_messages" | "notify_message_preview" | "notify_new_events";
 
 export interface ProfileDetails {
   avatarUrl: string | null;
@@ -35,4 +44,11 @@ export type ThemePreference = "system" | "light" | "dark";
 
 export interface ThemeState {
   preference: ThemePreference;
+}
+
+/** App language; "system" follows the device languages. */
+export type LanguagePreference = "system" | "tr" | "en";
+
+export interface LanguageState {
+  preference: LanguagePreference;
 }

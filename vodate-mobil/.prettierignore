@@ -10,3 +10,6 @@ web-build/
 
 # Written by Icon Composer
 assets/expo.icon/
+
+# Downloaded from Firebase; keep as is.
+google-services.json

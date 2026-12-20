@@ -19,7 +19,9 @@ export const getPrivateProfile = async (
 ): Promise<PrivateProfile | null> => {
   const { data, error } = await supabase
     .from("profile_private")
-    .select("phone, province_id, matching_enabled")
+    .select(
+      "phone, province_id, matching_enabled, notify_messages, notify_message_preview, notify_new_events",
+    )
     .eq("id", userId)
     .maybeSingle();
   if (error) throw error;
@@ -44,7 +46,12 @@ export const updateProfile = async (
 
 export type PrivateProfileUpdate = Pick<
   TablesUpdate<"profile_private">,
-  "phone" | "province_id" | "matching_enabled"
+  | "phone"
+  | "province_id"
+  | "matching_enabled"
+  | "notify_messages"
+  | "notify_message_preview"
+  | "notify_new_events"
 >;
 
 export const updatePrivateProfile = async (
@@ -55,6 +62,15 @@ export const updatePrivateProfile = async (
     .from("profile_private")
     .update(values)
     .eq("id", userId);
+  if (error) throw error;
+};
+
+/**
+ * Soft-deletes the signed-in user's account: hidden from everyone and banned
+ * from signing in again. Support can restore it on request.
+ */
+export const deleteMyAccount = async (): Promise<void> => {
+  const { error } = await supabase.rpc("delete_my_account");
   if (error) throw error;
 };
 

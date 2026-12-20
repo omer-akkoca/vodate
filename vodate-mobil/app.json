@@ -20,7 +20,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.omerakkoca.vodatemobil"
+      "package": "com.omerakkoca.vodatemobil",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "server",
@@ -93,11 +94,29 @@
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#208AEF",
+          "defaultChannel": "messages"
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d5a9d7cd-6cd3-41ef-8b09-43b410c64994"
+      }
+    },
+    "owner": "omer_akkoca"
   }
 }

@@ -3,7 +3,7 @@ import { useCallback } from "react";
 
 import {
   getPushPermission,
-  isPushSupported,
+  canAskPushPermission,
   openSystemSettings,
   requestPushPermission,
 } from "../api/pushDevice.api";
@@ -20,7 +20,7 @@ export const usePushPermission = () => {
     queryKey: notificationsKeys.permission(),
     queryFn: getPushPermission,
     staleTime: 0,
-    enabled: isPushSupported(),
+    enabled: canAskPushPermission(),
   });
 
   const request = useCallback(async (): Promise<PushPermission> => {
@@ -30,7 +30,7 @@ export const usePushPermission = () => {
   }, [queryClient]);
 
   return {
-    /** `undefined` while loading or on a simulator. */
+    /** `undefined` while loading or off mobile. */
     permission: data,
     request,
     openSettings: openSystemSettings,

@@ -27,13 +27,11 @@ const toPermission = (
 export const getPushPermission = async (): Promise<PushPermission> =>
   toPermission((await Notifications.getPermissionsAsync()).status);
 
-/** Shows the OS prompt (only once per install on iOS). */
 export const requestPushPermission = async (): Promise<PushPermission> =>
   toPermission((await Notifications.requestPermissionsAsync()).status);
 
 export const openSystemSettings = () => Linking.openSettings();
 
-/** EAS project id; Expo push tokens can't be made without one. */
 const getProjectId = (): string | undefined => {
   const fromExtra: unknown = Constants.expoConfig?.extra?.eas?.projectId;
   return typeof fromExtra === "string"
@@ -41,16 +39,15 @@ const getProjectId = (): string | undefined => {
     : (Constants.easConfig?.projectId ?? undefined);
 };
 
-export const isPushSupported = () =>
-  Device.isDevice && (Platform.OS === "ios" || Platform.OS === "android");
+export const canAskPushPermission = () =>
+  Platform.OS === "ios" || Platform.OS === "android";
 
-/**
- * This device's Expo push token, or `null` when it can't have one (simulator,
- * no EAS project id). Call only with permission granted.
- */
+const canGetPushToken = () =>
+  Platform.OS === "android" || (Platform.OS === "ios" && Device.isDevice);
+
 export const getExpoPushToken = async (): Promise<string | null> => {
   const projectId = getProjectId();
-  if (!isPushSupported() || !projectId) return null;
+  if (!canGetPushToken() || !projectId) return null;
   const { data } = await Notifications.getExpoPushTokenAsync({ projectId });
   return data;
 };
@@ -58,10 +55,6 @@ export const getExpoPushToken = async (): Promise<string | null> => {
 export const pushPlatform = (): "ios" | "android" =>
   Platform.OS === "ios" ? "ios" : "android";
 
-/**
- * Android channels the server sends to (`channelId`). Must exist before the
- * permission prompt on Android 13+. Safe to call again (updates the names).
- */
 export const setupAndroidChannels = async (names: {
   messages: string;
   events: string;
@@ -79,11 +72,6 @@ export const setupAndroidChannels = async (names: {
   ]);
 };
 
-/**
- * Fires with the device (APNs/FCM) token whenever the OS hands one out. Note
- * that fetching an Expo push token fires it too, even if nothing changed.
- * Returns unsubscribe.
- */
 export const onDevicePushToken = (
   listener: (deviceToken: string) => void,
 ): (() => void) => {

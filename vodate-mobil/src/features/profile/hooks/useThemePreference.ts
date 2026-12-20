@@ -1,9 +1,15 @@
 import { colorScheme } from "nativewind";
-import { useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
-import { useColorScheme } from "@src/core/theme";
+import { useSelectSheetOpener } from "@src/shared/hooks/useSelectSheetOpener";
 
+import {
+  optionFromId,
+  optionId,
+  THEME_OPTIONS,
+} from "../lib/preferenceOptions";
 import {
   selectThemePreference,
   themeActions,
@@ -25,14 +31,40 @@ export const useApplyThemePreference = () => {
   }, [preference]);
 };
 
-/** Dark mode switch: on/off reflects the scheme currently on screen. */
-export const useDarkModeToggle = () => {
-  const { scheme } = useColorScheme();
+/** System / light / dark picker: the current choice and a sheet to change it. */
+export const useThemePicker = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
+  const preference = useStoredPreference();
+
+  const items = useMemo(
+    () =>
+      THEME_OPTIONS.map((option, id) => ({
+        id,
+        name: t(`profile.settings.themeOptions.${option}`),
+      })),
+    [t],
+  );
+
+  const onChange = useCallback(
+    (id: number) => {
+      const option = optionFromId(THEME_OPTIONS, id);
+      if (option) dispatch(themeActions.preferenceChanged(option));
+    },
+    [dispatch],
+  );
+
+  const sheet = useSelectSheetOpener({
+    title: t("profile.settings.theme"),
+    items,
+    isLoading: false,
+    searchable: false,
+    value: optionId(THEME_OPTIONS, preference),
+    onChange,
+  });
 
   return {
-    isDark: scheme === "dark",
-    setDark: (dark: boolean) =>
-      dispatch(themeActions.preferenceChanged(dark ? "dark" : "light")),
+    label: t(`profile.settings.themeOptions.${preference}`),
+    open: sheet.open,
   };
 };

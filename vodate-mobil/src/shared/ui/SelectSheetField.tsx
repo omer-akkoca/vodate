@@ -1,12 +1,7 @@
-import { router } from "expo-router";
 import type { SymbolViewProps } from "expo-symbols";
-import { useEffect, useId } from "react";
 
-import {
-  removeSelectSheetRequest,
-  setSelectSheetRequest,
-  type SelectOption,
-} from "@src/shared/lib/selectSheetStore";
+import { useSelectSheetOpener } from "@src/shared/hooks/useSelectSheetOpener";
+import type { SelectOption } from "@src/shared/lib/selectSheetStore";
 
 import { SelectField } from "./SelectField";
 
@@ -42,20 +37,14 @@ export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
   icon,
   hideLabel = false,
 }) => {
-  const id = useId();
-
-  useEffect(() => {
-    setSelectSheetRequest(id, {
-      title: sheetTitle,
-      items,
-      isLoading,
-      searchable,
-      value,
-      onChange,
-    });
-  }, [id, sheetTitle, items, isLoading, searchable, value, onChange]);
-
-  useEffect(() => () => removeSelectSheetRequest(id), [id]);
+  const sheet = useSelectSheetOpener({
+    title: sheetTitle,
+    items,
+    isLoading,
+    searchable,
+    value,
+    onChange,
+  });
 
   return (
     <SelectField
@@ -63,7 +52,7 @@ export const SelectSheetField: React.FC<SelectSheetFieldProps> = ({
       label={label}
       placeholder={placeholder}
       value={items.find((item) => item.id === value)?.name ?? null}
-      onPress={() => router.push({ pathname: "/select-sheet", params: { id } })}
+      onPress={sheet.open}
       disabled={disabled}
       hideLabel={hideLabel}
     />

@@ -8,9 +8,11 @@ import { useColorScheme } from "@src/core/theme";
 import { AuthProvider, useSession } from "@src/features/auth";
 import { useMessagesRealtime } from "@src/features/messages";
 import {
+  useApplyLanguagePreference,
   useApplyThemePreference,
   useOnboardingStatus,
 } from "@src/features/profile";
+import { isFitContentParam } from "@src/shared/lib/selectSheetFitsContent";
 import { StoreProvider } from "@src/store";
 
 // Hidden by RootNavigator once the session and onboarding state are known.
@@ -18,11 +20,12 @@ void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
   useApplyThemePreference();
+  useApplyLanguagePreference();
   useMessagesRealtime();
   const { isLoading: isSessionLoading, isAuthenticated } = useSession();
   const { isLoading: isOnboardingLoading, needsOnboarding } =
     useOnboardingStatus();
-  const { colors } = useColorScheme();
+  const { scheme, colors } = useColorScheme();
 
   const isLoading = isSessionLoading || isOnboardingLoading;
   // Signed in and the profile is known; until then the login screen stays.
@@ -53,7 +56,7 @@ function RootNavigator() {
 
   return (
     <>
-      <StatusBar style="auto" />
+      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerShown: false,
@@ -85,6 +88,11 @@ function RootNavigator() {
             }}
           />
           <Stack.Screen name="profile/edit" options={detailScreenOptions} />
+          <Stack.Screen name="settings" options={detailScreenOptions} />
+          <Stack.Screen
+            name="notification-settings"
+            options={detailScreenOptions}
+          />
           <Stack.Screen name="notifications" options={detailScreenOptions} />
           <Stack.Screen
             name="messages/[userId]"
@@ -112,13 +120,21 @@ function RootNavigator() {
           <Stack.Screen name="auth/sign-up" />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" />
+        {/*
+          Short lists open at their content height (see useSelectSheetOpener).
+          iOS fills the space it adds below such a sheet with the screen
+          background, so that matches the sheet's StickyFooter (app-card).
+        */}
         <Stack.Screen
           name="select-sheet"
-          options={{
+          options={({ route }) => ({
             presentation: "formSheet",
-            sheetAllowedDetents: [0.75],
+            sheetAllowedDetents: isFitContentParam(route.params)
+              ? "fitToContents"
+              : [0.75],
             sheetGrabberVisible: true,
-          }}
+            contentStyle: { backgroundColor: colors["app-card"] },
+          })}
         />
       </Stack>
     </>

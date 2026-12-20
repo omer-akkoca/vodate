@@ -1,1 +1,1 @@
-export { HELP_CENTER_URL, PRIVACY_POLICY_URL } from "./links";
+export { HELP_CENTER_URL, PRIVACY_POLICY_URL, TERMS_OF_USE_URL } from "./links";

@@ -66,7 +66,8 @@
       "invalidCredentials": "E-posta veya şifre hatalı.",
       "emailNotConfirmed": "Giriş yapmadan önce e-posta adresini doğrulaman gerekiyor.",
       "emailTaken": "Bu e-posta adresiyle zaten bir hesap var.",
-      "weakPassword": "Bu şifre çok zayıf, daha güçlü bir şifre seç."
+      "weakPassword": "Bu şifre çok zayıf, daha güçlü bir şifre seç.",
+      "accountDeleted": "Bu hesap silinmiş. Geri açmak için destekle iletişime geç."
     },
     "signOut": {
       "label": "Çıkış yap",
@@ -186,14 +187,43 @@
     "avatarLabel": "Profil fotoğrafı",
     "menu": {
       "editProfile": "Profili düzenle",
-      "darkMode": "Karanlık mod",
+      "settings": "Ayarlar",
       "matching": "Eşleşmeye açık",
       "privacyPolicy": "Gizlilik Politikası",
+      "termsOfUse": "Kullanım Koşulları",
       "helpCenter": "Yardım Merkezi",
       "blockedUsers": "Engellenen kullanıcılar"
     },
     "matching": {
       "saveFailed": "Ayar kaydedilemedi. Bağlantını kontrol edip tekrar dene."
+    },
+    "settings": {
+      "title": "Ayarlar",
+      "notifications": "Bildirim ayarları",
+      "theme": "Tema",
+      "language": "Dil",
+      "deleteAccount": "Hesabımı sil",
+      "themeOptions": {
+        "system": "Sistem",
+        "light": "Açık",
+        "dark": "Koyu"
+      },
+      "languageOptions": {
+        "system": "Sistem",
+        "tr": "Türkçe",
+        "en": "English"
+      }
+    },
+    "notificationSettings": {
+      "title": "Bildirim ayarları",
+      "emptyTitle": "Yakında",
+      "emptyDescription": "Hangi bildirimleri alacağını buradan seçebileceksin."
+    },
+    "deleteAccount": {
+      "confirmTitle": "Hesabın silinsin mi?",
+      "confirmMessage": "Profilin, eşleşmelerin ve sohbetlerin kimseye görünmeyecek ve bu hesapla bir daha giriş yapamayacaksın. Hesabını geri açmak istersen destekle iletişime geçebilirsin.",
+      "confirm": "Hesabımı sil",
+      "failed": "Hesabın silinemedi. Bağlantını kontrol edip tekrar dene."
     },
     "edit": {
       "title": "Profili düzenle",

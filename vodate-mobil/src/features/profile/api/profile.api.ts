@@ -58,6 +58,15 @@ export const updatePrivateProfile = async (
   if (error) throw error;
 };
 
+/**
+ * Soft-deletes the signed-in user's account: hidden from everyone and banned
+ * from signing in again. Support can restore it on request.
+ */
+export const deleteMyAccount = async (): Promise<void> => {
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) throw error;
+};
+
 /** All provinces (81 rows). */
 export const getProvinces = async (): Promise<Province[]> => {
   const { data, error } = await supabase.from("provinces").select("id, name");

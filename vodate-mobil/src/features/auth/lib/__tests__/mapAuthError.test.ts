@@ -1,6 +1,6 @@
 import { AuthApiError } from "@supabase/supabase-js";
 
-import { AuthCancelledError } from "../errors";
+import { AccountDeletedError, AuthCancelledError } from "../errors";
 import { mapAuthError } from "../mapAuthError";
 
 const apiError = (code: string) => new AuthApiError("message", 400, code);
@@ -16,8 +16,15 @@ describe("mapAuthError", () => {
     ["user_already_exists", "auth.errors.emailTaken"],
     ["email_exists", "auth.errors.emailTaken"],
     ["weak_password", "auth.errors.weakPassword"],
+    ["user_banned", "auth.errors.accountDeleted"],
   ])("maps %s to %s", (code, key) => {
     expect(mapAuthError(apiError(code))).toBe(key);
+  });
+
+  it("maps a deleted account from the OAuth redirect", () => {
+    expect(mapAuthError(new AccountDeletedError())).toBe(
+      "auth.errors.accountDeleted",
+    );
   });
 
   it("falls back to the generic error", () => {

@@ -1,6 +1,6 @@
 export type OAuthCallbackResult =
   | { type: "code"; code: string }
-  | { type: "error"; error: string }
+  | { type: "error"; error: string; errorCode: string | null }
   | { type: "invalid" };
 
 const parseParams = (part: string): Map<string, string> => {
@@ -29,7 +29,13 @@ export const parseOAuthCallback = (url: string): OAuthCallbackResult => {
   const params = new Map([...parseParams(hash), ...parseParams(query)]);
 
   const error = params.get("error_description") || params.get("error");
-  if (error) return { type: "error", error };
+  if (error) {
+    return {
+      type: "error",
+      error,
+      errorCode: params.get("error_code") ?? null,
+    };
+  }
 
   const code = params.get("code");
   if (code) return { type: "code", code };

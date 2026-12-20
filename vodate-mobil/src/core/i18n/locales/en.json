@@ -66,7 +66,8 @@
       "invalidCredentials": "Incorrect email or password.",
       "emailNotConfirmed": "Please confirm your email address before signing in.",
       "emailTaken": "An account with this email already exists.",
-      "weakPassword": "This password is too weak, choose a stronger one."
+      "weakPassword": "This password is too weak, choose a stronger one.",
+      "accountDeleted": "This account has been deleted. Contact support to restore it."
     },
     "signOut": {
       "label": "Sign out",
@@ -186,14 +187,43 @@
     "avatarLabel": "Profile photo",
     "menu": {
       "editProfile": "Edit profile",
-      "darkMode": "Dark mode",
+      "settings": "Settings",
       "matching": "Open to matches",
       "privacyPolicy": "Privacy Policy",
+      "termsOfUse": "Terms of Use",
       "helpCenter": "Help Center",
       "blockedUsers": "Blocked users"
     },
     "matching": {
       "saveFailed": "Couldn't save the setting. Check your connection and try again."
+    },
+    "settings": {
+      "title": "Settings",
+      "notifications": "Notification settings",
+      "theme": "Theme",
+      "language": "Language",
+      "deleteAccount": "Delete my account",
+      "themeOptions": {
+        "system": "System",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "languageOptions": {
+        "system": "System",
+        "tr": "Türkçe",
+        "en": "English"
+      }
+    },
+    "notificationSettings": {
+      "title": "Notification settings",
+      "emptyTitle": "Coming soon",
+      "emptyDescription": "You'll be able to choose which notifications you get here."
+    },
+    "deleteAccount": {
+      "confirmTitle": "Delete your account?",
+      "confirmMessage": "Your profile, matches and conversations will be hidden from everyone and you won't be able to sign in with this account again. Contact support if you want it restored.",
+      "confirm": "Delete my account",
+      "failed": "Couldn't delete your account. Check your connection and try again."
     },
     "edit": {
       "title": "Edit profile",

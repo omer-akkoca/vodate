@@ -13,8 +13,9 @@ Kütüphanelerin tamamı `package.json`'da. Burada sadece koddan çıkarılamaya
 - Uygulama geneli istemci state'i Redux Toolkit ile. Kalıcılık `@src/store/persistence` üzerinden MMKV'ye; `redux-persist` kullanılmaz.
 - Stil NativeWind + tailwind-variants; className birleştirme `cn` ile. Tüm metinler `@src/shared/ui`'deki `Text` ile yazılır (`variant` + `tone`); react-native `Text` import'u lint'te yasaktır. Form input'ları `@src/shared/ui`'deki `TextField` ile yazılır (`control` + `name` alır, `Controller` içindedir). Listeler FlashList, görseller expo-image.
 - Auth: e-posta/şifre; Apple ve Google native idToken → Supabase; X için Supabase Twitter OAuth (PKCE, `vodatemobil://auth/callback`).
-- Tema: renkler `@src/core/theme/tokens.ts`'te; `ThemeProvider` bunları CSS değişkeni olarak verir, className'de `bg-background`, `text-foreground` vb. kullanılır. Varsayılan olarak sistem light/dark'ını takip eder; profildeki karanlık mod anahtarı tercihi `profile` feature'ının `theme` slice'ına yazar (MMKV'de kalıcı, çıkışta sıfırlanmaz) ve `useApplyThemePreference` bunu NativeWind `colorScheme.set` ile uygular.
-- Varsayılan dil TR.
+- Tema: renkler `@src/core/theme/tokens.ts`'te; `ThemeProvider` bunları CSS değişkeni olarak verir, className'de `bg-background`, `text-foreground` vb. kullanılır. Varsayılan olarak sistem light/dark'ını takip eder; Ayarlar'daki tema seçimi (Sistem/Açık/Koyu) `profile` feature'ının `theme` slice'ına yazar (MMKV'de kalıcı, çıkışta sıfırlanmaz) ve `useApplyThemePreference` bunu NativeWind `colorScheme.set` ile uygular.
+- Varsayılan dil TR. Ayarlar'daki dil seçimi (Sistem/Türkçe/English) `profile` feature'ının `language` slice'ına yazar (tema gibi kalıcı, çıkışta sıfırlanmaz); `useApplyLanguagePreference` i18next'e uygular.
+- Hesap silme soft delete'tir: `delete_my_account` RPC'si `profiles.deleted_at` yazar ve auth kullanıcısını banlar; veri silinmez, hesap destek talebiyle elle geri açılır. Başka kullanıcıları listeleyen her security definer fonksiyon `deleted_at is null` filtrelemelidir.
 
 ## Mimari
 

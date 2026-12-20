@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       categories: {
@@ -239,6 +264,7 @@ export type Database = {
         Row: {
           avatar_url: string | null
           created_at: string
+          deleted_at: string | null
           display_name: string | null
           gender: Database["public"]["Enums"]["gender"] | null
           id: string
@@ -250,6 +276,7 @@ export type Database = {
         Insert: {
           avatar_url?: string | null
           created_at?: string
+          deleted_at?: string | null
           display_name?: string | null
           gender?: Database["public"]["Enums"]["gender"] | null
           id: string
@@ -260,6 +287,7 @@ export type Database = {
         Update: {
           avatar_url?: string | null
           created_at?: string
+          deleted_at?: string | null
           display_name?: string | null
           gender?: Database["public"]["Enums"]["gender"] | null
           id?: string
@@ -619,6 +647,7 @@ export type Database = {
         Returns: {
           avatar_url: string | null
           created_at: string
+          deleted_at: string | null
           display_name: string | null
           gender: Database["public"]["Enums"]["gender"] | null
           id: string
@@ -632,6 +661,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       delete_my_messages: {
         Args: { p_conversation_id: string }
@@ -906,6 +939,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {
       gender: ["female", "male", "other"],

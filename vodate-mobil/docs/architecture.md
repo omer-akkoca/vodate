@@ -32,6 +32,8 @@ app/                          # Expo Router rotaları; sadece feature ekranını
 ├── messages/[userId].tsx     # Sohbet; karşı kullanıcının id'siyle açılır
 ├── conversation-details.tsx  # Sohbetteki kişinin bilgileri, uyum oranları, sohbeti temizle/şikayet/engelle
 ├── blocked-users.tsx         # Engellenen kullanıcılar
+├── settings.tsx              # Ayarlar (profilden): bildirim ayarları, tema ve dil seçimi (`/select-sheet`), hesabımı sil (soft delete)
+├── notification-settings.tsx # Bildirim türlerinin aç/kapa anahtarları (türler henüz belirlenmedi)
 ├── report-user.tsx           # Şikayet sheet'i
 ├── onboarding/               # Giriş sonrası profil tamamlama: gender → birth-date → profile → starter-votes → location
 └── auth/                     # login, callback
@@ -70,8 +72,9 @@ src/
 │   ├── lib/filterByName.ts   # Türkçe harf/aksan duyarsız ada göre filtre (normalizeSearchText)
 │   ├── lib/selectSheetStore.ts # SelectSheetField → /select-sheet route'una istek (başlık, liste, onChange)
 │   ├── hooks/useSelectSheet.ts # Sheet'in arama + geçici seçim state'i
+│   ├── hooks/useSelectSheetOpener.ts # Bir seçim isteğini `/select-sheet` için kaydeder, `open()` döner (SelectSheetField ve Ayarlar'daki tema/dil satırları)
 │   ├── screens/SelectSheetScreen.tsx # app/select-sheet.tsx (native formSheet); etiketleri i18n'den alır
-│   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır; `Avatar` gösterim ya da `control`+`name` ile düzenlenebilir; `SelectSheetField` alana basınca `/select-sheet` sheet'ini açar, "Kaydet"te `onChange(id)` çağırır (il/ilçe/şehir seçimi); `MenuItem` kart içi ikonlu menü satırı (link ya da toggle)
+│   └── ui/index.ts           # Ortak UI bileşenleri; i18n bilmez, metni prop alır; `Avatar` gösterim ya da `control`+`name` ile düzenlenebilir; `SelectSheetField` alana basınca `/select-sheet` sheet'ini açar, "Kaydet"te `onChange(id)` çağırır (il/ilçe/şehir seçimi); `MenuItem` kart içi ikonlu menü satırı (link ya da toggle; link satırı sağda seçili `value`'yu gösterebilir)
 │
 ├── features/<ad>/            # Domain kodu; dışarıya sadece index.ts
 │   └── (yapı aşağıda)

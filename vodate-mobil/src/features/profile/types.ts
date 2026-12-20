@@ -36,3 +36,10 @@ export type ThemePreference = "system" | "light" | "dark";
 export interface ThemeState {
   preference: ThemePreference;
 }
+
+/** App language; "system" follows the device languages. */
+export type LanguagePreference = "system" | "tr" | "en";
+
+export interface LanguageState {
+  preference: LanguagePreference;
+}

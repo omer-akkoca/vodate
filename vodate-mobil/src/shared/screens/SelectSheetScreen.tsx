@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
+import { isFitContentParam } from "@src/shared/lib/selectSheetFitsContent";
 import {
   getSelectSheetRequest,
   subscribeSelectSheetRequests,
@@ -10,7 +11,7 @@ import { SelectSheet } from "@src/shared/ui";
 
 export const SelectSheetScreen = () => {
   const { t } = useTranslation();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, fit } = useLocalSearchParams<{ id: string; fit?: string }>();
   const getRequest = useCallback(() => getSelectSheetRequest(id), [id]);
   const request = useSyncExternalStore(
     subscribeSelectSheetRequests,
@@ -29,6 +30,7 @@ export const SelectSheetScreen = () => {
       items={request.items}
       isLoading={request.isLoading}
       searchable={request.searchable}
+      fitContent={isFitContentParam({ fit })}
       initialId={request.value}
       labels={{
         search: t("common.selectSheet.search"),

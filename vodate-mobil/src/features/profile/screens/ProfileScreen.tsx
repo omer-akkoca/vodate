@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColorScheme } from "@src/core/theme";
 import { AppCard, Avatar, MenuItem, Text } from "@src/shared/ui";
 
+import { MenuSections } from "../components/MenuSections";
 import { useProfileDetails } from "../hooks/useProfileDetails";
 import { useProfileMenu } from "../hooks/useProfileMenu";
 
@@ -13,7 +14,7 @@ export const ProfileScreen = () => {
   const insets = useSafeAreaInsets();
   const { colors } = useColorScheme();
   const { details, isPending, isError, refetch } = useProfileDetails();
-  const { items: menuItems, signOut } = useProfileMenu();
+  const { sections, signOut } = useProfileMenu();
 
   if (isPending) {
     return (
@@ -63,15 +64,7 @@ export const ProfileScreen = () => {
         </View>
       </View>
 
-      <AppCard className="py-0">
-        {menuItems.map(({ key, ...item }, index) => (
-          <MenuItem
-            key={key}
-            {...item}
-            showDivider={index < menuItems.length - 1}
-          />
-        ))}
-      </AppCard>
+      <MenuSections sections={sections} />
 
       <AppCard className="py-0">
         <MenuItem {...signOut} />

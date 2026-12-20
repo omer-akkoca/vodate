@@ -26,7 +26,7 @@ Katmanlar: `app → store → features → shared / core`. Import ok yönünde y
 - `src/core/`: altyapı (config, i18n, monitoring, providers, query, storage, supabase, theme). İş mantığı içermez; feature ve store import etmez.
 - `src/shared/`: domain bilmeyen ortak parçalar. Bir şey ancak en az iki feature kullanınca buraya taşınır. Feature ve store import etmez.
 - `src/features/<ad>/`: domain kodu. Dışarıya sadece `index.ts` ile açılır; başka bir feature'ın iç dosyası import edilmez.
-  - `auth` hiçbir feature'a bağımlı değildir; `profile` ve `onboarding` auth'a, `onboarding` ayrıca `profile`'a (`profile` onboarding'e bağımlı olamaz) ve tweet kartı ile oy verme için `explore`'a bağımlı olabilir (`explore` onboarding'e bağımlı olamaz). `home` auth'a ve `profile`'a bağımlı olabilir (`profile` home'a bağımlı olamaz). `messages` sadece auth'a bağımlıdır; diğer feature'lar sohbeti import ederek değil `/messages/[userId]` rotasına giderek açar.
+  - `auth` hiçbir feature'a bağımlı değildir; `profile` ve `onboarding` auth'a, `onboarding` ayrıca `profile`'a (`profile` onboarding'e bağımlı olamaz) ve tweet kartı ile oy verme için `explore`'a bağımlı olabilir (`explore` onboarding'e bağımlı olamaz). `home` auth'a ve `profile`'a bağımlı olabilir (`profile` home'a bağımlı olamaz). `messages` sadece auth'a bağımlıdır; diğer feature'lar sohbeti import ederek değil `/messages/[userId]` rotasına giderek açar. `notifications` sadece auth'a bağımlıdır; `home` (zil rozeti) ve `profile` (bildirim ayarları, çıkışta token silme) ona bağımlı olabilir.
     Dosya düzeyindeki yapı: `docs/architecture.md`.
     Bu sınırları eslint-plugin-boundaries denetler; lint'teki bir boundaries hatası mimari ihlal demektir, kuralı gevşeterek değil kodu taşıyarak çöz.
 

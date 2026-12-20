@@ -23,6 +23,8 @@ export interface IconButtonProps {
   /** "primary": solid primary circle for a row's main action. */
   variant?: "default" | "primary";
   disabled?: boolean;
+  /** Small dot at the top right (e.g. unread items). */
+  showBadge?: boolean;
   className?: string;
   style?: StyleProp<ViewStyle>;
   testID?: string;
@@ -34,6 +36,7 @@ export const IconButton = ({
   accessibilityLabel,
   variant = "default",
   disabled = false,
+  showBadge = false,
   className,
   style,
   testID,
@@ -88,6 +91,12 @@ export const IconButton = ({
           {symbol}
         </View>
       )}
+      {showBadge ? (
+        <View
+          pointerEvents="none"
+          className="absolute right-0.5 top-0.5 size-3 rounded-full border-2 border-app-card bg-danger"
+        />
+      ) : null}
     </Pressable>
   );
 };

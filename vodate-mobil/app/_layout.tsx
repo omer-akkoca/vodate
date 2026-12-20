@@ -8,6 +8,11 @@ import { useColorScheme } from "@src/core/theme";
 import { AuthProvider, useSession } from "@src/features/auth";
 import { useMessagesRealtime } from "@src/features/messages";
 import {
+  useNotificationRouting,
+  usePushPermissionPrompt,
+  usePushRegistration,
+} from "@src/features/notifications";
+import {
   useApplyLanguagePreference,
   useApplyThemePreference,
   useOnboardingStatus,
@@ -22,6 +27,7 @@ function RootNavigator() {
   useApplyThemePreference();
   useApplyLanguagePreference();
   useMessagesRealtime();
+  usePushRegistration();
   const { isLoading: isSessionLoading, isAuthenticated } = useSession();
   const { isLoading: isOnboardingLoading, needsOnboarding } =
     useOnboardingStatus();
@@ -35,6 +41,10 @@ function RootNavigator() {
   // mounted so a sign-in doesn't tear it down while the profile loads.
   const [hasBooted, setHasBooted] = useState(false);
   if (!hasBooted && !isLoading) setHasBooted(true);
+
+  const isInApp = hasBooted && isReady && !needsOnboarding;
+  useNotificationRouting({ canNavigate: isInApp });
+  usePushPermissionPrompt({ enabled: isInApp });
 
   useEffect(() => {
     if (hasBooted) {

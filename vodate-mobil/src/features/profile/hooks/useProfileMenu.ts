@@ -1,10 +1,12 @@
 import { router } from "expo-router";
+import { useState } from "react";
 import * as WebBrowser from "expo-web-browser";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { logger } from "@src/core/monitoring/logger";
 import { useSignOut } from "@src/features/auth";
+import { usePushSignOut } from "@src/features/notifications";
 import {
   HELP_CENTER_URL,
   PRIVACY_POLICY_URL,
@@ -31,6 +33,8 @@ const openLink = (url: string) => {
 export const useProfileMenu = (): ProfileMenu => {
   const { t } = useTranslation();
   const signOut = useSignOut();
+  const prepareSignOut = usePushSignOut();
+  const [isPreparing, setIsPreparing] = useState(false);
   const matching = useMatchingToggle();
 
   const confirmSignOut = () => {
@@ -42,7 +46,14 @@ export const useProfileMenu = (): ProfileMenu => {
         {
           text: t("auth.signOut.label"),
           style: "destructive",
-          onPress: () => signOut.mutate(),
+          onPress: () => {
+            setIsPreparing(true);
+            // Stop this device's pushes while the session still works.
+            void prepareSignOut().finally(() => {
+              setIsPreparing(false);
+              signOut.mutate();
+            });
+          },
         },
       ],
     );
@@ -116,7 +127,7 @@ export const useProfileMenu = (): ProfileMenu => {
       icon: { ios: "rectangle.portrait.and.arrow.right", android: "logout" },
       label: t("auth.signOut.label"),
       onPress: confirmSignOut,
-      loading: signOut.isPending,
+      loading: isPreparing || signOut.isPending,
       destructive: true,
       testID: "profile-sign-out",
     },

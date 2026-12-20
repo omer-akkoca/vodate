@@ -11,4 +11,5 @@ export const storageKeys = {
   onboardingDraft: "onboarding.draft",
   theme: "profile.theme",
   language: "profile.language",
+  pushPrompt: "notifications.pushPrompt",
 } as const;

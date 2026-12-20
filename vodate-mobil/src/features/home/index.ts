@@ -4,7 +4,6 @@ export { HomeScreen } from "./screens/HomeScreen";
 export { MatchFiltersSheetScreen } from "./screens/MatchFiltersSheetScreen";
 export { MatchesScreen } from "./screens/MatchesScreen";
 export { MonthlyTopScreen } from "./screens/MonthlyTopScreen";
-export { NotificationsScreen } from "./screens/NotificationsScreen";
 export {
   matchFiltersActions,
   matchFiltersReducer,

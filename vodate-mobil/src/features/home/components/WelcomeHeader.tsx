@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useUnreadNotificationCount } from "@src/features/notifications";
 import { IconButton, Text } from "@src/shared/ui";
 
 interface WelcomeHeaderProps {
@@ -12,6 +13,7 @@ interface WelcomeHeaderProps {
 export const WelcomeHeader: React.FC<WelcomeHeaderProps> = ({ title }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const unreadCount = useUnreadNotificationCount();
 
   return (
     <View
@@ -25,7 +27,12 @@ export const WelcomeHeader: React.FC<WelcomeHeaderProps> = ({ title }) => {
         <IconButton
           icon={{ ios: "bell", android: "notifications" }}
           onPress={() => router.push("/notifications")}
-          accessibilityLabel={t("home.header.notifications")}
+          showBadge={unreadCount > 0}
+          accessibilityLabel={
+            unreadCount > 0
+              ? t("home.header.notificationsUnread", { count: unreadCount })
+              : t("home.header.notifications")
+          }
           testID="home-notifications-button"
         />
       </View>

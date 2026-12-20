@@ -78,10 +78,9 @@
   "home": {
     "header": {
       "brand": "vodate",
-      "notifications": "Notifications"
-    },
-    "notifications": {
-      "empty": "You have no notifications yet."
+      "notifications": "Notifications",
+      "notificationsUnread_one": "{{count}} unread notification",
+      "notificationsUnread_other": "{{count}} unread notifications"
     },
     "welcome": "Welcome, {{name}}",
     "welcomeNoName": "Welcome",
@@ -93,8 +92,7 @@
     "pages": {
       "matches": "My matches",
       "monthlyTop": "This month's most right",
-      "cityTop": "Your city's most right",
-      "notifications": "Notifications"
+      "cityTop": "Your city's most right"
     },
     "monthlyTop": {
       "title": "{{month}}'s Most Right",
@@ -216,8 +214,13 @@
     },
     "notificationSettings": {
       "title": "Notification settings",
-      "emptyTitle": "Coming soon",
-      "emptyDescription": "You'll be able to choose which notifications you get here."
+      "saveFailed": "Couldn't save the setting. Try again.",
+      "systemOff": "Notifications are off",
+      "turnOn": "Turn on",
+      "messages": "Messages and requests",
+      "preview": "Message preview",
+      "newEvents": "New debates",
+      "footnote": "With message preview off, a notification only shows who it is from. New debate notifications arrive at most twice a day."
     },
     "deleteAccount": {
       "confirmTitle": "Delete your account?",
@@ -426,6 +429,35 @@
       "clearTitle": "Clear this chat?",
       "clearMessage": "All messages you sent in this chat will be deleted for both of you. This can't be undone.",
       "clearConfirm": "Clear"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "someone": "Someone",
+    "relative": {
+      "second": "{{count}}s",
+      "minute": "{{count}}m",
+      "hour": "{{count}}h"
+    },
+    "list": {
+      "message_request": "@{{username}} sent you a message request.",
+      "request_accepted": "@{{username}} accepted your message request. You can message each other now.",
+      "newEvent": "There's a new debate trending. Who do you think is right?",
+      "newEventTitled": "New debate: {{title}}"
+    },
+    "empty": {
+      "title": "No notifications yet",
+      "description": "Message requests and new debates will show up here."
+    },
+    "channels": {
+      "messages": "Messages",
+      "events": "New debates"
+    },
+    "prompt": {
+      "title": "Turn on notifications?",
+      "message": "Know when a new message or message request arrives, even when the app is closed.",
+      "later": "Not now",
+      "allow": "Turn on"
     }
   }
 }

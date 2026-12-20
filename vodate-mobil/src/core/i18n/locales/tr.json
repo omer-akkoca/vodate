@@ -78,10 +78,9 @@
   "home": {
     "header": {
       "brand": "vodate",
-      "notifications": "Bildirimler"
-    },
-    "notifications": {
-      "empty": "Henüz bildirimin yok."
+      "notifications": "Bildirimler",
+      "notificationsUnread_one": "{{count}} okunmamış bildirim",
+      "notificationsUnread_other": "{{count}} okunmamış bildirim"
     },
     "welcome": "Hoş geldin, {{name}}",
     "welcomeNoName": "Hoş geldin",
@@ -93,8 +92,7 @@
     "pages": {
       "matches": "Eşleşmelerim",
       "monthlyTop": "Ayın haklıları",
-      "cityTop": "Şehrin en haklıları",
-      "notifications": "Bildirimler"
+      "cityTop": "Şehrin en haklıları"
     },
     "monthlyTop": {
       "title": "{{month}} Ayının Haklıları",
@@ -216,8 +214,13 @@
     },
     "notificationSettings": {
       "title": "Bildirim ayarları",
-      "emptyTitle": "Yakında",
-      "emptyDescription": "Hangi bildirimleri alacağını buradan seçebileceksin."
+      "saveFailed": "Ayar kaydedilemedi. Tekrar dene.",
+      "systemOff": "Bildirimler kapalı",
+      "turnOn": "Aç",
+      "messages": "Mesajlar ve istekler",
+      "preview": "Mesaj önizlemesi",
+      "newEvents": "Yeni tartışmalar",
+      "footnote": "Mesaj önizlemesi kapalıyken bildirimde sadece kimden geldiği görünür. Yeni tartışma bildirimleri günde en fazla iki kez gelir."
     },
     "deleteAccount": {
       "confirmTitle": "Hesabın silinsin mi?",
@@ -426,6 +429,35 @@
       "clearTitle": "Sohbet temizlensin mi?",
       "clearMessage": "Bu sohbette gönderdiğin tüm mesajlar iki taraf için de silinir. Bu işlem geri alınamaz.",
       "clearConfirm": "Temizle"
+    }
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "someone": "Biri",
+    "relative": {
+      "second": "{{count}}sn",
+      "minute": "{{count}}dk",
+      "hour": "{{count}}s"
+    },
+    "list": {
+      "message_request": "@{{username}} sana mesaj isteği gönderdi.",
+      "request_accepted": "@{{username}} mesaj isteğini kabul etti. Artık mesajlaşabilirsiniz.",
+      "newEvent": "Gündemde yeni bir tartışma var. Sence kim haklı?",
+      "newEventTitled": "Yeni tartışma: {{title}}"
+    },
+    "empty": {
+      "title": "Henüz bildirimin yok",
+      "description": "Mesaj istekleri ve yeni tartışmalar burada görünecek."
+    },
+    "channels": {
+      "messages": "Mesajlar",
+      "events": "Yeni tartışmalar"
+    },
+    "prompt": {
+      "title": "Bildirimleri açalım mı?",
+      "message": "Yeni bir mesaj ya da mesaj isteği geldiğinde, uygulama kapalıyken de haberin olsun.",
+      "later": "Şimdi değil",
+      "allow": "Bildirimleri aç"
     }
   }
 }

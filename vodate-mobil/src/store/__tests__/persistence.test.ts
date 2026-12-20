@@ -7,6 +7,9 @@ import {
 
 jest.mock("@src/core/storage/mmkv", () => ({ appStorage: {} }));
 jest.mock("@src/features/home", () => ({ parseMatchFilters: jest.fn() }));
+jest.mock("@src/features/notifications", () => ({
+  parsePushPromptState: jest.fn(),
+}));
 jest.mock("@src/features/onboarding", () => ({
   parseOnboardingState: jest.fn(),
 }));

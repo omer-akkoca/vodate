@@ -1,4 +1,4 @@
-import { NotificationsScreen } from "@src/features/home";
+import { NotificationsScreen } from "@src/features/notifications";
 
 export default function Notifications() {
   return <NotificationsScreen />;
